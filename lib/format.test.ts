@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatClock, formatDateTime, formatDuration, formatShortDate, initials } from "./format";
+import { formatClock, formatDateTime, formatDuration, formatShortDate, formatTime, initials } from "./format";
 
 describe("initials", () => {
   it("uses the first and last name", () => {
@@ -64,5 +64,11 @@ describe("formatClock", () => {
     expect(formatClock(59.9)).toBe("0:59");
     expect(formatClock(-5)).toBe("0:00");
     expect(formatClock(Number.NaN)).toBe("0:00");
+  });
+});
+
+describe("formatTime", () => {
+  it("shows hours and minutes in the exam's time zone", () => {
+    expect(formatTime(new Date("2026-12-18T14:05:00Z"))).toBe("15:05");
   });
 });

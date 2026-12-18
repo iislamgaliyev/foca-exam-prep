@@ -12,8 +12,10 @@
 import { z } from "zod";
 
 import { prisma } from "./db";
+import type { QuizMistake } from "./notes";
 import {
   QUIZ_SIZE,
+  formatAnswer,
   gradeAnswer,
   parseAnswer,
   questionIdsSchema,
@@ -61,6 +63,9 @@ export interface AnswerResult {
   feedback: QuizFeedback;
   /** Set when this answer completed the quiz. */
   result: QuizScore | null;
+  /** The quiz's topic and kind (so a passed practice quiz can trigger the Learnt check). */
+  topicId: string;
+  kind: QuizKind;
 }
 
 /** A problem to show the user (stale session, invalid answer...). */
@@ -266,6 +271,8 @@ export async function answerQuizQuestion(
       return {
         feedback: toFeedback(question, responses[position]),
         result: session.completedAt ? scoreResponses(responses, ids.length) : null,
+        topicId: session.topicId,
+        kind: session.kind,
       };
     }
     if (position > responses.length) throw new QuizError("Answer the questions in order.");
@@ -287,7 +294,7 @@ export async function answerQuizQuestion(
         where: guard,
         data: { responses: next, answeredCount: next.length },
       });
-      if (count === 1) return { feedback, result: null };
+      if (count === 1) return { feedback, result: null, topicId: session.topicId, kind: session.kind };
       continue; // another request answered first: re-read
     }
 
@@ -323,7 +330,43 @@ export async function answerQuizQuestion(
       if (error instanceof Conflict) continue;
       throw error;
     }
-    return { feedback, result: score };
+    return { feedback, result: score, topicId: session.topicId, kind: session.kind };
   }
   throw new QuizError("The quiz changed while your answer was being saved. Try again.");
+}
+
+/**
+ * The questions answered wrongly in the user's latest practice (LEARN) quiz
+ * of the topic, in the order they were asked, for the "My mistakes" note.
+ * Questions removed from the bank since are skipped.
+ */
+export async function getLatestQuizMistakes(userId: string, topicId: string): Promise<QuizMistake[]> {
+  const attempt = await prisma.quizAttempt.findFirst({
+    where: { userId, topicId, kind: "LEARN" },
+    orderBy: { createdAt: "desc" },
+    select: { answers: true },
+  });
+  const responses = quizResponsesSchema.safeParse(attempt?.answers ?? []);
+  if (!responses.success) return [];
+  const wrong = responses.data.filter((r) => !r.correct);
+  if (wrong.length === 0) return [];
+
+  const rows = await prisma.question.findMany({
+    where: { topicId, id: { in: wrong.map((r) => r.questionId) } },
+    select: QUESTION_SELECT,
+  });
+  const byId = new Map(rows.map((row) => [row.id, toFullQuestion(row)]));
+  return wrong.flatMap((response) => {
+    const question = byId.get(response.questionId);
+    if (!question) return [];
+    const tolerance = question.type === "NUMERIC" && question.tolerance ? ` (± ${question.tolerance})` : "";
+    return [
+      {
+        questionId: question.id,
+        prompt: question.prompt,
+        yourAnswer: formatAnswer(question, response.answer),
+        correctAnswer: formatAnswer(question, question.answer) + tolerance,
+      },
+    ];
+  });
 }

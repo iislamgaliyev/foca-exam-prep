@@ -9,8 +9,20 @@ type ServerQuestion = PublicQuestion & GradableQuestion & { explanation: string 
 const server = vi.hoisted(() => ({ questions: [] as unknown[], answers: [] as boolean[] }));
 const actions = vi.hoisted(() => ({ startQuiz: vi.fn(), submitQuizAnswer: vi.fn() }));
 vi.mock("@/app/actions/quiz", () => actions);
+vi.mock("@/app/actions/notes", () => ({ saveNotes: vi.fn() }));
 
 const { QuizPanel } = await import("./quiz-panel");
+const { LearnProgressProvider, useLearnProgress } = await import("@/components/lesson/learn-progress");
+
+/** Shows what the Learn view's top bar would show for steps 2 and the Learnt status. */
+function ProgressProbe() {
+  const { quizPassed, learnt } = useLearnProgress();
+  return (
+    <p data-testid="probe">
+      {quizPassed ? "quiz passed" : "quiz not passed"} · {learnt ? `learnt, review ${learnt.reviewDueAt}` : "not learnt"}
+    </p>
+  );
+}
 
 const QUESTIONS: ServerQuestion[] = [
   { type: "SINGLE", prompt: "Which is a key?", options: ["Primary key", "Index"], answer: 0, tolerance: null, explanation: "PKs identify rows.", difficulty: 2 },
@@ -145,6 +157,35 @@ describe("QuizPanel", () => {
     expect(screen.getByRole("heading", { name: "Quiz passed" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Write notes" })).toHaveAttribute("href", "/topics/databases?tab=notes");
     expect(screen.getByText("Every answer was correct.")).toBeInTheDocument();
+  });
+
+  it("reports a pass (and a resulting Learnt status) to the Learn view at once", async () => {
+    const learnt = { timer: { status: "LEARNT" }, reviewDueAt: "2026-12-21T10:00:00.000Z" };
+    const submit = actions.submitQuizAnswer.getMockImplementation()!;
+    actions.submitQuizAnswer.mockImplementation(async (input) => {
+      const res = await submit(input);
+      return { ...res, learnt: res.result?.passed ? learnt : null };
+    });
+    render(
+      <LearnProgressProvider topicId="t1" quizPassed={false} notes={{ learned: "a", future: "b", mistakes: "c" }}>
+        <ProgressProbe />
+        <QuizPanel topicId="t1" slug="databases" overview={overview()} />
+      </LearnProgressProvider>,
+    );
+    await click("Start quiz");
+    fireEvent.click(screen.getByLabelText(/Primary key/));
+    await click("Check answer");
+    await click("Next question");
+    expect(screen.getByTestId("probe")).toHaveTextContent("quiz not passed · not learnt");
+    for (const answer of [() => {
+      fireEvent.click(screen.getByLabelText(/Atomicity/));
+      fireEvent.click(screen.getByLabelText(/Isolation/));
+    }, () => fireEvent.click(screen.getByLabelText(/True/)), () => fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "909.09" } })]) {
+      answer();
+      await click("Check answer");
+      await click(/Next question|See results/);
+    }
+    expect(screen.getByTestId("probe")).toHaveTextContent("quiz passed · learnt, review 2026-12-21T10:00:00.000Z");
   });
 
   it("can't check before an answer is picked", async () => {

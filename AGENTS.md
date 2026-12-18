@@ -64,7 +64,9 @@ lib/scheduler.ts              spaced-review logic (pure, unit-tested)
 lib/progress.ts               "learnt" rule and timer maths (pure, unit-tested)
 lib/quiz.ts                   question sampling and grading (pure, unit-tested)
 lib/quiz-store.ts             quiz sessions and attempts in the DB (answers locked in server-side)
-components/ui, components/lesson, components/quiz
+lib/learnt-store.ts           the "Learnt" check: sets LEARNT, stops the timer, creates the first review
+lib/notes.ts                  note fields, validation and the "My mistakes" draft (pure, unit-tested)
+components/ui, components/lesson, components/quiz, components/notes
 content/lessons/NN-slug.md    lesson content (sections are split on "## " headings)
 content/quizzes/NN-slug.json  quiz question banks
 content/topics.json           topic slugs, short titles, time estimates (NN-slug uses these slugs)

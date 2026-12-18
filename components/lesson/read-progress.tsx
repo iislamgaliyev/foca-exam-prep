@@ -5,6 +5,8 @@ import { createContext, useCallback, useContext, useMemo, useRef, useState } fro
 import { markSectionRead } from "@/app/actions/progress";
 import { readProgress, type ReadProgress } from "@/lib/progress";
 
+import { useOptionalLearnProgress } from "./learn-progress";
+
 type ReadProgressContextValue = {
   isRead: (sectionId: string) => boolean;
   /** `auto` marks come from scrolling; after a failed save only a manual retry is attempted. */
@@ -27,7 +29,8 @@ const SAVE_FAILED = "Couldn't save your reading progress. Check your connection 
 /**
  * Holds which lesson sections the user has read. Marks are shown at once
  * (optimistic) and saved with the `markSectionRead` server action; a failed
- * save is rolled back and reported.
+ * save is rolled back and reported. When a read makes the topic Learnt, that
+ * is passed on to the `LearnProgressProvider` (if any).
  */
 export function ReadProgressProvider({
   sectionIds,
@@ -44,6 +47,9 @@ export function ReadProgressProvider({
   readRef.current = readIds;
   const pending = useRef(new Set<string>());
   const failed = useRef(new Set<string>());
+  const learnProgress = useOptionalLearnProgress();
+  const reportRef = useRef(learnProgress?.report);
+  reportRef.current = learnProgress?.report;
 
   const markRead = useCallback((sectionId: string, source: "auto" | "manual") => {
     if (readRef.current.has(sectionId) || pending.current.has(sectionId)) return;
@@ -66,6 +72,7 @@ export function ReadProgressProvider({
         if (result.ok) {
           failed.current.delete(sectionId);
           setError(null);
+          if (result.learnt) reportRef.current?.({ learnt: result.learnt });
         } else {
           rollback(result.error);
         }

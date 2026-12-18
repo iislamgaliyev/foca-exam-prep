@@ -1,21 +1,25 @@
 import "katex/dist/katex.min.css";
 
-import { BookOpen, ClipboardCheck, NotebookPen } from "lucide-react";
+import { BookOpen, ClipboardCheck } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { EmptyState } from "@/components/app-shell/empty-state";
+import { LearnProgressProvider } from "@/components/lesson/learn-progress";
 import { LearnTabs } from "@/components/lesson/learn-tabs";
 import { LearnTopBar } from "@/components/lesson/learn-top-bar";
 import { LessonMarkdown } from "@/components/lesson/lesson-markdown";
 import { LessonSection } from "@/components/lesson/lesson-section";
+import { NotesPanel } from "@/components/notes/notes-panel";
 import { QuizPanel } from "@/components/quiz/quiz-panel";
 import { ReadProgressProvider } from "@/components/lesson/read-progress";
 import { SectionToc } from "@/components/lesson/section-toc";
 import { Skeleton } from "@/components/ui/skeleton";
 import { requireUser } from "@/lib/auth-guard";
-import { getQuizOverview } from "@/lib/quiz-store";
+import { checkTopicLearntSafely } from "@/lib/learnt-store";
+import { allStepsDone, isFinishedStatus } from "@/lib/progress";
+import { getLatestQuizMistakes, getQuizOverview } from "@/lib/quiz-store";
 import { getLearnView, getTopicBySlug } from "@/lib/topic-queries";
 import { parseLearnTab, sectionAnchor, type LearnTab } from "@/lib/topics";
 
@@ -46,62 +50,76 @@ export default async function LearnPage({ params, searchParams }: Props) {
 
 async function LearnView({ slug, tab }: { slug: string; tab: LearnTab }) {
   const user = await requireUser();
-  const data = await getLearnView(user.id, slug, new Date());
+  let data = await getLearnView(user.id, slug, new Date());
   if (!data) notFound();
+  // All steps done but not Learnt yet (e.g. an earlier check failed): finish it now.
+  if (allStepsDone(data.steps) && !isFinishedStatus(data.status)) {
+    const now = new Date();
+    if (await checkTopicLearntSafely(user.id, data.topic.id, now)) data = (await getLearnView(user.id, slug, now)) ?? data;
+  }
   const { topic, sections } = data;
   const toc = sections.map((s) => ({ id: s.id, anchor: sectionAnchor(s.slug), title: s.title }));
 
   return (
-    <ReadProgressProvider sectionIds={sections.map((s) => s.id)} initialReadIds={data.readSectionIds}>
-      <LearnTopBar
-        topicId={topic.id}
-        number={topic.number}
-        title={topic.title}
-        timer={data.timer}
-        quizPassed={data.quizPassed}
-        notesComplete={data.notesComplete}
-      />
-      <LearnTabs slug={topic.slug} active={tab} />
+    <LearnProgressProvider topicId={topic.id} quizPassed={data.quizPassed} notes={data.notes}>
+      <ReadProgressProvider sectionIds={sections.map((s) => s.id)} initialReadIds={data.readSectionIds}>
+        <LearnTopBar topicId={topic.id} number={topic.number} title={topic.title} timer={data.timer} />
+        <LearnTabs slug={topic.slug} active={tab} />
 
-      {tab === "lesson" ? (
-        sections.length === 0 ? (
-          <EmptyState
-            icon={BookOpen}
-            title="No lesson yet"
-            description="This topic's lesson hasn't been loaded. Run the content seed and reload."
-          />
-        ) : (
-          <div className="grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
-            <SectionToc sections={toc} />
-            <div className="min-w-0 space-y-6">
-              <p className="rounded-2xl bg-accent/50 px-5 py-4 text-sm leading-relaxed text-foreground/85">
-                <span className="font-semibold text-foreground">What the exam asks: </span>
-                {topic.summary}
-              </p>
-              {sections.map((section) => (
-                <LessonSection key={section.id} id={section.id} anchor={sectionAnchor(section.slug)} title={section.title}>
-                  <LessonMarkdown source={section.markdown} />
-                </LessonSection>
-              ))}
+        {tab === "lesson" ? (
+          sections.length === 0 ? (
+            <EmptyState
+              icon={BookOpen}
+              title="No lesson yet"
+              description="This topic's lesson hasn't been loaded. Run the content seed and reload."
+            />
+          ) : (
+            <div className="grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
+              <SectionToc sections={toc} />
+              <div className="min-w-0 space-y-6">
+                <p className="rounded-2xl bg-accent/50 px-5 py-4 text-sm leading-relaxed text-foreground/85">
+                  <span className="font-semibold text-foreground">What the exam asks: </span>
+                  {topic.summary}
+                </p>
+                {sections.map((section) => (
+                  <LessonSection key={section.id} id={section.id} anchor={sectionAnchor(section.slug)} title={section.title}>
+                    <LessonMarkdown source={section.markdown} />
+                  </LessonSection>
+                ))}
+              </div>
             </div>
-          </div>
-        )
-      ) : null}
+          )
+        ) : null}
 
-      {tab === "quiz" ? (
-        <Suspense fallback={<QuizSkeleton />}>
-          <QuizTab userId={user.id} topicId={topic.id} slug={topic.slug} />
-        </Suspense>
-      ) : null}
+        {tab === "quiz" ? (
+          <Suspense fallback={<QuizSkeleton />}>
+            <QuizTab userId={user.id} topicId={topic.id} slug={topic.slug} />
+          </Suspense>
+        ) : null}
 
-      {tab === "notes" ? (
-        <EmptyState
-          icon={NotebookPen}
-          title="Notes coming soon"
-          description="Here you'll write what you learnt, notes for the future and your mistakes."
-        />
-      ) : null}
-    </ReadProgressProvider>
+        {tab === "notes" ? (
+          <Suspense fallback={<NotesSkeleton />}>
+            <NotesTab userId={user.id} topicId={topic.id} />
+          </Suspense>
+        ) : null}
+      </ReadProgressProvider>
+    </LearnProgressProvider>
+  );
+}
+
+async function NotesTab({ userId, topicId }: { userId: string; topicId: string }) {
+  const mistakes = await getLatestQuizMistakes(userId, topicId);
+  return <NotesPanel mistakes={mistakes} />;
+}
+
+function NotesSkeleton() {
+  return (
+    <div aria-busy aria-label="Loading notes" className="mx-auto max-w-3xl space-y-5">
+      <Skeleton className="h-10 w-64" />
+      {Array.from({ length: 3 }, (_, i) => (
+        <Skeleton key={i} className="h-60 rounded-2xl" />
+      ))}
+    </div>
   );
 }
 

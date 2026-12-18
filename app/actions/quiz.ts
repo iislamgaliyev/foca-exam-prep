@@ -4,12 +4,19 @@ import { z } from "zod";
 
 import { requireUser } from "@/lib/auth-guard";
 import { prisma } from "@/lib/db";
+import { checkTopicLearntSafely, type LearntUpdate } from "@/lib/learnt-store";
 import type { QuizFeedback, QuizScore } from "@/lib/quiz";
 import { QuizError, answerQuizQuestion, startQuizSession, type QuizSessionView } from "@/lib/quiz-store";
 
 export type StartQuizResult = { ok: true; session: QuizSessionView } | { ok: false; error: string };
 export type SubmitAnswerResult =
-  | { ok: true; feedback: QuizFeedback; result: QuizScore | null }
+  | {
+      ok: true;
+      feedback: QuizFeedback;
+      result: QuizScore | null;
+      /** Set when this answer passed the practice quiz and that made the topic Learnt. */
+      learnt: LearntUpdate | null;
+    }
   | { ok: false; error: string };
 
 const id = z.string().min(1).max(64);
@@ -34,7 +41,11 @@ export async function startQuiz(input: { topicId: string }): Promise<StartQuizRe
   return { ok: true, session };
 }
 
-/** Checks the answer to one question of the user's quiz (graded on the server) and returns the feedback. */
+/**
+ * Checks the answer to one question of the user's quiz (graded on the server)
+ * and returns the feedback. The answer that passes a practice quiz runs the
+ * Learnt check.
+ */
 export async function submitQuizAnswer(input: {
   sessionId: string;
   position: number;
@@ -45,8 +56,10 @@ export async function submitQuizAnswer(input: {
   if (!parsed.success) return { ok: false, error: "That isn't a valid answer." };
   const { sessionId, position, answer } = parsed.data;
   try {
-    const { feedback, result } = await answerQuizQuestion(user.id, sessionId, position, answer, new Date());
-    return { ok: true, feedback, result };
+    const now = new Date();
+    const { feedback, result, topicId, kind } = await answerQuizQuestion(user.id, sessionId, position, answer, now);
+    const learnt = result?.passed && kind === "LEARN" ? await checkTopicLearntSafely(user.id, topicId, now) : null;
+    return { ok: true, feedback, result, learnt };
   } catch (error) {
     if (error instanceof QuizError) return { ok: false, error: error.message };
     throw error;

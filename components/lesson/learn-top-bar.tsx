@@ -1,36 +1,46 @@
 "use client";
 
-import { ArrowLeft, Check, X } from "lucide-react";
+import { ArrowLeft, Check, PartyPopper, X } from "lucide-react";
 import Link from "next/link";
+import { useEffect } from "react";
 
 import { StatusChip } from "@/components/topics/status-chip";
+import { formatShortDate } from "@/lib/format";
 import { STEP_LABELS, STEP_ORDER, type StepKey, type TimerSnapshot } from "@/lib/progress";
 import { cn } from "@/lib/utils";
 
+import { useLearnProgress } from "./learn-progress";
 import { useReadProgress } from "./read-progress";
 import { StudyTimerControls } from "./study-timer";
 import { useStudyTimer } from "./use-study-timer";
 
-/** Sticky bar of the Learn view: topic title, status, study timer and the live 3-step checklist. */
+/**
+ * Sticky bar of the Learn view: topic title, status, study timer and the
+ * live 3-step checklist. When an action makes the topic Learnt, the timer
+ * stops and a note says when the first review is due.
+ */
 export function LearnTopBar({
   topicId,
   number,
   title,
   timer: initialTimer,
-  quizPassed,
-  notesComplete,
 }: {
   topicId: string;
   number: number;
   title: string;
   timer: TimerSnapshot;
-  quizPassed: boolean;
-  notesComplete: boolean;
 }) {
   const { progress, error: readError, dismissError: dismissReadError } = useReadProgress();
+  const { quizPassed, notesComplete, learnt, dismissLearnt } = useLearnProgress();
   const timer = useStudyTimer(topicId, initialTimer);
+  const { adopt } = timer;
   const status = timer.snapshot.status;
   const done: Record<StepKey, boolean> = { read: progress.complete, quiz: quizPassed, notes: notesComplete };
+
+  // The topic just became Learnt: show the stopped timer and the new status.
+  useEffect(() => {
+    if (learnt) adopt(learnt.timer);
+  }, [learnt, adopt]);
   const detail: Record<StepKey, string | null> = {
     read: `${progress.read}/${progress.total}`,
     quiz: null,
@@ -85,6 +95,22 @@ export function LearnTopBar({
           </ol>
         </div>
       </div>
+
+      {learnt ? (
+        <div
+          role="status"
+          className="mb-3 flex items-start gap-2 rounded-lg bg-success-soft px-3 py-2 text-sm text-[#4f6b45] ring-1 ring-success/40"
+        >
+          <PartyPopper aria-hidden className="mt-0.5 size-4 shrink-0" />
+          <span className="flex-1">
+            <span className="font-semibold">Topic learnt!</span> The timer has stopped. Your first review is due on{" "}
+            {formatShortDate(new Date(learnt.reviewDueAt))}.
+          </span>
+          <button type="button" onClick={dismissLearnt} aria-label="Dismiss" className="rounded p-0.5 hover:bg-success/15">
+            <X aria-hidden className="size-4" />
+          </button>
+        </div>
+      ) : null}
 
       {[
         { key: "timer", message: timer.error, dismiss: timer.dismissError },

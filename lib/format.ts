@@ -46,3 +46,8 @@ export function formatClock(totalSeconds: number): string {
   const seconds = String(s % 60).padStart(2, "0");
   return hours > 0 ? `${hours}:${String(minutes).padStart(2, "0")}:${seconds}` : `${minutes}:${seconds}`;
 }
+
+/** "15:20" in the exam's time zone. */
+export function formatTime(date: Date): string {
+  return new Intl.DateTimeFormat("en-GB", { timeZone: EXAM_TIME_ZONE, hour: "2-digit", minute: "2-digit" }).format(date);
+}

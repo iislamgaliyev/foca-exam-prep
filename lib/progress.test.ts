@@ -5,10 +5,14 @@ import {
   IDLE_TIMEOUT_SECONDS,
   INITIAL_TIMER_STATE,
   TIMER_STALE_AFTER_SECONDS,
+  allStepsDone,
+  completeTopic,
   completedStepCount,
   elapsedSeconds,
   fromTimerSnapshot,
   heartbeatTimer,
+  isFinishedStatus,
+  isStatusBehind,
   isTimerLive,
   notesComplete,
   pauseTimer,
@@ -270,5 +274,85 @@ describe("study timer", () => {
       expect(fromTimerSnapshot(snapshot)).toEqual({ ...state, startedAt: null });
       expect(toTimerSnapshot(INITIAL_TIMER_STATE, t0)).toMatchObject({ runningSince: null, lastSeenAt: null });
     });
+  });
+});
+
+describe("the Learnt rule", () => {
+  const T = new Date("2026-12-18T12:00:00Z");
+  const at = (seconds: number) => new Date(T.getTime() + seconds * 1000);
+
+  it("needs all three steps", () => {
+    expect(allStepsDone({ read: true, quiz: true, notes: true })).toBe(true);
+    expect(allStepsDone({ read: false, quiz: true, notes: true })).toBe(false);
+    expect(allStepsDone({ read: true, quiz: false, notes: true })).toBe(false);
+    expect(allStepsDone({ read: true, quiz: true, notes: false })).toBe(false);
+  });
+
+  it("completeTopic banks the running timer and stops it for good", () => {
+    const running: TimerState = {
+      ...INITIAL_TIMER_STATE,
+      status: "IN_PROGRESS",
+      startedAt: T,
+      activeSeconds: 600,
+      timerRunningSince: T,
+      timerLastSeenAt: at(60),
+    };
+    const learnt = completeTopic(running, at(90));
+    expect(learnt).toEqual({
+      ...running,
+      status: "LEARNT",
+      activeSeconds: 690,
+      timerRunningSince: null,
+      timerLastSeenAt: null,
+    });
+    // No transition restarts or changes it afterwards.
+    expect(startLearning(learnt, at(200))).toBe(learnt);
+    expect(resumeTimer(learnt, at(200), { manual: true })).toBe(learnt);
+    expect(heartbeatTimer(learnt, at(200))).toBe(learnt);
+    expect(pauseTimer(learnt, at(200), { manual: true })).toBe(learnt);
+    expect(elapsedSeconds(learnt, at(10_000))).toBe(690);
+  });
+
+  it("completeTopic counts a stale run only up to its heartbeat cutoff", () => {
+    const stale: TimerState = {
+      ...INITIAL_TIMER_STATE,
+      status: "IN_PROGRESS",
+      startedAt: T,
+      timerRunningSince: T,
+      timerLastSeenAt: T,
+    };
+    expect(completeTopic(stale, at(3600)).activeSeconds).toBe(TIMER_STALE_AFTER_SECONDS);
+  });
+
+  it("completeTopic keeps a paused timer's time and clears a manual pause", () => {
+    const paused: TimerState = {
+      ...INITIAL_TIMER_STATE,
+      status: "IN_PROGRESS",
+      startedAt: T,
+      activeSeconds: 1200,
+      timerPausedManually: true,
+    };
+    expect(completeTopic(paused, at(50))).toEqual({ ...paused, status: "LEARNT", timerPausedManually: false });
+  });
+
+  it("completeTopic on a topic never started sets startedAt and no time", () => {
+    expect(completeTopic(INITIAL_TIMER_STATE, T)).toEqual({ ...INITIAL_TIMER_STATE, status: "LEARNT", startedAt: T });
+  });
+
+  it("completeTopic leaves learnt and mastered topics unchanged", () => {
+    const learnt: TimerState = { ...INITIAL_TIMER_STATE, status: "LEARNT", startedAt: T, activeSeconds: 5 };
+    expect(completeTopic(learnt, at(10))).toBe(learnt);
+    const mastered: TimerState = { ...learnt, status: "MASTERED" };
+    expect(completeTopic(mastered, at(10))).toBe(mastered);
+  });
+
+  it("status only moves forward", () => {
+    expect(isFinishedStatus("LEARNT")).toBe(true);
+    expect(isFinishedStatus("MASTERED")).toBe(true);
+    expect(isFinishedStatus("IN_PROGRESS")).toBe(false);
+    expect(isStatusBehind("IN_PROGRESS", "LEARNT")).toBe(true);
+    expect(isStatusBehind("LEARNT", "LEARNT")).toBe(false);
+    expect(isStatusBehind("LEARNT", "IN_PROGRESS")).toBe(false);
+    expect(isStatusBehind("LEARNT", "MASTERED")).toBe(true);
   });
 });

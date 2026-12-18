@@ -11,6 +11,8 @@ import { PASS_PERCENT, QUIZ_SIZE, formatAnswer, passMark, type QuizAnswer, type 
 import type { QuizAttemptSummary, QuizOverview, QuizSessionView } from "@/lib/quiz-store";
 import { cn } from "@/lib/utils";
 
+import { useOptionalLearnProgress } from "@/components/lesson/learn-progress";
+
 import { QuizMarkdown } from "./quiz-markdown";
 import { QuizQuestion } from "./quiz-question";
 
@@ -42,6 +44,7 @@ export function QuizPanel({ topicId, slug, overview }: { topicId: string; slug: 
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const busy = useRef(false);
+  const learnProgress = useOptionalLearnProgress();
 
   async function run<T>(action: () => Promise<T>, onDone: (value: T) => void) {
     if (busy.current) return;
@@ -81,6 +84,7 @@ export function QuizPanel({ topicId, slug, overview }: { topicId: string; slug: 
         if (res.result) {
           setLastAttempt({ ...res.result, createdAt: new Date().toISOString() });
           if (res.result.passed) setEverPassed(true);
+          learnProgress?.report({ quizPassed: res.result.passed && session.kind === "LEARN", learnt: res.learnt });
         }
       },
     );

@@ -14,12 +14,15 @@ vi.mock("@/lib/auth-guard", () => ({
   }),
 }));
 vi.mock("@/lib/db", () => ({ prisma: db }));
+const learnt = vi.hoisted(() => ({ checkTopicLearntSafely: vi.fn() }));
+vi.mock("@/lib/learnt-store", () => learnt);
 
 const { markSectionRead } = await import("./progress");
 
 beforeEach(() => {
   user.current = { id: "u1", email: "s@x.io", name: "Sam", role: "STUDENT" };
-  db.lessonSection.findUnique.mockReset().mockResolvedValue({ id: "sec1" });
+  db.lessonSection.findUnique.mockReset().mockResolvedValue({ id: "sec1", topicId: "t1" });
+  learnt.checkTopicLearntSafely.mockReset().mockResolvedValue(null);
   db.sectionRead.upsert.mockReset().mockResolvedValue({});
 });
 
@@ -32,7 +35,7 @@ describe("markSectionRead", () => {
 
   it("records the read for the session user, never a client-sent one", async () => {
     const input = { sectionId: "sec1", userId: "someone-else" } as { sectionId: string };
-    await expect(markSectionRead(input)).resolves.toEqual({ ok: true });
+    await expect(markSectionRead(input)).resolves.toEqual({ ok: true, learnt: null });
     expect(db.sectionRead.upsert).toHaveBeenCalledWith({
       where: { userId_sectionId: { userId: "u1", sectionId: "sec1" } },
       create: { userId: "u1", sectionId: "sec1" },
@@ -57,7 +60,14 @@ describe("markSectionRead", () => {
     db.sectionRead.upsert.mockRejectedValue(
       new Prisma.PrismaClientKnownRequestError("Unique constraint failed", { code: "P2002", clientVersion: "6" }),
     );
-    await expect(markSectionRead({ sectionId: "sec1" })).resolves.toEqual({ ok: true });
+    await expect(markSectionRead({ sectionId: "sec1" })).resolves.toEqual({ ok: true, learnt: null });
+  });
+
+  it("runs the Learnt check for the section's topic and passes on its result", async () => {
+    const update = { timer: { status: "LEARNT" }, reviewDueAt: "2026-12-21T12:00:00.000Z" };
+    learnt.checkTopicLearntSafely.mockResolvedValue(update);
+    await expect(markSectionRead({ sectionId: "sec1" })).resolves.toEqual({ ok: true, learnt: update });
+    expect(learnt.checkTopicLearntSafely).toHaveBeenCalledWith("u1", "t1", expect.any(Date));
   });
 
   it("rethrows other database errors", async () => {

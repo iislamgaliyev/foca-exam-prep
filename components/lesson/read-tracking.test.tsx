@@ -9,7 +9,9 @@ vi.mock("@/app/actions/timer", () => ({
   resumeTimer: vi.fn(),
   timerHeartbeat: vi.fn(),
 }));
+vi.mock("@/app/actions/notes", () => ({ saveNotes: vi.fn() }));
 
+const { LearnProgressProvider } = await import("./learn-progress");
 const { LearnTopBar } = await import("./learn-top-bar");
 const { LessonSection } = await import("./lesson-section");
 const { ReadProgressProvider } = await import("./read-progress");
@@ -59,22 +61,22 @@ const sections = [
 
 function renderLesson(initialReadIds: string[] = []) {
   return render(
-    <ReadProgressProvider sectionIds={sections.map((s) => s.id)} initialReadIds={initialReadIds}>
-      <LearnTopBar
-        topicId="t1"
-        number={1}
-        title="Databases"
-        timer={{ status: "LEARNT", activeSeconds: 0, runningSince: null, lastSeenAt: null, pausedManually: false, serverNow: 0 }}
-        quizPassed={false}
-        notesComplete={false}
-      />
-      <SectionToc sections={sections} />
-      {sections.map((s) => (
-        <LessonSection key={s.id} id={s.id} anchor={s.anchor} title={s.title}>
-          <p>Body of {s.title}</p>
-        </LessonSection>
-      ))}
-    </ReadProgressProvider>,
+    <LearnProgressProvider topicId="t1" quizPassed={false} notes={{ learned: "", future: "", mistakes: "" }}>
+      <ReadProgressProvider sectionIds={sections.map((s) => s.id)} initialReadIds={initialReadIds}>
+        <LearnTopBar
+          topicId="t1"
+          number={1}
+          title="Databases"
+          timer={{ status: "LEARNT", activeSeconds: 0, runningSince: null, lastSeenAt: null, pausedManually: false, serverNow: 0 }}
+        />
+        <SectionToc sections={sections} />
+        {sections.map((s) => (
+          <LessonSection key={s.id} id={s.id} anchor={s.anchor} title={s.title}>
+            <p>Body of {s.title}</p>
+          </LessonSection>
+        ))}
+      </ReadProgressProvider>
+    </LearnProgressProvider>,
   );
 }
 
@@ -83,7 +85,7 @@ const readStep = () => screen.getByRole("list", { name: "Steps to learn this top
 beforeEach(() => {
   observers = [];
   vi.stubGlobal("IntersectionObserver", FakeIntersectionObserver);
-  markSectionRead.mockReset().mockResolvedValue({ ok: true });
+  markSectionRead.mockReset().mockResolvedValue({ ok: true, learnt: null });
 });
 
 afterEach(() => {
@@ -110,6 +112,23 @@ describe("lesson read tracking", () => {
     expect(screen.queryByRole("button", { name: "Mark read" })).not.toBeInTheDocument();
     expect(screen.getByRole("progressbar", { name: "Lesson read" })).toHaveAttribute("aria-valuenow", "100");
     await waitFor(() => expect(screen.getAllByText("2/2 read")).not.toHaveLength(0));
+  });
+
+  it("announces when reading the last section made the topic Learnt", async () => {
+    markSectionRead.mockResolvedValue({
+      ok: true,
+      learnt: {
+        timer: { status: "LEARNT", activeSeconds: 1800, runningSince: null, lastSeenAt: null, pausedManually: false, serverNow: 0 },
+        reviewDueAt: "2026-12-21T09:00:00.000Z",
+      },
+    });
+    renderLesson(["s1"]);
+    fireEvent.click(screen.getByRole("button", { name: "Mark read" }));
+    expect(await screen.findByRole("status")).toHaveTextContent("Topic learnt!");
+    expect(screen.getByRole("status")).toHaveTextContent("first review is due on 21 Dec");
+    expect(screen.getByText(/Total learning time/)).toHaveTextContent("30 min");
+    fireEvent.click(within(screen.getByRole("status")).getByRole("button", { name: "Dismiss" }));
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 
   it("marks a section read when its end is on screen after the user scrolls", () => {

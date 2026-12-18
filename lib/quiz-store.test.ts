@@ -15,7 +15,9 @@ const db = vi.hoisted(() => {
 });
 vi.mock("@/lib/db", () => ({ prisma: db }));
 
-const { QuizError, answerQuizQuestion, getQuizOverview, startQuizSession } = await import("./quiz-store");
+const { QuizError, answerQuizQuestion, getLatestQuizMistakes, getQuizOverview, startQuizSession } = await import(
+  "./quiz-store"
+);
 
 const now = new Date("2026-12-18T12:00:00Z");
 const startedAt = new Date("2026-12-18T11:58:00Z");
@@ -126,6 +128,8 @@ describe("answerQuizQuestion", () => {
     expect(out).toEqual({
       feedback: { answer: 1, correct: false, correctAnswer: 0, tolerance: null, explanation: "Because 1." },
       result: null,
+      topicId: "t1",
+      kind: "LEARN",
     });
     expect(db.quizSession.findFirst).toHaveBeenCalledWith(expect.objectContaining({ where: { id: "s1", userId: "u1" } }));
     expect(db.quizSession.updateMany).toHaveBeenCalledWith({
@@ -267,5 +271,41 @@ describe("getQuizOverview", () => {
   it("doesn't resume a quiz whose questions were removed from the bank", async () => {
     db.quizSession.findFirst.mockResolvedValue(session([], { questionIds: ["q1", "gone"] }));
     expect((await getQuizOverview("u1", "t1")).session).toBeNull();
+  });
+});
+
+describe("getLatestQuizMistakes", () => {
+  const response = (questionId: string, answer: unknown, correct: boolean) => ({
+    questionId,
+    answer,
+    correct,
+    answeredAt: now.toISOString(),
+  });
+
+  it("lists the wrong answers of the user's latest practice quiz, in the order asked", async () => {
+    byId.set("n1", question(98, { id: "n1", type: "NUMERIC", prompt: "Rate?", options: null, answer: 7.5, tolerance: 0.1 }));
+    db.quizAttempt.findFirst.mockResolvedValue({
+      answers: [response("q3", 2, false), response("q1", 0, true), response("n1", 7, false), response("gone", 0, false)],
+    });
+    const mistakes = await getLatestQuizMistakes("u1", "t1");
+    expect(db.quizAttempt.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { userId: "u1", topicId: "t1", kind: "LEARN" }, orderBy: { createdAt: "desc" } }),
+    );
+    // Questions removed from the bank ("gone") are skipped.
+    expect(mistakes).toEqual([
+      { questionId: "q3", prompt: "Question 3?", yourAnswer: "also wrong", correctAnswer: "right" },
+      { questionId: "n1", prompt: "Rate?", yourAnswer: "7", correctAnswer: "7.5 (± 0.1)" },
+    ]);
+    byId.delete("n1");
+  });
+
+  it("is empty without an attempt, with no wrong answers, or with unreadable answers", async () => {
+    db.quizAttempt.findFirst.mockResolvedValueOnce(null);
+    expect(await getLatestQuizMistakes("u1", "t1")).toEqual([]);
+    db.quizAttempt.findFirst.mockResolvedValueOnce({ answers: [response("q1", 0, true)] });
+    expect(await getLatestQuizMistakes("u1", "t1")).toEqual([]);
+    db.quizAttempt.findFirst.mockResolvedValueOnce({ answers: { broken: true } });
+    expect(await getLatestQuizMistakes("u1", "t1")).toEqual([]);
+    expect(db.question.findMany).not.toHaveBeenCalled();
   });
 });

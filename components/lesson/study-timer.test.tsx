@@ -22,6 +22,7 @@ const actions = vi.hoisted(() => ({
 }));
 vi.mock("@/app/actions/timer", () => actions);
 vi.mock("@/app/actions/progress", () => ({ markSectionRead: vi.fn() }));
+vi.mock("@/app/actions/notes", () => ({ saveNotes: vi.fn() }));
 
 function respond(transition: (state: TimerState, now: Date) => TimerState) {
   if (server.fail) return Promise.resolve({ ok: false as const, error: "Server said no." });
@@ -30,6 +31,7 @@ function respond(transition: (state: TimerState, now: Date) => TimerState) {
   return Promise.resolve({ ok: true as const, timer: toTimerSnapshot(server.state, now) });
 }
 
+const { LearnProgressProvider } = await import("./learn-progress");
 const { LearnTopBar } = await import("./learn-top-bar");
 const { ReadProgressProvider } = await import("./read-progress");
 
@@ -60,9 +62,11 @@ function renderBar(state: TimerState) {
   server.state = state;
   const snapshot: TimerSnapshot = toTimerSnapshot(state, new Date());
   return render(
-    <ReadProgressProvider sectionIds={["s1"]} initialReadIds={[]}>
-      <LearnTopBar topicId="t1" number={1} title="Databases" timer={snapshot} quizPassed={false} notesComplete={false} />
-    </ReadProgressProvider>,
+    <LearnProgressProvider topicId="t1" quizPassed={false} notes={{ learned: "", future: "", mistakes: "" }}>
+      <ReadProgressProvider sectionIds={["s1"]} initialReadIds={[]}>
+        <LearnTopBar topicId="t1" number={1} title="Databases" timer={snapshot} />
+      </ReadProgressProvider>
+    </LearnProgressProvider>,
   );
 }
 

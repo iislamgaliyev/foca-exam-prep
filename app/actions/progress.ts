@@ -5,15 +5,22 @@ import { z } from "zod";
 
 import { requireUser } from "@/lib/auth-guard";
 import { prisma } from "@/lib/db";
+import { checkTopicLearntSafely, type LearntUpdate } from "@/lib/learnt-store";
 
 const markSectionReadSchema = z.object({ sectionId: z.string().min(1).max(64) });
 
-export type MarkSectionReadResult = { ok: true } | { ok: false; error: string };
+export type MarkSectionReadResult =
+  | {
+      ok: true;
+      /** Set when this read completed the last step and the topic became Learnt. */
+      learnt: LearntUpdate | null;
+    }
+  | { ok: false; error: string };
 
 /**
  * Records that the signed-in user has read a lesson section (idempotent).
  * Called when the end of a section scrolls into view, or from its "Mark read"
- * button.
+ * button. Reading the last section may complete the topic (Learnt check).
  */
 export async function markSectionRead(input: { sectionId: string }): Promise<MarkSectionReadResult> {
   const user = await requireUser();
@@ -21,7 +28,7 @@ export async function markSectionRead(input: { sectionId: string }): Promise<Mar
   if (!parsed.success) return { ok: false, error: "Invalid section." };
   const { sectionId } = parsed.data;
 
-  const section = await prisma.lessonSection.findUnique({ where: { id: sectionId }, select: { id: true } });
+  const section = await prisma.lessonSection.findUnique({ where: { id: sectionId }, select: { id: true, topicId: true } });
   if (!section) return { ok: false, error: "This section no longer exists. Reload the page." };
 
   try {
@@ -34,5 +41,5 @@ export async function markSectionRead(input: { sectionId: string }): Promise<Mar
     // Two requests for the same section raced; the row exists either way.
     if (!(error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002")) throw error;
   }
-  return { ok: true };
+  return { ok: true, learnt: await checkTopicLearntSafely(user.id, section.topicId, new Date()) };
 }

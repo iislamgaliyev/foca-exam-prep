@@ -15,6 +15,7 @@ import {
   elapsedSeconds,
   fromTimerSnapshot,
   heartbeatTimer,
+  isStatusBehind,
   pauseTimer,
   resumeTimer,
   startLearning,
@@ -40,6 +41,8 @@ export interface StudyTimer {
   start: () => void;
   pause: () => void;
   resume: () => void;
+  /** Takes a snapshot from another action (e.g. the topic just became Learnt). */
+  adopt: (snapshot: TimerSnapshot) => void;
 }
 
 type Transition = (state: TimerState, now: Date) => TimerState;
@@ -76,6 +79,17 @@ export function useStudyTimer(topicId: string, initial: TimerSnapshot): StudyTim
 
   const serverNow = useCallback(() => new Date(Date.now() - skew.current), []);
 
+  /**
+   * Takes a snapshot from the server. Status only moves forward, so a reply
+   * that left before the topic became Learnt (e.g. a heartbeat) is ignored.
+   */
+  const adopt = useCallback((next: TimerSnapshot) => {
+    if (isStatusBehind(next.status, snapshotRef.current.status)) return;
+    skew.current = Date.now() - next.serverNow;
+    snapshotRef.current = next;
+    setSnapshot(next);
+  }, []);
+
   /** Applies `transition` locally at once, then runs `send` once earlier calls have finished. */
   const perform = useCallback(
     (transition: Transition, send: Send) => {
@@ -86,9 +100,7 @@ export function useStudyTimer(topicId: string, initial: TimerSnapshot): StudyTim
         .then(send)
         .then((result) => {
           if (result.ok) {
-            skew.current = Date.now() - result.timer.serverNow;
-            snapshotRef.current = result.timer;
-            setSnapshot(result.timer);
+            adopt(result.timer);
             setError(null);
           } else {
             setError(result.error);
@@ -96,7 +108,7 @@ export function useStudyTimer(topicId: string, initial: TimerSnapshot): StudyTim
         })
         .catch(() => setError(SAVE_FAILED));
     },
-    [serverNow],
+    [adopt, serverNow],
   );
 
   const canAutoResume = () => {
@@ -238,5 +250,6 @@ export function useStudyTimer(topicId: string, initial: TimerSnapshot): StudyTim
     start,
     pause,
     resume,
+    adopt,
   };
 }

@@ -5,7 +5,16 @@
 import { cache } from "react";
 
 import { prisma } from "./db";
-import { INITIAL_TIMER_STATE, notesComplete, readProgress, toTimerSnapshot, topicSteps, type TimerSnapshot } from "./progress";
+import { EMPTY_NOTES } from "./notes";
+import {
+  INITIAL_TIMER_STATE,
+  notesComplete,
+  readProgress,
+  toTimerSnapshot,
+  topicSteps,
+  type NoteFields,
+  type TimerSnapshot,
+} from "./progress";
 import { buildTopicOverviews, type TopicOverview, type TopicStatus } from "./topics";
 
 /** All topics with the user's progress, sorted by number. */
@@ -66,6 +75,7 @@ export interface LearnViewData {
   status: TopicStatus;
   timer: TimerSnapshot;
   quizPassed: boolean;
+  notes: NoteFields;
   notesComplete: boolean;
   steps: ReturnType<typeof topicSteps>;
 }
@@ -124,6 +134,7 @@ export async function getLearnView(userId: string, slug: string, now: Date): Pro
     status: progress?.status ?? "NOT_STARTED",
     timer: toTimerSnapshot(progress ?? INITIAL_TIMER_STATE, now),
     quizPassed,
+    notes: note ?? EMPTY_NOTES,
     notesComplete: hasNotes,
     steps: topicSteps({
       read: readProgress(

@@ -10,7 +10,7 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "./db";
 import { INITIAL_TIMER_STATE, pauseTimer, type TimerState } from "./progress";
 
-const TIMER_SELECT = {
+export const TIMER_SELECT = {
   id: true,
   status: true,
   startedAt: true,
@@ -22,7 +22,7 @@ const TIMER_SELECT = {
 
 const MAX_ATTEMPTS = 3;
 
-type Row = TimerState & { id: string };
+export type TimerRow = TimerState & { id: string };
 
 function sameState(a: TimerState, b: TimerState): boolean {
   const time = (d: Date | null) => d?.getTime() ?? null;
@@ -36,9 +36,21 @@ function sameState(a: TimerState, b: TimerState): boolean {
   );
 }
 
-function stateOf(row: Row): TimerState {
+export function stateOf(row: TimerRow): TimerState {
   const { id: _id, ...state } = row;
   return state;
+}
+
+/** Matches the row only if no timer field changed since it was read (compare-and-set). */
+export function unchangedSince(row: TimerRow) {
+  return {
+    id: row.id,
+    status: row.status,
+    activeSeconds: row.activeSeconds,
+    timerRunningSince: row.timerRunningSince,
+    timerLastSeenAt: row.timerLastSeenAt,
+    timerPausedManually: row.timerPausedManually,
+  };
 }
 
 export class TimerConflictError extends Error {
@@ -79,14 +91,7 @@ export async function updateTimer(
     }
 
     const { count } = await prisma.topicProgress.updateMany({
-      where: {
-        id: row.id,
-        status: row.status,
-        activeSeconds: row.activeSeconds,
-        timerRunningSince: row.timerRunningSince,
-        timerLastSeenAt: row.timerLastSeenAt,
-        timerPausedManually: row.timerPausedManually,
-      },
+      where: unchangedSince(row),
       data: next,
     });
     if (count === 1) return next;

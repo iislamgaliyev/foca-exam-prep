@@ -2,8 +2,9 @@
  * Per-user topic progress rules (pure; time-based helpers take `now`).
  *
  * A topic has three steps: ① read every lesson section, ② pass the quiz,
- * ③ write all three notes. M6 turns "all three done" into the LEARNT status;
- * The study timer's state transitions (M4) are at the end of this file.
+ * ③ write all three notes. When all three are done the topic becomes LEARNT
+ * (`completeTopic`, M6) and its timer stops for good. The study timer's state
+ * transitions (M4) are at the end of this file.
  */
 
 export type StepKey = "read" | "quiz" | "notes";
@@ -54,6 +55,28 @@ export function topicSteps(input: { read: ReadProgress; quizPassed: boolean; not
 
 export function completedStepCount(steps: TopicSteps): number {
   return STEP_ORDER.filter((key) => steps[key]).length;
+}
+
+/** The "Learnt" rule: every section read, the quiz passed and all three notes written. */
+export function allStepsDone(steps: TopicSteps): boolean {
+  return STEP_ORDER.every((key) => steps[key]);
+}
+
+const STATUS_RANK: Record<TopicStatus, number> = {
+  NOT_STARTED: 0,
+  IN_PROGRESS: 1,
+  LEARNT: 2,
+  MASTERED: 3,
+};
+
+/** Learnt and mastered topics are finished: their timer has stopped for good. */
+export function isFinishedStatus(status: TopicStatus): boolean {
+  return STATUS_RANK[status] >= STATUS_RANK.LEARNT;
+}
+
+/** Status only moves forward; a snapshot with an earlier status than `current` is out of date. */
+export function isStatusBehind(candidate: TopicStatus, current: TopicStatus): boolean {
+  return STATUS_RANK[candidate] < STATUS_RANK[current];
 }
 
 // ---------------------------------------------------------------------------
@@ -197,6 +220,22 @@ export function heartbeatTimer(state: TimerState, now: Date): TimerState {
   return resumeTimer(state, now, { manual: false });
 }
 
+/**
+ * The topic became Learnt: the current run (if any) is banked and the timer
+ * stops for good (no other transition touches a LEARNT topic). A topic that
+ * was never started gets `startedAt = now` and no study time. Learnt and
+ * mastered topics are unchanged. The caller checks `allStepsDone` first.
+ */
+export function completeTopic(state: TimerState, now: Date): TimerState {
+  if (isFinishedStatus(state.status)) return state;
+  return {
+    ...bankRun(state, now),
+    status: "LEARNT",
+    startedAt: state.startedAt ?? now,
+    timerPausedManually: false,
+  };
+}
+
 /** What the Learn view gets about the timer (dates as epoch ms so it crosses to the client). */
 export interface TimerSnapshot {
   status: TopicStatus;
@@ -217,6 +256,14 @@ export function toTimerSnapshot(state: TimerState, now: Date): TimerSnapshot {
     pausedManually: state.timerPausedManually,
     serverNow: now.getTime(),
   };
+}
+
+/** Sent to the Learn view when an action made the topic Learnt. */
+export interface LearntUpdate {
+  /** The stopped timer, status LEARNT. */
+  timer: TimerSnapshot;
+  /** ISO timestamp of the first review. */
+  reviewDueAt: string;
 }
 
 export function fromTimerSnapshot(snapshot: TimerSnapshot): TimerState {

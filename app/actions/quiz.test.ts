@@ -17,6 +17,9 @@ vi.mock("@/lib/quiz-store", async (importOriginal) => ({
   answerQuizQuestion: store.answerQuizQuestion,
 }));
 
+const learnt = vi.hoisted(() => ({ checkTopicLearntSafely: vi.fn() }));
+vi.mock("@/lib/learnt-store", () => learnt);
+
 const { startQuiz, submitQuizAnswer } = await import("./quiz");
 const { QuizError } = await import("@/lib/quiz-store");
 
@@ -27,7 +30,8 @@ beforeEach(() => {
   user.current = { id: "u1", email: "s@x.io", name: "Sam", role: "STUDENT" };
   db.topic.findUnique.mockReset().mockResolvedValue({ id: "t1" });
   store.startQuizSession.mockReset().mockResolvedValue(view);
-  store.answerQuizQuestion.mockReset().mockResolvedValue({ feedback, result: null });
+  store.answerQuizQuestion.mockReset().mockResolvedValue({ feedback, result: null, topicId: "t1", kind: "LEARN" });
+  learnt.checkTopicLearntSafely.mockReset().mockResolvedValue(null);
 });
 
 describe("quiz actions", () => {
@@ -93,11 +97,51 @@ describe("submitQuizAnswer", () => {
       ok: true,
       feedback,
       result: null,
+      learnt: null,
     });
-    store.answerQuizQuestion.mockResolvedValueOnce({ feedback, result: { score: 17, total: 20, passed: true } });
+    store.answerQuizQuestion.mockResolvedValueOnce({
+      feedback,
+      result: { score: 17, total: 20, passed: true },
+      topicId: "t1",
+      kind: "LEARN",
+    });
     await expect(submitQuizAnswer({ sessionId: "s1", position: 19, answer: 12.5 })).resolves.toMatchObject({
       result: { score: 17, passed: true },
     });
+  });
+
+  it("runs the Learnt check only when an answer passes a practice quiz", async () => {
+    const update = { timer: { status: "LEARNT" }, reviewDueAt: "2026-12-21T12:00:00.000Z" };
+    learnt.checkTopicLearntSafely.mockResolvedValue(update);
+
+    await submitQuizAnswer({ sessionId: "s1", position: 0, answer: 1 });
+    store.answerQuizQuestion.mockResolvedValueOnce({
+      feedback,
+      result: { score: 10, total: 20, passed: false },
+      topicId: "t1",
+      kind: "LEARN",
+    });
+    await submitQuizAnswer({ sessionId: "s1", position: 19, answer: 1 });
+    store.answerQuizQuestion.mockResolvedValueOnce({
+      feedback,
+      result: { score: 20, total: 20, passed: true },
+      topicId: "t1",
+      kind: "REVIEW",
+    });
+    await submitQuizAnswer({ sessionId: "s1", position: 19, answer: 1 });
+    expect(learnt.checkTopicLearntSafely).not.toHaveBeenCalled();
+
+    store.answerQuizQuestion.mockResolvedValueOnce({
+      feedback,
+      result: { score: 16, total: 20, passed: true },
+      topicId: "t1",
+      kind: "LEARN",
+    });
+    await expect(submitQuizAnswer({ sessionId: "s1", position: 19, answer: 1 })).resolves.toMatchObject({
+      ok: true,
+      learnt: update,
+    });
+    expect(learnt.checkTopicLearntSafely).toHaveBeenCalledWith("u1", "t1", expect.any(Date));
   });
 
   it("turns quiz problems into an error message and rethrows anything else", async () => {
