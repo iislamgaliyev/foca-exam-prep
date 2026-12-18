@@ -10,10 +10,12 @@ import { LearnTabs } from "@/components/lesson/learn-tabs";
 import { LearnTopBar } from "@/components/lesson/learn-top-bar";
 import { LessonMarkdown } from "@/components/lesson/lesson-markdown";
 import { LessonSection } from "@/components/lesson/lesson-section";
+import { QuizPanel } from "@/components/quiz/quiz-panel";
 import { ReadProgressProvider } from "@/components/lesson/read-progress";
 import { SectionToc } from "@/components/lesson/section-toc";
 import { Skeleton } from "@/components/ui/skeleton";
 import { requireUser } from "@/lib/auth-guard";
+import { getQuizOverview } from "@/lib/quiz-store";
 import { getLearnView, getTopicBySlug } from "@/lib/topic-queries";
 import { parseLearnTab, sectionAnchor, type LearnTab } from "@/lib/topics";
 
@@ -87,11 +89,9 @@ async function LearnView({ slug, tab }: { slug: string; tab: LearnTab }) {
       ) : null}
 
       {tab === "quiz" ? (
-        <EmptyState
-          icon={ClipboardCheck}
-          title="Quiz coming soon"
-          description="A 20-question practice quiz for this topic will appear here. You need 16 correct answers to pass."
-        />
+        <Suspense fallback={<QuizSkeleton />}>
+          <QuizTab userId={user.id} topicId={topic.id} slug={topic.slug} />
+        </Suspense>
       ) : null}
 
       {tab === "notes" ? (
@@ -102,6 +102,29 @@ async function LearnView({ slug, tab }: { slug: string; tab: LearnTab }) {
         />
       ) : null}
     </ReadProgressProvider>
+  );
+}
+
+async function QuizTab({ userId, topicId, slug }: { userId: string; topicId: string; slug: string }) {
+  const overview = await getQuizOverview(userId, topicId);
+  if (overview.bankSize === 0 && !overview.session) {
+    return (
+      <EmptyState
+        icon={ClipboardCheck}
+        title="No quiz questions yet"
+        description="This topic's question bank hasn't been loaded. Run the content seed and reload."
+      />
+    );
+  }
+  return <QuizPanel topicId={topicId} slug={slug} overview={overview} />;
+}
+
+function QuizSkeleton() {
+  return (
+    <div aria-busy aria-label="Loading quiz" className="mx-auto max-w-2xl space-y-4">
+      <Skeleton className="h-6 w-48" />
+      <Skeleton className="h-80 rounded-2xl" />
+    </div>
   );
 }
 

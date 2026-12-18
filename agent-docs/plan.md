@@ -31,6 +31,7 @@ Per-user progress (every one has `userId`, unique on `(userId, topicId)` / `(use
 - `SectionRead` — userId, sectionId, readAt
 - `TopicProgress` — userId, topicId, status (NOT_STARTED | IN_PROGRESS | LEARNT | MASTERED), startedAt, completedAt, activeSeconds, timerRunningSince, timerLastSeenAt (heartbeat), timerPausedManually
 - `QuizAttempt` — userId, topicId, kind (LEARN | REVIEW), score, total, passed, answers (JSON), durationSec, createdAt
+- `QuizSession` — userId, topicId, kind, questionIds (JSON), responses (JSON), answeredCount, startedAt, completedAt, attemptId: the quiz being taken, so answers are locked in on the server (added in M5)
 - `Note` — userId, topicId, learned, future, mistakes (Markdown), updatedAt
 - `Review` — userId, topicId, stage (1–3), dueAt, completedAt, passed
 
@@ -67,6 +68,7 @@ lib/auth-guard.ts                         requireUser() / requireAdmin() helpers
 lib/scheduler.ts                          review-interval logic (pure, tested)
 lib/progress.ts                           "is learnt" evaluation, timer math (pure, tested)
 lib/quiz.ts                               question sampling + grading (pure, tested)
+lib/quiz-store.ts                         quiz sessions and attempts in the DB (server-only)
 components/ui/*                           shadcn components, themed
 components/lesson/*                       Markdown renderer, callouts, Mermaid, TOC
 content/lessons, content/quizzes          authored material
@@ -158,11 +160,20 @@ agent-docs/deployment.md                  Railway setup guide
     - Only one Learn view per topic is expected. Timers of different topics aren't mutually exclusive.
     - Verified against `npm run build && next start` with real Postgres: actions without a session redirect to `/login`; resume → heartbeat → pause banks the elapsed seconds; a stale run is capped at its cutoff; concurrent pauses bank once; logout pauses the running timer and the page then redirects to `/login`.
 
-- [ ] **M5 — Quiz engine**
-  - [ ] `lib/quiz.ts`: draw 20 random questions (or the whole bank if it has fewer); grade SINGLE, MULTI, TRUE_FALSE and NUMERIC (with tolerance) on the server only (answers are never sent to the client before submission); unit tests
-  - [ ] Quiz screen: one question at a time, instant feedback with explanation, results summary, retry
-  - [ ] Save each `QuizAttempt` for the user; pass mark 80%
+- [x] **M5 — Quiz engine**
+  - [x] `lib/quiz.ts`: draw 20 random questions (or the whole bank if it has fewer); grade SINGLE, MULTI, TRUE_FALSE and NUMERIC (with tolerance) on the server only (answers are never sent to the client before submission); unit tests
+  - [x] Quiz screen: one question at a time, instant feedback with explanation, results summary, retry
+  - [x] Save each `QuizAttempt` for the user; pass mark 80%
   - *Done when:* you can complete a quiz, the attempt is saved, and tests pass
+  - Notes:
+    - **Server-held quiz sessions** (new `QuizSession` table, migration `quiz_session`). Instant feedback means each answer is checked as it is given, so the server has to remember the draw and the answers; otherwise a client could check an answer, see the explanation and then submit a different one. A session stores the drawn `questionIds` (in the order shown) and one `responses` entry per answered question (`{ questionId, answer, correct, answeredAt }`). Questions are answered in order. The **first answer to a question is locked in**: answering it again returns the stored feedback. Writes use a compare-and-set on `answeredCount` (3 attempts, like the timer), so concurrent answers are recorded once.
+    - **Flow** (`lib/quiz-store.ts`, actions in `app/actions/quiz.ts`): `startQuiz({ topicId })` draws the questions, deletes the user's unfinished session of the same kind and returns a `QuizSessionView` with `PublicQuestion`s (type, prompt, options, difficulty; never the answer, tolerance or explanation). `submitQuizAnswer({ sessionId, position, answer })` grades on the server and returns a `QuizFeedback` (the answer given, correct or not, correct answer, tolerance, explanation). The **last answer completes the session and creates the `QuizAttempt` in one transaction** (`attemptId` links them) and also returns the score. There is no separate "submit quiz" step. A quiz left unfinished resumes on reload at its first unanswered question. "Start"/"Retry" always draws a new set. A session whose questions were removed by a re-seed isn't resumed.
+    - **Grading** (`lib/quiz.ts`, pure): `parseAnswer` checks the shape against the question type (an option index in range; a non-empty MULTI set without repeats, stored sorted; a boolean; a finite number) and rejects anything else. MULTI needs exactly the right set (no partial credit). NUMERIC accepts `|given − answer| ≤ tolerance` plus a 1e-9 relative allowance for floating-point rounding. Pass = `score × 100 ≥ total × 80` (`passMark(20)` = 16; a 7-question bank needs 6). The draw is a partial Fisher–Yates shuffle (`sampleQuestions`, with an injectable `random`).
+    - **`QuizAttempt.answers`** is the `responses` array above. `durationSec` is the time from the start to each answer, with every gap capped at 5 minutes (`quizDurationSeconds`), so a quiz left open overnight doesn't count the night.
+    - **UI** (`components/quiz/`): the Quiz tab shows an intro (number of questions, bank size, pass mark, last attempt), then one question at a time with a progress bar and tally, then results with the questions to review and "Retry with new questions" (plus "Write notes" after a pass). Keyboard: Tab/arrows/Space on the native radios and checkboxes, keys 1–9 pick an option, Enter checks the answer and then moves on, and focus moves to the question and then to "Next". NUMERIC input accepts a decimal comma (`12,5`) and spaces. A comma is a thousands separator only when the text also has a dot (`1,234.5`) (`parseNumberInput`). The Quiz tab shows an empty state when the bank has no questions.
+    - **Quiz text for M9–M12 authors**: prompts, options and explanations are Markdown with GFM and KaTeX (`$…$`, `$$…$$`), rendered in the browser by `QuizMarkdown` (react-markdown + remark-math + rehype-katex). Callouts, Mermaid and Shiki aren't available there; inline code works.
+    - **For M6**: the top bar's "Pass the quiz" step comes from the server (a passed LEARN attempt) and updates on reload; M6 makes it live. Wrong answers to copy into "My mistakes" are the `correct: false` entries of the latest attempt's `answers`; `formatAnswer` turns an answer into text. **For M7**: `startQuizSession(userId, topicId, "REVIEW", now)` and the same answer flow work for review quizzes; the actions only start LEARN quizzes so far.
+    - Verified against `npm run build && next start` with real Postgres and a temporary 25-question bank, in headless Chrome: start → 20 questions; no explanation reaches the browser before its question is answered (all response bodies checked); reloading mid-quiz resumes at the same question; 15/20 is "Not passed yet" with 5 questions to review; retrying with all correct answers (keyboard only) passes; both attempts were saved with 20 answers each, and each session links to its attempt; a second user sees no attempt.
 
 - [ ] **M6 — Notes and the "Learnt" rule**
   - [ ] Notes tab with three Markdown fields (What I learnt / Notes for future / My mistakes), autosave and preview

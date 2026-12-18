@@ -65,6 +65,7 @@ model Topic {
   questions    Question[]
   progress     TopicProgress[]
   quizAttempts QuizAttempt[]
+  quizSessions QuizSession[]
   notes        Note[]
   reviews      Review[]
 }
@@ -129,6 +130,7 @@ model User {
   sectionReads SectionRead[]
   progress     TopicProgress[]
   quizAttempts QuizAttempt[]
+  quizSessions QuizSession[]
   notes        Note[]
   reviews      Review[]
 }
@@ -211,10 +213,37 @@ model QuizAttempt {
   durationSec Int      @default(0)
   createdAt   DateTime @default(now())
 
-  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
-  topic Topic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  user    User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic   Topic        @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  session QuizSession?
 
   @@index([userId, topicId, createdAt])
+  @@index([topicId])
+}
+
+// A quiz being taken: the drawn questions and the answers given so far, kept
+// on the server so answers are locked in once checked (see lib/quiz-store.ts).
+// Answering the last question completes it and creates the QuizAttempt.
+model QuizSession {
+  id            String    @id @default(cuid())
+  userId        String
+  topicId       String
+  kind          QuizKind
+  // Question ids in the order they are asked (string[]).
+  questionIds   Json
+  // One entry per answered question, in order: { questionId, answer, correct, answeredAt }.
+  responses     Json      @default("[]")
+  // responses.length, used for compare-and-set so an answer is recorded once.
+  answeredCount Int       @default(0)
+  startedAt     DateTime  @default(now())
+  completedAt   DateTime?
+  attemptId     String?   @unique
+
+  user    User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic   Topic        @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  attempt QuizAttempt? @relation(fields: [attemptId], references: [id], onDelete: SetNull)
+
+  @@index([userId, topicId, kind, completedAt])
   @@index([topicId])
 }
 
