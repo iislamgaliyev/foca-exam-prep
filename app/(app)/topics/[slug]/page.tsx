@@ -44,7 +44,7 @@ export default async function LearnPage({ params, searchParams }: Props) {
 
 async function LearnView({ slug, tab }: { slug: string; tab: LearnTab }) {
   const user = await requireUser();
-  const data = await getLearnView(user.id, slug);
+  const data = await getLearnView(user.id, slug, new Date());
   if (!data) notFound();
   const { topic, sections } = data;
   const toc = sections.map((s) => ({ id: s.id, anchor: sectionAnchor(s.slug), title: s.title }));
@@ -52,9 +52,10 @@ async function LearnView({ slug, tab }: { slug: string; tab: LearnTab }) {
   return (
     <ReadProgressProvider sectionIds={sections.map((s) => s.id)} initialReadIds={data.readSectionIds}>
       <LearnTopBar
+        topicId={topic.id}
         number={topic.number}
         title={topic.title}
-        status={data.status}
+        timer={data.timer}
         quizPassed={data.quizPassed}
         notesComplete={data.notesComplete}
       />

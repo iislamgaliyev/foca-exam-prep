@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatDateTime, formatDuration, formatShortDate, initials } from "./format";
+import { formatClock, formatDateTime, formatDuration, formatShortDate, initials } from "./format";
 
 describe("initials", () => {
   it("uses the first and last name", () => {
@@ -48,5 +48,21 @@ describe("formatShortDate", () => {
     expect(formatShortDate(new Date("2026-12-21T10:00:00Z"))).toBe("21 Dec");
     // 23:30 UTC on 31 Dec is already 1 Jan in Budapest.
     expect(formatShortDate(new Date("2026-12-31T23:30:00Z"))).toBe("1 Jan");
+  });
+});
+
+describe("formatClock", () => {
+  it("shows minutes:seconds under an hour and h:mm:ss after", () => {
+    expect(formatClock(0)).toBe("0:00");
+    expect(formatClock(9)).toBe("0:09");
+    expect(formatClock(754)).toBe("12:34");
+    expect(formatClock(3723)).toBe("1:02:03");
+    expect(formatClock(36_000)).toBe("10:00:00");
+  });
+
+  it("floors fractions and clamps bad input to zero", () => {
+    expect(formatClock(59.9)).toBe("0:59");
+    expect(formatClock(-5)).toBe("0:00");
+    expect(formatClock(Number.NaN)).toBe("0:00");
   });
 });

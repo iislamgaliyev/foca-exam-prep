@@ -51,15 +51,15 @@ enum QuizKind {
 // ---------------------------------------------------------------------------
 
 model Topic {
-  id               String       @id @default(cuid())
-  number           Int          @unique
-  slug             String       @unique
+  id               String   @id @default(cuid())
+  number           Int      @unique
+  slug             String   @unique
   title            String
   category         Category
   summary          String
   estimatedMinutes Int
-  createdAt        DateTime     @default(now())
-  updatedAt        DateTime     @updatedAt
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
 
   sections     LessonSection[]
   questions    Question[]
@@ -173,16 +173,23 @@ model SectionRead {
 }
 
 model TopicProgress {
-  id                String      @id @default(cuid())
-  userId            String
-  topicId           String
-  status            TopicStatus @default(NOT_STARTED)
-  startedAt         DateTime?
-  completedAt       DateTime?
+  id                  String      @id @default(cuid())
+  userId              String
+  topicId             String
+  status              TopicStatus @default(NOT_STARTED)
+  startedAt           DateTime?
+  completedAt         DateTime?
   // Learning time accumulated while the timer was running (excludes the
   // current run, which is now - timerRunningSince).
-  activeSeconds     Int         @default(0)
-  timerRunningSince DateTime?
+  activeSeconds       Int         @default(0)
+  timerRunningSince   DateTime?
+  // Last heartbeat from an open Learn view while the timer runs. A run is
+  // only counted up to timerLastSeenAt + a grace period, so a closed tab or
+  // a sleeping laptop doesn't keep adding time (see lib/progress.ts).
+  timerLastSeenAt     DateTime?
+  // True after the user pressed Pause; the Learn view then doesn't resume
+  // the timer on its own (it does after an automatic pause).
+  timerPausedManually Boolean     @default(false)
 
   user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
   topic Topic @relation(fields: [topicId], references: [id], onDelete: Cascade)

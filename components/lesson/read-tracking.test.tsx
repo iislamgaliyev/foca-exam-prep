@@ -3,6 +3,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const markSectionRead = vi.hoisted(() => vi.fn());
 vi.mock("@/app/actions/progress", () => ({ markSectionRead }));
+vi.mock("@/app/actions/timer", () => ({
+  startLearning: vi.fn(),
+  pauseTimer: vi.fn(),
+  resumeTimer: vi.fn(),
+  timerHeartbeat: vi.fn(),
+}));
 
 const { LearnTopBar } = await import("./learn-top-bar");
 const { LessonSection } = await import("./lesson-section");
@@ -54,7 +60,14 @@ const sections = [
 function renderLesson(initialReadIds: string[] = []) {
   return render(
     <ReadProgressProvider sectionIds={sections.map((s) => s.id)} initialReadIds={initialReadIds}>
-      <LearnTopBar number={1} title="Databases" status="IN_PROGRESS" quizPassed={false} notesComplete={false} />
+      <LearnTopBar
+        topicId="t1"
+        number={1}
+        title="Databases"
+        timer={{ status: "LEARNT", activeSeconds: 0, runningSince: null, lastSeenAt: null, pausedManually: false, serverNow: 0 }}
+        quizPassed={false}
+        notesComplete={false}
+      />
       <SectionToc sections={sections} />
       {sections.map((s) => (
         <LessonSection key={s.id} id={s.id} anchor={s.anchor} title={s.title}>

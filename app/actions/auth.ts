@@ -3,10 +3,12 @@
 import { AuthError } from "next-auth";
 
 import { LockedOutError, signIn, signOut } from "@/auth";
+import { currentUser } from "@/lib/auth-guard";
 import { fieldErrors, formValues, loginSchema } from "@/lib/auth-schemas";
 import { INVALID_LOGIN_MESSAGE, type FormState } from "@/lib/form-state";
 import { safeCallbackUrl } from "@/lib/login";
 import { minutesUntil } from "@/lib/rate-limit";
+import { pauseAllTimers } from "@/lib/timer-store";
 
 export async function login(_prev: FormState, formData: FormData): Promise<FormState> {
   const values = formValues(formData);
@@ -34,5 +36,15 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
 }
 
 export async function logout(): Promise<void> {
+  // Stop the study timer so time isn't counted while signed out.
+  const user = await currentUser();
+  if (user) {
+    try {
+      await pauseAllTimers(user.id, new Date());
+    } catch (error) {
+      // Never block logging out; an unpaused run stops counting at its heartbeat cutoff anyway.
+      console.error("Couldn't pause timers on logout", error);
+    }
+  }
   await signOut({ redirectTo: "/login" });
 }

@@ -37,3 +37,12 @@ export function formatDuration(totalSeconds: number): string {
 export function formatShortDate(date: Date): string {
   return new Intl.DateTimeFormat("en-GB", { timeZone: EXAM_TIME_ZONE, day: "numeric", month: "short" }).format(date);
 }
+
+/** A running clock: "0:00", "12:34", "1:02:03". */
+export function formatClock(totalSeconds: number): string {
+  const s = Number.isFinite(totalSeconds) ? Math.max(0, Math.floor(totalSeconds)) : 0;
+  const hours = Math.floor(s / 3600);
+  const minutes = Math.floor((s % 3600) / 60);
+  const seconds = String(s % 60).padStart(2, "0");
+  return hours > 0 ? `${hours}:${String(minutes).padStart(2, "0")}:${seconds}` : `${minutes}:${seconds}`;
+}

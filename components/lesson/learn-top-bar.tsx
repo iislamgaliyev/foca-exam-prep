@@ -4,27 +4,32 @@ import { ArrowLeft, Check, X } from "lucide-react";
 import Link from "next/link";
 
 import { StatusChip } from "@/components/topics/status-chip";
-import { STEP_LABELS, STEP_ORDER, type StepKey } from "@/lib/progress";
-import type { TopicStatus } from "@/lib/topics";
+import { STEP_LABELS, STEP_ORDER, type StepKey, type TimerSnapshot } from "@/lib/progress";
 import { cn } from "@/lib/utils";
 
 import { useReadProgress } from "./read-progress";
+import { StudyTimerControls } from "./study-timer";
+import { useStudyTimer } from "./use-study-timer";
 
-/** Sticky bar of the Learn view: topic title, status and the live 3-step checklist. */
+/** Sticky bar of the Learn view: topic title, status, study timer and the live 3-step checklist. */
 export function LearnTopBar({
+  topicId,
   number,
   title,
-  status,
+  timer: initialTimer,
   quizPassed,
   notesComplete,
 }: {
+  topicId: string;
   number: number;
   title: string;
-  status: TopicStatus;
+  timer: TimerSnapshot;
   quizPassed: boolean;
   notesComplete: boolean;
 }) {
-  const { progress, error, dismissError } = useReadProgress();
+  const { progress, error: readError, dismissError: dismissReadError } = useReadProgress();
+  const timer = useStudyTimer(topicId, initialTimer);
+  const status = timer.snapshot.status;
   const done: Record<StepKey, boolean> = { read: progress.complete, quiz: quizPassed, notes: notesComplete };
   const detail: Record<StepKey, string | null> = {
     read: `${progress.read}/${progress.total}`,
@@ -51,41 +56,53 @@ export function LearnTopBar({
           <StatusChip status={status} className="hidden sm:inline-flex" />
         </div>
 
-        <ol aria-label="Steps to learn this topic" className="flex flex-wrap items-center gap-2">
-          {STEP_ORDER.map((key, index) => (
-            <li
-              key={key}
-              data-step={key}
-              data-done={done[key] ? "" : undefined}
-              className={cn(
-                "flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ring-1",
-                done[key] ? "bg-success-soft text-[#4f6b45] ring-success/40" : "bg-card text-muted-foreground ring-border",
-              )}
-            >
-              <span
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <StudyTimerControls timer={timer} />
+          <ol aria-label="Steps to learn this topic" className="flex flex-wrap items-center gap-2">
+            {STEP_ORDER.map((key, index) => (
+              <li
+                key={key}
+                data-step={key}
+                data-done={done[key] ? "" : undefined}
                 className={cn(
-                  "flex size-4 items-center justify-center rounded-full text-[0.65rem]",
-                  done[key] ? "bg-success text-success-foreground" : "bg-muted",
+                  "flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ring-1",
+                  done[key] ? "bg-success-soft text-[#4f6b45] ring-success/40" : "bg-card text-muted-foreground ring-border",
                 )}
               >
-                {done[key] ? <Check aria-hidden className="size-2.5" strokeWidth={3} /> : index + 1}
-              </span>
-              {STEP_LABELS[key]}
-              {detail[key] ? <span className="tabular-nums">· {detail[key]}</span> : null}
-              <span className="sr-only">{done[key] ? " (done)" : " (not done yet)"}</span>
-            </li>
-          ))}
-        </ol>
+                <span
+                  className={cn(
+                    "flex size-4 items-center justify-center rounded-full text-[0.65rem]",
+                    done[key] ? "bg-success text-success-foreground" : "bg-muted",
+                  )}
+                >
+                  {done[key] ? <Check aria-hidden className="size-2.5" strokeWidth={3} /> : index + 1}
+                </span>
+                {STEP_LABELS[key]}
+                {detail[key] ? <span className="tabular-nums">· {detail[key]}</span> : null}
+                <span className="sr-only">{done[key] ? " (done)" : " (not done yet)"}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
 
-      {error ? (
-        <div role="alert" className="mb-3 flex items-start gap-2 rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">
-          <span className="flex-1">{error}</span>
-          <button type="button" onClick={dismissError} aria-label="Dismiss" className="rounded p-0.5 hover:bg-destructive/10">
-            <X aria-hidden className="size-4" />
-          </button>
-        </div>
-      ) : null}
+      {[
+        { key: "timer", message: timer.error, dismiss: timer.dismissError },
+        { key: "read", message: readError, dismiss: dismissReadError },
+      ].map(({ key, message, dismiss }) =>
+        message ? (
+          <div
+            key={key}
+            role="alert"
+            className="mb-3 flex items-start gap-2 rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive"
+          >
+            <span className="flex-1">{message}</span>
+            <button type="button" onClick={dismiss} aria-label="Dismiss" className="rounded p-0.5 hover:bg-destructive/10">
+              <X aria-hidden className="size-4" />
+            </button>
+          </div>
+        ) : null,
+      )}
 
       <div
         role="progressbar"

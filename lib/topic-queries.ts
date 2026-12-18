@@ -5,7 +5,7 @@
 import { cache } from "react";
 
 import { prisma } from "./db";
-import { notesComplete, readProgress, topicSteps } from "./progress";
+import { INITIAL_TIMER_STATE, notesComplete, readProgress, toTimerSnapshot, topicSteps, type TimerSnapshot } from "./progress";
 import { buildTopicOverviews, type TopicOverview, type TopicStatus } from "./topics";
 
 /** All topics with the user's progress, sorted by number. */
@@ -27,7 +27,7 @@ export async function getTopicOverviews(userId: string, now: Date): Promise<Topi
     prisma.sectionRead.findMany({ where: { userId }, select: { sectionId: true } }),
     prisma.topicProgress.findMany({
       where: { userId },
-      select: { topicId: true, status: true, activeSeconds: true, timerRunningSince: true },
+      select: { topicId: true, status: true, activeSeconds: true, timerRunningSince: true, timerLastSeenAt: true },
     }),
     prisma.quizAttempt.findMany({
       where: { userId, kind: "LEARN", passed: true },
@@ -64,13 +64,14 @@ export interface LearnViewData {
   sections: { id: string; slug: string; title: string; markdown: string }[];
   readSectionIds: string[];
   status: TopicStatus;
+  timer: TimerSnapshot;
   quizPassed: boolean;
   notesComplete: boolean;
   steps: ReturnType<typeof topicSteps>;
 }
 
 /** One topic's lesson and the user's progress on it, or null if the slug is unknown. */
-export async function getLearnView(userId: string, slug: string): Promise<LearnViewData | null> {
+export async function getLearnView(userId: string, slug: string, now: Date): Promise<LearnViewData | null> {
   const topic = await prisma.topic.findUnique({
     where: { slug },
     select: {
@@ -94,7 +95,14 @@ export async function getLearnView(userId: string, slug: string): Promise<LearnV
     }),
     prisma.topicProgress.findUnique({
       where: { userId_topicId: { userId, topicId: topic.id } },
-      select: { status: true },
+      select: {
+        status: true,
+        startedAt: true,
+        activeSeconds: true,
+        timerRunningSince: true,
+        timerLastSeenAt: true,
+        timerPausedManually: true,
+      },
     }),
     prisma.quizAttempt.findFirst({
       where: { userId, topicId: topic.id, kind: "LEARN", passed: true },
@@ -114,6 +122,7 @@ export async function getLearnView(userId: string, slug: string): Promise<LearnV
     sections,
     readSectionIds,
     status: progress?.status ?? "NOT_STARTED",
+    timer: toTimerSnapshot(progress ?? INITIAL_TIMER_STATE, now),
     quizPassed,
     notesComplete: hasNotes,
     steps: topicSteps({

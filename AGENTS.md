@@ -77,7 +77,7 @@ agent-docs/                   plan.md (tracker), deployment.md
 ## Domain rules (don't change these without updating the plan)
 
 - **Topic is "Learnt"** (per user) only when *all three* are true: every lesson section has been read, the quiz has been passed, and all three note fields are non-empty.
-- **Timer**: starts on "Start learning". It is stored on the server as `timerRunningSince` + `activeSeconds`, so it survives reloads. It auto-pauses when the tab is hidden or after 5 minutes idle, and stops for good when the topic becomes Learnt. Review time is tracked separately.
+- **Timer**: starts on "Start learning". It is stored on the server as `timerRunningSince` + `activeSeconds`, so it survives reloads. While it runs the Learn view sends a heartbeat (`timerLastSeenAt`) every minute, and a run without heartbeats stops counting after 150 seconds (see the M4 notes in the plan). It auto-pauses when the tab is hidden or after 5 minutes idle, and stops for good when the topic becomes Learnt. Review time is tracked separately.
 - **Quiz**: 20 random questions from a bank of about 35 (minimum 30), pass mark ≥ 80% (16 of 20 correct). Question types are SINGLE, MULTI, TRUE_FALSE and NUMERIC (with tolerance). **Grading happens on the server only.** Correct answers never reach the client before the answer is submitted. Wrong answers are pre-filled into the "My mistakes" note.
 - **Spaced review**: after a topic is Learnt, the first review is due in 3 days, then 5, then 7, after which the topic is MASTERED. A failed review comes back in 1 day at the same stage. Reviews that would fall after Jan 6, 2027 are moved to Jan 6.
 - **Pace**: the target is to finish all new topics by about Dec 31, leaving the last week for reviews.

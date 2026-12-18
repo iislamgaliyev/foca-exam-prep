@@ -29,7 +29,7 @@ Accounts:
 
 Per-user progress (every one has `userId`, unique on `(userId, topicId)` / `(userId, sectionId)` where relevant):
 - `SectionRead` — userId, sectionId, readAt
-- `TopicProgress` — userId, topicId, status (NOT_STARTED | IN_PROGRESS | LEARNT | MASTERED), startedAt, completedAt, activeSeconds, timerRunningSince
+- `TopicProgress` — userId, topicId, status (NOT_STARTED | IN_PROGRESS | LEARNT | MASTERED), startedAt, completedAt, activeSeconds, timerRunningSince, timerLastSeenAt (heartbeat), timerPausedManually
 - `QuizAttempt` — userId, topicId, kind (LEARN | REVIEW), score, total, passed, answers (JSON), durationSec, createdAt
 - `Note` — userId, topicId, learned, future, mistakes (Markdown), updatedAt
 - `Review` — userId, topicId, stage (1–3), dueAt, completedAt, passed
@@ -141,12 +141,22 @@ agent-docs/deployment.md                  Railway setup guide
     - **Learn view**: tabs are links (`?tab=quiz|notes`; anything else means the lesson). Quiz and Notes show "coming soon" empty states until M5/M6. The page checks the slug before its `<Suspense>` boundary so unknown topics return a real 404. Section anchors are `section-<slug>`.
     - ESLint now ignores unused bindings prefixed with `_` (used to drop react-markdown's `node` prop).
 
-- [ ] **M4 — Study timer**
-  - [ ] "Start learning" button starts the timer; status changes to IN_PROGRESS
-  - [ ] Server-side timestamps (`timerRunningSince`, `activeSeconds`) per user; manual pause and resume
-  - [ ] Auto-pause when the tab is hidden or after 5 minutes idle, and resume on return; pause the running timer on logout
-  - [ ] Unit tests for timer maths in `lib/progress.ts`
+- [x] **M4 — Study timer**
+  - [x] "Start learning" button starts the timer; status changes to IN_PROGRESS
+  - [x] Server-side timestamps (`timerRunningSince`, `activeSeconds`) per user; manual pause and resume
+  - [x] Auto-pause when the tab is hidden or after 5 minutes idle, and resume on return; pause the running timer on logout
+  - [x] Unit tests for timer maths in `lib/progress.ts`
   - *Done when:* time keeps counting correctly across reloads and pauses, and tests pass
+  - Notes:
+    - **Two new `TopicProgress` columns** (migration `timer_heartbeat`): `timerLastSeenAt` and `timerPausedManually`. While the timer runs, the open Learn view sends a heartbeat every 60 s (`HEARTBEAT_SECONDS`). A run only counts up to `timerLastSeenAt + 150 s` (`TIMER_STALE_AFTER_SECONDS`), so a tab closed without pausing, a browser crash or a sleeping laptop adds at most 2.5 minutes. The next resume/heartbeat banks a stale run up to that cutoff and starts a new run from now. `elapsedSeconds` applies the same cutoff everywhere (topic cards too); without a `timerLastSeenAt` the run start counts as the last heartbeat.
+    - **State machine** (pure, `lib/progress.ts`): `startLearning` (NOT_STARTED → IN_PROGRESS + run; on IN_PROGRESS it is a manual resume), `resumeTimer({manual})`, `pauseTimer({manual, idleSeconds})`, `heartbeatTimer`. Each takes `now`. All of them leave LEARNT/MASTERED unchanged, and only `startLearning` acts on NOT_STARTED. M6 must bank the current run and clear `timerRunningSince` when it sets LEARNT (the timer then stays stopped because no transition touches LEARNT).
+    - **Manual vs automatic**: Pause/Resume buttons are manual. A manual pause sets `timerPausedManually`, and then nothing resumes the timer automatically, on any device, until the user presses Resume. Automatic pauses (tab hidden, idle, leaving the page, logout) don't set it, so the Learn view resumes on return: page opened, tab visible again, or any pointer/key/wheel/scroll/touch activity.
+    - **Idle**: after `IDLE_TIMEOUT_SECONDS` (300) without activity the client pauses with `idleSeconds` = time since the last activity, and those seconds aren't counted. The server ignores `idleSeconds` below 300, so a client can only discount real idle stretches. The cap means a laptop that sleeps with the page open and wakes later is handled the same way.
+    - **Server side**: actions in `app/actions/timer.ts` (`startLearning`, `pauseTimer`, `resumeTimer`, `timerHeartbeat`) are thin: `requireUser()` + zod + `updateTimer` (`lib/timer-store.ts`). That function reads the row, applies the pure transition and writes it with a compare-and-set `updateMany` on all timer fields (3 attempts, then `TimerConflictError` → an `{ ok: false }` result). Concurrent pauses/heartbeats therefore never bank a run twice. No row is created until "Start learning". The actions return a `TimerSnapshot` (epoch ms + `serverNow`, which the client uses to correct clock skew). No `revalidatePath`: the top bar's status chip reads the timer's status on the client.
+    - **Client**: `components/lesson/use-study-timer.ts` applies the same pure transition optimistically, then sends actions one at a time through a promise queue (keeps order under Strict Mode's double effects and on unmount), and adopts the server's snapshot. Failures show an alert in the top bar. `StudyTimerControls` (`study-timer.tsx`) shows "Start learning", then the clock with Pause/Resume and "Paused · tab hidden / idle". LEARNT/MASTERED show the total only. The Learn view loads the snapshot in `getLearnView(userId, slug, now)`.
+    - **Logout** (`app/actions/auth.ts`) calls `pauseAllTimers(user.id, now)` before signing out, as an automatic pause. A failure there is logged and doesn't block the logout.
+    - Only one Learn view per topic is expected. Timers of different topics aren't mutually exclusive.
+    - Verified against `npm run build && next start` with real Postgres: actions without a session redirect to `/login`; resume → heartbeat → pause banks the elapsed seconds; a stale run is capped at its cutoff; concurrent pauses bank once; logout pauses the running timer and the page then redirects to `/login`.
 
 - [ ] **M5 — Quiz engine**
   - [ ] `lib/quiz.ts`: draw 20 random questions (or the whole bank if it has fewer); grade SINGLE, MULTI, TRUE_FALSE and NUMERIC (with tolerance) on the server only (answers are never sent to the client before submission); unit tests

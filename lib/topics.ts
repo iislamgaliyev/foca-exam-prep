@@ -3,9 +3,9 @@
  * the search / filter used on /topics (pure; no DB access).
  */
 import type { Category } from "./content";
-import { elapsedSeconds, notesComplete, readProgress, topicSteps, type NoteFields, type ReadProgress, type TopicSteps } from "./progress";
+import { elapsedSeconds, notesComplete, readProgress, topicSteps, type NoteFields, type TopicStatus, type ReadProgress, type TopicSteps } from "./progress";
 
-export type TopicStatus = "NOT_STARTED" | "IN_PROGRESS" | "LEARNT" | "MASTERED";
+export type { TopicStatus } from "./progress";
 
 export const STATUS_LABELS: Record<TopicStatus, string> = {
   NOT_STARTED: "Not started",
@@ -52,7 +52,13 @@ export interface TopicOverviewInput {
     sectionIds: string[];
   }[];
   readSectionIds: Iterable<string>;
-  progress: { topicId: string; status: TopicStatus; activeSeconds: number; timerRunningSince: Date | null }[];
+  progress: {
+    topicId: string;
+    status: TopicStatus;
+    activeSeconds: number;
+    timerRunningSince: Date | null;
+    timerLastSeenAt?: Date | null;
+  }[];
   passedQuizTopicIds: Iterable<string>;
   notes: (NoteFields & { topicId: string })[];
   openReviews: { topicId: string; dueAt: Date }[];
