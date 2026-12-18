@@ -1,0 +1,515 @@
+{
+  "topic": 1,
+  "questions": [
+    {
+      "id": "t1-01",
+      "type": "SINGLE",
+      "prompt": "Two transactions read the same account balance at the same time, and one update overwrites the other (a *lost update*). Which DBMS task prevents this?",
+      "options": [
+        "Recovery",
+        "Concurrency control",
+        "Query optimisation",
+        "Authorisation"
+      ],
+      "answer": 1,
+      "explanation": "Concurrency control (for example locking) makes concurrent transactions behave as if they ran one after the other, so no update is lost. Recovery deals with failures such as crashes, not with simultaneous users.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-02",
+      "type": "SINGLE",
+      "prompt": "The DBA creates a new index on Enrolment(cid). No application program and no part of the conceptual schema has to change. This is an example of:",
+      "options": [
+        "Physical data independence",
+        "Logical data independence",
+        "Entity integrity",
+        "Referential integrity"
+      ],
+      "answer": 0,
+      "explanation": "An index is part of the internal (physical) level. Changing the internal schema without changing the conceptual schema is physical data independence. Logical independence concerns changes of the conceptual schema.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-03",
+      "type": "SINGLE",
+      "prompt": "In the ANSI/SPARC three-schema architecture, which level can have **many** schemas?",
+      "options": [
+        "Internal level",
+        "Conceptual level",
+        "External level",
+        "None: each level has exactly one schema"
+      ],
+      "answer": 2,
+      "explanation": "The external level contains many views, one for each user group. There is exactly one conceptual schema and one internal schema per database.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-04",
+      "type": "SINGLE",
+      "prompt": "Which DBMS component moves disk pages into main memory and decides which pages to keep there?",
+      "options": [
+        "File manager",
+        "Catalog (data dictionary)",
+        "Query optimizer",
+        "Buffer manager"
+      ],
+      "answer": 3,
+      "explanation": "The buffer manager manages main memory as a cache for disk pages. The file manager allocates disk space, the catalog stores metadata, and the optimizer chooses execution plans.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-05",
+      "type": "SINGLE",
+      "prompt": "Which ACID property guarantees that the changes of a committed transaction survive a later system crash?",
+      "options": [
+        "Atomicity",
+        "Consistency",
+        "Isolation",
+        "Durability"
+      ],
+      "answer": 3,
+      "explanation": "Durability means committed changes are permanent, which the recovery system ensures with the log. Atomicity is 'all or nothing', isolation hides concurrent half-finished work, consistency means valid state to valid state.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-06",
+      "type": "SINGLE",
+      "prompt": "Which of the following is **not** a property of a relation in the relational model?",
+      "options": [
+        "It contains no duplicate tuples",
+        "Every attribute value is atomic",
+        "Its tuples are ordered by the primary key",
+        "Attribute names within the relation are distinct"
+      ],
+      "answer": 2,
+      "explanation": "A relation is a set of tuples, so its tuples have no order at all. Sorting (ORDER BY) is only a way of displaying a result. The other three options are genuine properties of relations.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-07",
+      "type": "SINGLE",
+      "prompt": "Use the running example: Student(sid, name, major, year) with 4 tuples (S1 Anna BI 2, S2 Bence CS 3, S3 Csilla BI 3, S4 David Econ 1), Course(cid, title, credits, dept) with 3 tuples (C1 Databases 5, C2 Statistics 4, C3 Accounting 3) and Enrolment(sid, cid, grade) with 7 tuples: (S1,C1,5), (S1,C2,4), (S1,C3,3), (S2,C1,3), (S2,C2,5), (S3,C1,4), (S3,C3,2). The insert Enrolment(S9, C1, 4) is rejected because there is no student S9. Which constraint is violated?",
+      "options": [
+        "Domain constraint",
+        "Key constraint",
+        "Entity integrity",
+        "Referential integrity"
+      ],
+      "answer": 3,
+      "explanation": "Enrolment.sid is a foreign key to Student.sid. A foreign-key value must match an existing primary-key value (or be NULL), so S9 violates referential integrity. The grade 4 is in the domain and (S9, C1) is not a duplicate key.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-08",
+      "type": "SINGLE",
+      "prompt": "The insert Student(NULL, 'Eszter', 'BI', 1), where sid is the primary key, is rejected. Which constraint is violated?",
+      "options": [
+        "Entity integrity",
+        "Referential integrity",
+        "Domain constraint",
+        "A semantic (business-rule) constraint"
+      ],
+      "answer": 0,
+      "explanation": "Entity integrity states that no attribute of the primary key may be NULL. Referential integrity concerns foreign keys, not primary keys.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-09",
+      "type": "SINGLE",
+      "prompt": "Which statement is the definition of a **candidate key**?",
+      "options": [
+        "Any set of attributes whose values are unique for every tuple",
+        "A minimal superkey: a superkey from which no attribute can be removed",
+        "The key chosen by the designer as the main identifier",
+        "A set of attributes that refers to the primary key of another relation"
+      ],
+      "answer": 1,
+      "explanation": "A candidate key needs uniqueness and minimality. The first option describes a superkey (not necessarily minimal), the third a primary key, the fourth a foreign key.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-10",
+      "type": "SINGLE",
+      "prompt": "Employee(empID, taxID, email, name, dept): empID, taxID and email are each unique; names and departments repeat. What is {empID, name}?",
+      "options": [
+        "A candidate key",
+        "The primary key",
+        "A superkey but not a candidate key",
+        "Not a superkey"
+      ],
+      "answer": 2,
+      "explanation": "{empID, name} is unique because it contains empID, so it is a superkey. It is not minimal: removing name leaves {empID}, which is still unique. Therefore it is not a candidate key.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-11",
+      "type": "SINGLE",
+      "prompt": "Which statement about foreign keys is correct?",
+      "options": [
+        "Foreign-key values must be unique in the referencing relation",
+        "A foreign key refers to a candidate (usually the primary) key of the referenced relation and may be NULL unless declared NOT NULL",
+        "A foreign key must have the same attribute name as the key it references",
+        "A foreign key can never be part of the primary key of its own relation"
+      ],
+      "answer": 1,
+      "explanation": "Many Enrolment rows have sid S1, so foreign keys need not be unique. Names may differ (only the domains must match), and in Enrolment(sid, cid, grade) the foreign keys sid and cid form the primary key.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-12",
+      "type": "SINGLE",
+      "prompt": "Which relational algebra operator corresponds to SQL's `WHERE` clause?",
+      "options": [
+        "Selection $\\sigma$",
+        "Projection $\\pi$",
+        "Rename $\\rho$",
+        "Cartesian product $\\times$"
+      ],
+      "answer": 0,
+      "explanation": "`WHERE` filters rows, which is selection $\\sigma$. SQL's `SELECT` clause (the column list) corresponds to projection $\\pi$, a common source of confusion.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-13",
+      "type": "SINGLE",
+      "prompt": "Use the running example: Student(sid, name, major, year) with 4 tuples (S1 Anna BI 2, S2 Bence CS 3, S3 Csilla BI 3, S4 David Econ 1), Course(cid, title, credits, dept) with 3 tuples (C1 Databases 5, C2 Statistics 4, C3 Accounting 3) and Enrolment(sid, cid, grade) with 7 tuples: (S1,C1,5), (S1,C2,4), (S1,C3,3), (S2,C1,3), (S2,C2,5), (S3,C1,4), (S3,C3,2). How many tuples does $\\pi_{major}(Student)$ contain?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "The major values are BI, CS, BI, Econ. Projection in relational algebra removes duplicates, so the result is {BI, CS, Econ}: 3 tuples.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-14",
+      "type": "SINGLE",
+      "prompt": "Use the running example: Student(sid, name, major, year) with 4 tuples (S1 Anna BI 2, S2 Bence CS 3, S3 Csilla BI 3, S4 David Econ 1), Course(cid, title, credits, dept) with 3 tuples (C1 Databases 5, C2 Statistics 4, C3 Accounting 3) and Enrolment(sid, cid, grade) with 7 tuples: (S1,C1,5), (S1,C2,4), (S1,C3,3), (S2,C1,3), (S2,C2,5), (S3,C1,4), (S3,C3,2). What are the degree and the cardinality of $Student \\times Enrolment$?",
+      "options": [
+        "Degree 12, cardinality 28",
+        "Degree 7, cardinality 11",
+        "Degree 12, cardinality 11",
+        "Degree 7, cardinality 28"
+      ],
+      "answer": 3,
+      "explanation": "The degree of a Cartesian product is the sum of the degrees: $4 + 3 = 7$. The cardinality is the product of the cardinalities: $4 \\cdot 7 = 28$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-15",
+      "type": "SINGLE",
+      "prompt": "Which operators require their two operands to be **union-compatible**?",
+      "options": [
+        "Selection and projection",
+        "Union, intersection and difference",
+        "Cartesian product and theta join",
+        "Rename and division"
+      ],
+      "answer": 1,
+      "explanation": "The set operations union, intersection and difference need the same degree and compatible domains position by position. The Cartesian product and joins work on any two relations.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-16",
+      "type": "SINGLE",
+      "prompt": "Use the running example: Student(sid, name, major, year) with 4 tuples (S1 Anna BI 2, S2 Bence CS 3, S3 Csilla BI 3, S4 David Econ 1), Course(cid, title, credits, dept) with 3 tuples (C1 Databases 5, C2 Statistics 4, C3 Accounting 3) and Enrolment(sid, cid, grade) with 7 tuples: (S1,C1,5), (S1,C2,4), (S1,C3,3), (S2,C1,3), (S2,C2,5), (S3,C1,4), (S3,C3,2). What is the result of $\\pi_{sid}(Student) - \\pi_{sid}(Enrolment)$?",
+      "options": [
+        "The empty relation",
+        "{S1, S2, S3}",
+        "{S1, S4}",
+        "{S4}"
+      ],
+      "answer": 3,
+      "explanation": "$\\pi_{sid}(Student)$ = {S1, S2, S3, S4} and $\\pi_{sid}(Enrolment)$ = {S1, S2, S3}. The difference keeps the students with no enrolment: {S4}.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-17",
+      "type": "SINGLE",
+      "prompt": "Use the running example: Student(sid, name, major, year) with 4 tuples (S1 Anna BI 2, S2 Bence CS 3, S3 Csilla BI 3, S4 David Econ 1), Course(cid, title, credits, dept) with 3 tuples (C1 Databases 5, C2 Statistics 4, C3 Accounting 3) and Enrolment(sid, cid, grade) with 7 tuples: (S1,C1,5), (S1,C2,4), (S1,C3,3), (S2,C1,3), (S2,C2,5), (S3,C1,4), (S3,C3,2). What is the degree of the natural join $Student \\bowtie Enrolment$?",
+      "options": [
+        "7",
+        "8",
+        "6",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "The natural join keeps one copy of each common attribute. Student has 4 attributes, Enrolment 3, and they share sid: $4 + 3 - 1 = 6$. An equijoin would keep both sid columns and have degree 7.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-18",
+      "type": "SINGLE",
+      "prompt": "Query: \"list **all** students with their courses and grades, including students who are not enrolled in any course\". Which operation is needed?",
+      "options": [
+        "Left outer join Student ⟕ Enrolment",
+        "Natural join $Student \\bowtie Enrolment$",
+        "Division $Student \\div Enrolment$",
+        "Intersection $Student \\cap Enrolment$"
+      ],
+      "answer": 0,
+      "explanation": "An inner (natural) join drops students without a matching enrolment. The left outer join keeps every Student tuple and fills cid and grade with NULL where there is no partner.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-19",
+      "type": "SINGLE",
+      "prompt": "Which relational algebra operator is designed for queries such as \"students who took **all** courses\"?",
+      "options": [
+        "Union",
+        "Set difference",
+        "Division",
+        "Cartesian product"
+      ],
+      "answer": 2,
+      "explanation": "Division $R \\div S$ returns the $X$ values that are combined in $R$ with every tuple of $S$, which expresses 'for all'. Difference expresses 'not', union expresses 'or'.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-20",
+      "type": "SINGLE",
+      "prompt": "Use the running example: Student(sid, name, major, year) with 4 tuples (S1 Anna BI 2, S2 Bence CS 3, S3 Csilla BI 3, S4 David Econ 1), Course(cid, title, credits, dept) with 3 tuples (C1 Databases 5, C2 Statistics 4, C3 Accounting 3) and Enrolment(sid, cid, grade) with 7 tuples: (S1,C1,5), (S1,C2,4), (S1,C3,3), (S2,C1,3), (S2,C2,5), (S3,C1,4), (S3,C3,2). What is the result of $\\pi_{sid, cid}(Enrolment) \\div \\pi_{cid}(Course)$?",
+      "options": [
+        "{S1}",
+        "{S1, S2}",
+        "{S1, S2, S3}",
+        "The empty relation"
+      ],
+      "answer": 0,
+      "explanation": "Only S1 is enrolled in all three courses C1, C2 and C3. S2 is missing C3 and S3 is missing C2, so they are not in the result.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-21",
+      "type": "SINGLE",
+      "prompt": "Which of the following is **not** one of the six fundamental relational algebra operators?",
+      "options": [
+        "Selection",
+        "Rename",
+        "Natural join",
+        "Set difference"
+      ],
+      "answer": 2,
+      "explanation": "The fundamental operators are selection, projection, union, set difference, Cartesian product and rename. The natural join is derived: a Cartesian product, then a selection on equal common attributes, then a projection.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-22",
+      "type": "SINGLE",
+      "prompt": "Using Student(sid, name, major, year), which expression is **invalid**?",
+      "options": [
+        "$\\pi_{name}(\\sigma_{year = 3}(Student))$",
+        "$\\sigma_{year = 3}(\\pi_{name}(Student))$",
+        "$\\pi_{name}(\\pi_{name, year}(Student))$",
+        "$\\sigma_{year = 3}(\\sigma_{major = \\text{'BI'}}(Student))$"
+      ],
+      "answer": 1,
+      "explanation": "After $\\pi_{name}$ only the attribute name exists, so the condition year = 3 refers to an attribute that is no longer there. Selection must be applied before projecting year away.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-23",
+      "type": "SINGLE",
+      "prompt": "In SQL, what does `SELECT * FROM Enrolment WHERE grade = NULL` return?",
+      "options": [
+        "All rows whose grade is NULL",
+        "No rows, because any comparison with NULL evaluates to unknown",
+        "All rows of the table",
+        "Rows whose grade is 0"
+      ],
+      "answer": 1,
+      "explanation": "Comparisons with NULL give the truth value unknown (three-valued logic), and WHERE keeps only rows where the condition is true. To find NULLs, use `grade IS NULL`.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-24",
+      "type": "SINGLE",
+      "prompt": "Student is split into two tables, and a view named Student is defined so that existing programs keep working unchanged. Which concept does this illustrate?",
+      "options": [
+        "Referential integrity",
+        "Physical data independence",
+        "Isolation",
+        "Logical data independence"
+      ],
+      "answer": 3,
+      "explanation": "Splitting a table changes the conceptual (logical) schema. Keeping the external view unchanged so programs need no change is logical data independence.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-25",
+      "type": "SINGLE",
+      "prompt": "What is `Student(sid, name, major, year)`?",
+      "options": [
+        "A relation schema",
+        "A relation instance",
+        "A tuple",
+        "A domain"
+      ],
+      "answer": 0,
+      "explanation": "A relation schema is the name of a relation plus its attributes: the stable structure (intension). An instance is the set of tuples stored at one moment (extension).",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-26",
+      "type": "MULTI",
+      "prompt": "Which of the following are tasks of a DBMS? Select all that apply.",
+      "options": [
+        "Concurrency control",
+        "Recovery after failures",
+        "Compiling the Java source code of applications",
+        "Enforcing integrity constraints",
+        "Designing the company's business strategy"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Concurrency control, recovery and integrity enforcement are core DBMS services. Compiling application code is the job of a programming-language compiler, and business strategy is not a software function.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-27",
+      "type": "MULTI",
+      "prompt": "Which are properties of a relation in the relational model? Select all that apply.",
+      "options": [
+        "It contains no duplicate tuples",
+        "The order of the tuples is significant",
+        "Every value is atomic",
+        "The order of the attributes is not significant",
+        "A cell may contain a list of values"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "A relation is a set of tuples with atomic values, and attributes are referenced by name. Tuple order has no meaning, and lists in cells violate atomicity (1NF).",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-28",
+      "type": "MULTI",
+      "prompt": "$R(A, B, C, D)$ has exactly two candidate keys: $\\{A\\}$ and $\\{B, C\\}$. Which of these sets are superkeys? Select all that apply.",
+      "options": [
+        "$\\{B, C, D\\}$",
+        "$\\{B, D\\}$",
+        "$\\{A, D\\}$",
+        "$\\{C, D\\}$",
+        "$\\{A\\}$"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "A set is a superkey if it contains a candidate key. {B, C, D} contains {B, C}; {A, D} and {A} contain {A}. {B, D} and {C, D} contain neither candidate key.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-29",
+      "type": "MULTI",
+      "prompt": "Which operators are **derived** (expressible with the six fundamental operators) rather than fundamental? Select all that apply.",
+      "options": [
+        "Intersection",
+        "Natural join",
+        "Division",
+        "Projection",
+        "Cartesian product"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "$R \\cap S = R - (R - S)$, the natural join is a product followed by selection and projection, and division can be written with $\\pi$, $\\times$ and $-$. Projection and Cartesian product are fundamental.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-30",
+      "type": "MULTI",
+      "prompt": "An instance of $R(A, B, C)$ contains the tuples (1, x, p), (2, x, q), (3, y, p). Based on this instance alone, which attribute sets can we be **sure are not** keys? Select all that apply.",
+      "options": [
+        "$\\{B\\}$",
+        "$\\{C\\}$",
+        "$\\{A\\}$",
+        "$\\{B, C\\}$"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "B repeats the value x and C repeats p, so neither can be a key. {A} and {B, C} are unique in this instance, but an instance can only disprove a key, never prove one: keys come from the schema's rules.",
+      "difficulty": 2
+    },
+    {
+      "id": "t1-31",
+      "type": "TRUE_FALSE",
+      "prompt": "Every candidate key is also a superkey.",
+      "answer": true,
+      "explanation": "A candidate key is defined as a minimal superkey, so it is a superkey by definition. The reverse is not true: a superkey need not be minimal.",
+      "difficulty": 1
+    },
+    {
+      "id": "t1-32",
+      "type": "TRUE_FALSE",
+      "prompt": "A foreign-key value can never be NULL.",
+      "answer": false,
+      "explanation": "A foreign key may be NULL (meaning 'refers to nothing') unless it is declared NOT NULL or is part of the primary key, as sid and cid are in Enrolment.",
+      "difficulty": 1
+    },
+    {
+      "id": "t1-33",
+      "type": "TRUE_FALSE",
+      "prompt": "Projection in relational algebra keeps duplicate rows, exactly like a plain SQL `SELECT` without `DISTINCT`.",
+      "answer": false,
+      "explanation": "Relational algebra works with sets, so projection removes duplicates. SQL tables are bags (multisets), which is why SQL needs `SELECT DISTINCT` to get the same result.",
+      "difficulty": 1
+    },
+    {
+      "id": "t1-34",
+      "type": "TRUE_FALSE",
+      "prompt": "If relations $R$ and $S$ have no attribute names in common, then $R \\bowtie S = R \\times S$.",
+      "answer": true,
+      "explanation": "The natural join compares the common attributes. With no common attributes there is no condition to check, so every pair of tuples is combined, which is the Cartesian product.",
+      "difficulty": 1
+    },
+    {
+      "id": "t1-35",
+      "type": "TRUE_FALSE",
+      "prompt": "Set difference is commutative: $R - S = S - R$ for all union-compatible relations $R$ and $S$.",
+      "answer": false,
+      "explanation": "Difference is not commutative. For example {S1, S2, S3} − {S1, S3} = {S2}, but {S1, S3} − {S1, S2, S3} is empty. Union and intersection are commutative.",
+      "difficulty": 1
+    },
+    {
+      "id": "t1-36",
+      "type": "NUMERIC",
+      "prompt": "Employee(empID, taxID, email, name, dept) has exactly three candidate keys: {empID}, {taxID} and {email}. How many superkeys does Employee have? Give a whole number.",
+      "answer": 28,
+      "tolerance": 0,
+      "explanation": "A subset of the 5 attributes is a superkey if it contains at least one of empID, taxID, email. There are $2^5 = 32$ subsets; those containing none of them are subsets of {name, dept}: $2^2 = 4$. So $32 - 4 = 28$ superkeys.",
+      "difficulty": 3
+    },
+    {
+      "id": "t1-37",
+      "type": "NUMERIC",
+      "prompt": "Use the running example: Student(sid, name, major, year) with 4 tuples (S1 Anna BI 2, S2 Bence CS 3, S3 Csilla BI 3, S4 David Econ 1), Course(cid, title, credits, dept) with 3 tuples (C1 Databases 5, C2 Statistics 4, C3 Accounting 3) and Enrolment(sid, cid, grade) with 7 tuples: (S1,C1,5), (S1,C2,4), (S1,C3,3), (S2,C1,3), (S2,C2,5), (S3,C1,4), (S3,C3,2). How many tuples does $\\sigma_{grade > 3}(Enrolment)$ contain? Give a whole number.",
+      "answer": 4,
+      "tolerance": 0,
+      "explanation": "The grades are 5, 4, 3, 3, 5, 4, 2. The condition grade > 3 is true for 5, 4, 5 and 4, so 4 tuples remain: (S1,C1,5), (S1,C2,4), (S2,C2,5), (S3,C1,4).",
+      "difficulty": 1
+    },
+    {
+      "id": "t1-38",
+      "type": "NUMERIC",
+      "prompt": "Use the running example: Student(sid, name, major, year) with 4 tuples (S1 Anna BI 2, S2 Bence CS 3, S3 Csilla BI 3, S4 David Econ 1), Course(cid, title, credits, dept) with 3 tuples (C1 Databases 5, C2 Statistics 4, C3 Accounting 3) and Enrolment(sid, cid, grade) with 7 tuples: (S1,C1,5), (S1,C2,4), (S1,C3,3), (S2,C1,3), (S2,C2,5), (S3,C1,4), (S3,C3,2). How many tuples does the left outer join Student ⟕ Enrolment (on sid) contain? Give a whole number.",
+      "answer": 8,
+      "tolerance": 0,
+      "explanation": "The inner join gives 7 tuples, one per enrolment. Student S4 has no enrolment, so the left outer join adds one more tuple (S4, David, Econ, 1, NULL, NULL): $7 + 1 = 8$.",
+      "difficulty": 2
+    }
+  ]
+}

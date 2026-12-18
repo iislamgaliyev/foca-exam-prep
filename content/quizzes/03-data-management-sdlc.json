@@ -1,0 +1,368 @@
+{
+  "topic": 3,
+  "questions": [
+    {
+      "id": "t3-01",
+      "type": "SINGLE",
+      "prompt": "In which SDLC phase is the **conceptual data model** (an ER diagram) typically created?",
+      "options": ["Planning", "Analysis", "Physical design", "Testing"],
+      "answer": 1,
+      "explanation": "During analysis the team collects data requirements and business rules and expresses them as a conceptual (ER) model. Planning produces the high-level enterprise data model and scope; physical design deals with indexes and storage; testing validates the built database.",
+      "difficulty": 1
+    },
+    {
+      "id": "t3-02",
+      "type": "SINGLE",
+      "prompt": "Which activity belongs to **physical** database design rather than logical design?",
+      "options": ["Normalising relations to 3NF", "Identifying primary and foreign keys", "Choosing indexes and partitioning large tables", "Mapping entities of the ER diagram to relations"],
+      "answer": 2,
+      "explanation": "Physical design decides how data is stored in a specific DBMS: data types, indexes, partitioning, controlled denormalisation, storage and DDL. Normalisation, keys and mapping the ER model to relations are logical design activities.",
+      "difficulty": 1
+    },
+    {
+      "id": "t3-03",
+      "type": "SINGLE",
+      "prompt": "Which statement about **denormalisation** is correct?",
+      "options": ["It is a physical design decision made deliberately for performance, after normalisation", "It means the designer forgot to normalise the schema", "It is part of building the conceptual model during analysis", "It always improves both read and write performance"],
+      "answer": 0,
+      "explanation": "Controlled denormalisation is done on purpose during physical design to speed up frequent queries, starting from a normalised schema. It is not an omission. It usually speeds up reads but makes writes more complex because redundant data must be kept consistent.",
+      "difficulty": 2
+    },
+    {
+      "id": "t3-04",
+      "type": "MULTI",
+      "prompt": "Which of the following are typical **data-centred activities of the implementation phase**? Select all that apply.",
+      "options": ["Loading and migrating existing data into the new database", "Building ETL jobs", "Drawing the enterprise data model", "Creating test data", "Deciding the project budget"],
+      "answer": [0, 1, 3],
+      "explanation": "In implementation the database is created and filled: data is loaded and migrated, ETL jobs are built and test data is created. The enterprise data model and the project budget belong to planning.",
+      "difficulty": 2
+    },
+    {
+      "id": "t3-05",
+      "type": "TRUE_FALSE",
+      "prompt": "In agile development the database schema is typically evolved in small steps using versioned migration scripts.",
+      "answer": true,
+      "explanation": "Agile methods use short iterations, so the data model grows step by step (evolutionary database design). Each schema change is a versioned migration script kept in version control, for example with Flyway, Liquibase or Prisma Migrate.",
+      "difficulty": 1
+    },
+    {
+      "id": "t3-06",
+      "type": "SINGLE",
+      "prompt": "Which SDLC model designs the complete data model at the start and finishes each phase with a signed-off document before the next phase begins?",
+      "options": ["Scrum", "Prototyping", "Iterative / incremental", "Waterfall"],
+      "answer": 3,
+      "explanation": "The waterfall model runs the phases strictly one after another with sign-off at the end of each phase, so the data model is fully designed up front. Scrum, prototyping and iterative models build and refine the system (and data model) in cycles.",
+      "difficulty": 1
+    },
+    {
+      "id": "t3-07",
+      "type": "SINGLE",
+      "prompt": "Which of the following is a phase of the **database life cycle (DBLC)** as described by Coronel and Morris?",
+      "options": ["Database initial study", "Sprint review", "User acceptance marketing", "Requirements prioritisation poker"],
+      "answer": 0,
+      "explanation": "The DBLC phases are: database initial study, database design, implementation and loading, testing and evaluation, operation, and maintenance and evolution. The other options are not DBLC phases.",
+      "difficulty": 1
+    },
+    {
+      "id": "t3-08",
+      "type": "TRUE_FALSE",
+      "prompt": "The DBLC is a separate project that starts only after the SDLC of the information system has finished.",
+      "answer": false,
+      "explanation": "The DBLC is the life cycle of the database part of the system and runs alongside (embedded in) the SDLC. For example, database design happens during the SDLC design phase, and implementation and loading during SDLC implementation.",
+      "difficulty": 1
+    },
+    {
+      "id": "t3-09",
+      "type": "SINGLE",
+      "prompt": "A new law requires the company to store a customer's consent date, so a new column is added to the `customer` table. Which kind of maintenance is this?",
+      "options": ["Corrective", "Adaptive", "Perfective", "Preventive replication"],
+      "answer": 1,
+      "explanation": "Adaptive maintenance changes the database because the environment changes, such as a new law or business process. Corrective maintenance fixes errors, and perfective maintenance improves performance or quality without new requirements.",
+      "difficulty": 2
+    },
+    {
+      "id": "t3-10",
+      "type": "SINGLE",
+      "prompt": "Which task belongs to the **data administrator (DA)** rather than the database administrator (DBA)?",
+      "options": ["Scheduling nightly backups", "Tuning a slow query with a new index", "Installing a DBMS patch", "Defining organisation-wide data naming standards and data definitions"],
+      "answer": 3,
+      "explanation": "The DA manages data as a business resource for the whole organisation: policies, standards, definitions, the enterprise data model and metadata. Backups, tuning and patching are technical, operational DBA tasks.",
+      "difficulty": 1
+    },
+    {
+      "id": "t3-11",
+      "type": "MULTI",
+      "prompt": "Which of the following are typical **DBA tasks**? Select all that apply.",
+      "options": ["Backup and recovery", "Security and access control", "Capacity planning", "Writing the company's marketing strategy", "Performance monitoring and tuning"],
+      "answer": [0, 1, 2, 4],
+      "explanation": "Backup and recovery, security, capacity planning and performance tuning are core DBA tasks, together with installation, availability and change management. Marketing strategy has nothing to do with database administration.",
+      "difficulty": 1
+    },
+    {
+      "id": "t3-12",
+      "type": "SINGLE",
+      "prompt": "Which comparison of DA and DBA is correct?",
+      "options": ["The DA works mainly on physical design; the DBA works mainly on conceptual design", "The DA is business-oriented and organisation-wide; the DBA is technical and responsible for specific databases", "The DA and the DBA are two names for the same function", "The DBA sets data ownership policy; the DA performs restores"],
+      "answer": 1,
+      "explanation": "The DA has a managerial, long-term, organisation-wide view of data (policies, standards, definitions). The DBA has a technical, operational view of specific databases (installation, security, backup, performance). The design levels are the other way round from the first option.",
+      "difficulty": 1
+    },
+    {
+      "id": "t3-13",
+      "type": "SINGLE",
+      "prompt": "What does a **differential** backup contain?",
+      "options": ["All changes since the last backup of any type", "Only the transaction log since the last log backup", "All changes since the last full backup", "The complete database"],
+      "answer": 2,
+      "explanation": "A differential backup contains everything that changed since the last full backup, so it grows each day until the next full backup. The first option describes an incremental backup.",
+      "difficulty": 1
+    },
+    {
+      "id": "t3-14",
+      "type": "SINGLE",
+      "prompt": "A full backup is taken on Sunday and an **incremental** backup every night from Monday. The disk fails on Thursday after the Thursday backup. Which backups are needed to restore?",
+      "options": ["Sunday full + Thursday incremental only", "Sunday full + Monday, Tuesday, Wednesday and Thursday incrementals, in order", "Thursday incremental only", "Sunday full only"],
+      "answer": 1,
+      "explanation": "Each incremental contains only the changes since the previous backup, so all incrementals since the full backup must be applied in order. Only with differential backups would the full plus the latest differential be enough.",
+      "difficulty": 2
+    },
+    {
+      "id": "t3-15",
+      "type": "SINGLE",
+      "prompt": "What does the **RPO (recovery point objective)** express?",
+      "options": ["The maximum acceptable data loss, measured in time", "The maximum acceptable downtime", "The percentage of time the system is available", "The number of replicas in a cluster"],
+      "answer": 0,
+      "explanation": "RPO is the maximum amount of data, measured in time, that may be lost (e.g. 15 minutes); it depends on how often we back up or replicate. The maximum acceptable downtime is the RTO.",
+      "difficulty": 1
+    },
+    {
+      "id": "t3-16",
+      "type": "SINGLE",
+      "prompt": "Full backup Sunday 01:00, differential backups at 01:00 Monday to Saturday, transaction log backups every 15 minutes. The data disk fails on Thursday at 10:07; the log backups are safe on another server. To which point can the database be restored (without a tail-log backup)?",
+      "options": ["Thursday 01:00", "Wednesday 01:00", "Sunday 01:00", "Thursday 10:00"],
+      "answer": 3,
+      "explanation": "Restore the Sunday full, then the Thursday 01:00 differential, then apply the log backups up to the last one taken at 10:00. Only the 7 minutes between 10:00 and 10:07 are lost, which fits a 15-minute RPO.",
+      "difficulty": 2
+    },
+    {
+      "id": "t3-17",
+      "type": "TRUE_FALSE",
+      "prompt": "Replication to a standby server can replace backups, because the standby always has a copy of the data.",
+      "answer": false,
+      "explanation": "Replication copies every change, including mistakes: an accidental DELETE is replicated to the standby within seconds. Backups and log archives are still needed to recover from logical errors, for example with point-in-time recovery.",
+      "difficulty": 2
+    },
+    {
+      "id": "t3-18",
+      "type": "SINGLE",
+      "prompt": "A user accidentally ran `DELETE FROM orders;` at 09:52. Which recovery technique lets the DBA return the database to its state at 09:51:59?",
+      "options": ["Cold backup", "Point-in-time recovery using a base backup and the transaction log", "Adding a read replica", "Running `VACUUM`"],
+      "answer": 1,
+      "explanation": "Point-in-time recovery restores a base (full, plus differential) backup and replays the log only up to a chosen moment, here just before the delete. A replica would already contain the delete, and the other options do not restore data.",
+      "difficulty": 2
+    },
+    {
+      "id": "t3-19",
+      "type": "NUMERIC",
+      "prompt": "A service level agreement promises **99.5%** availability. How many hours of downtime per year are allowed? Use 365 days per year. Round to 1 decimal.",
+      "answer": 43.8,
+      "tolerance": 0.05,
+      "explanation": "Downtime = $(1 - 0.995) \\times 365 \\times 24 = 0.005 \\times 8760 = 43.8$ hours per year.",
+      "difficulty": 2
+    },
+    {
+      "id": "t3-20",
+      "type": "NUMERIC",
+      "prompt": "A database uses 560 GB of a 1,000 GB disk and grows by 20 GB per month. After how many months will it reach the **80%** alert threshold?",
+      "answer": 12,
+      "tolerance": 0,
+      "explanation": "Threshold = $0.8 \\times 1000 = 800$ GB. Space left = $800 - 560 = 240$ GB. Months = $240 / 20 = 12$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t3-21",
+      "type": "NUMERIC",
+      "prompt": "A database is 200 GB. A full backup is taken on Sunday, then **differential** backups Monday to Saturday. Each day 10 GB of new, distinct data changes. What is the total size in GB of all backups taken during the week (the full plus the six differentials)?",
+      "answer": 410,
+      "tolerance": 0,
+      "explanation": "Differentials grow: 10, 20, 30, 40, 50, 60 GB, summing to 210 GB. Total = $200 + 210 = 410$ GB. With incrementals it would be only $200 + 6 \\times 10 = 260$ GB, but a restore would need more backup sets.",
+      "difficulty": 3
+    },
+    {
+      "id": "t3-22",
+      "type": "MULTI",
+      "prompt": "Which techniques mainly increase **availability** of a database service? Select all that apply.",
+      "options": ["Replication to a standby with automatic failover", "Clustering", "A standby in another data centre for disaster recovery", "Granting all privileges to the application account"],
+      "answer": [0, 1, 2],
+      "explanation": "Replication with failover, clustering and a remote disaster-recovery standby all reduce downtime. Granting all privileges is a security mistake (it breaks the principle of least privilege) and does nothing for availability.",
+      "difficulty": 2
+    },
+    {
+      "id": "t3-23",
+      "type": "SINGLE",
+      "prompt": "Which principle says that every user and application should get only the database rights it needs to do its job?",
+      "options": ["Separation of concerns", "Referential integrity", "The 3-2-1 rule", "Principle of least privilege"],
+      "answer": 3,
+      "explanation": "The principle of least privilege limits each account to the minimum rights it needs, typically implemented with roles and GRANT/REVOKE. The 3-2-1 rule concerns backup copies, and referential integrity concerns foreign keys.",
+      "difficulty": 1
+    },
+    {
+      "id": "t3-24",
+      "type": "SINGLE",
+      "prompt": "`EXPLAIN ANALYZE` shows a **Seq Scan** on a 2,000,000-row `orders` table for `WHERE customer_id = 4711`, returning 19 rows in 418 ms. The query runs 30,000 times per hour. What is the most appropriate first fix?",
+      "options": ["Create an index on `orders(customer_id)`", "Add more CPU cores", "Denormalise customer data into every order row", "Drop the primary key of `orders`"],
+      "answer": 0,
+      "explanation": "The filter is very selective (19 of 2,000,000 rows), which is the ideal case for a B-tree index; the plan then becomes an Index Scan taking well under a millisecond. More CPU would not remove the full scan, and the other options do not address the problem.",
+      "difficulty": 2
+    },
+    {
+      "id": "t3-25",
+      "type": "TRUE_FALSE",
+      "prompt": "Adding an index always improves overall database performance, so a DBA should index every column.",
+      "answer": false,
+      "explanation": "Indexes speed up selective reads but slow down INSERT, UPDATE and DELETE and use disk space. An index on a non-selective column (e.g. a status that 90% of rows share) is usually not even used by the optimiser.",
+      "difficulty": 1
+    },
+    {
+      "id": "t3-26",
+      "type": "NUMERIC",
+      "prompt": "In one hour a DBMS performed 1,500,000 logical reads, of which 45,000 were physical reads from disk. What is the buffer cache hit ratio in percent? Round to the nearest whole number.",
+      "answer": 97,
+      "tolerance": 0.5,
+      "explanation": "Hit ratio = $1 - \\frac{45\\,000}{1\\,500\\,000} = 1 - 0.03 = 0.97 = 97\\%$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t3-27",
+      "type": "SINGLE",
+      "prompt": "What is a **baseline** in database monitoring?",
+      "options": ["The first backup ever taken of a database", "The minimum hardware needed to install the DBMS", "The normal behaviour of the system measured over a typical period, used to recognise unusual values", "The lowest isolation level of a transaction"],
+      "answer": 2,
+      "explanation": "A baseline records normal metric values (CPU, transactions per second, response times) over a typical period. Without it, a DBA cannot tell whether a current value is unusual, so alerts and trend analysis depend on it.",
+      "difficulty": 1
+    },
+    {
+      "id": "t3-28",
+      "type": "SINGLE",
+      "prompt": "Transaction T1 locks row A and waits for row B, while T2 locks row B and waits for row A. What is this situation called, and what does the DBMS do?",
+      "options": ["A lost update; the DBMS merges both changes", "A deadlock; the DBMS aborts one transaction (the victim) so the other can continue", "A dirty read; the DBMS restarts the server", "Replication lag; the DBMS promotes a standby"],
+      "answer": 1,
+      "explanation": "Each transaction waits for a lock held by the other, so neither can continue: a deadlock. The DBMS detects the cycle and rolls back one transaction, which the application should retry.",
+      "difficulty": 2
+    },
+    {
+      "id": "t3-29",
+      "type": "MULTI",
+      "prompt": "Which of these are typical things to **monitor** on a production database? Select all that apply.",
+      "options": ["Slow queries and their execution plans", "Locks, blocking and deadlocks", "Growth of database and log file size", "Number of connections and active sessions", "The colour scheme of the application's login page"],
+      "answer": [0, 1, 2, 3],
+      "explanation": "DBAs monitor queries, concurrency (locks, deadlocks), storage growth and connections, as well as CPU, memory, I/O, wait events and replication lag. The colour scheme of a web page is not a database metric.",
+      "difficulty": 1
+    },
+    {
+      "id": "t3-30",
+      "type": "SINGLE",
+      "prompt": "Which type of metadata is this: \"An **active customer** is a customer who has placed at least one order in the last 12 months; owner: Sales department\"?",
+      "options": ["Technical metadata", "Operational metadata", "Physical metadata", "Business metadata"],
+      "answer": 3,
+      "explanation": "Business metadata describes what data means for the business: definitions, business rules, owners and stewards. Technical metadata describes structure (types, keys, indexes), and operational metadata describes processing (ETL runs, lineage, load times).",
+      "difficulty": 1
+    },
+    {
+      "id": "t3-31",
+      "type": "SINGLE",
+      "prompt": "An ETL log records: \"job `load_customers` ran at 02:00, loaded 1,850 rows, 12 rows rejected, source: CRM\". What kind of metadata is this?",
+      "options": ["Operational (process) metadata", "Business metadata", "Technical metadata", "Master data"],
+      "answer": 0,
+      "explanation": "Information about what happened when data was processed (run times, row counts, errors, lineage) is operational or process metadata. It is not a business definition, not a structural description, and not master data.",
+      "difficulty": 2
+    },
+    {
+      "id": "t3-32",
+      "type": "SINGLE",
+      "prompt": "What does the following query return?\n\n```sql\nSELECT column_name, data_type, is_nullable\nFROM information_schema.columns\nWHERE table_schema = 'public' AND table_name = 'customer'\nORDER BY ordinal_position;\n```",
+      "options": ["All rows stored in the `customer` table", "The column names, data types and nullability of the `customer` table, in column order", "The users who are allowed to read the `customer` table", "The execution plan of queries on `customer`"],
+      "answer": 1,
+      "explanation": "INFORMATION_SCHEMA is the SQL-standard set of views over the system catalog. `information_schema.columns` holds technical metadata about columns, so the query describes the structure of `customer`, not its data, privileges or plans.",
+      "difficulty": 2
+    },
+    {
+      "id": "t3-33",
+      "type": "TRUE_FALSE",
+      "prompt": "The system catalog is maintained automatically by the DBMS: when you run DDL such as `CREATE TABLE`, the catalog is updated without manual work.",
+      "answer": true,
+      "explanation": "The system catalog is the DBMS's own (active, integrated) data dictionary. It is updated automatically by DDL statements, and users should query it, for example through INFORMATION_SCHEMA, rather than change it directly.",
+      "difficulty": 1
+    },
+    {
+      "id": "t3-34",
+      "type": "NUMERIC",
+      "prompt": "A `customer` table has 5,000 rows. The `phone` column is filled in 4,500 rows. What is the **completeness** of `phone` in percent?",
+      "answer": 90,
+      "tolerance": 0,
+      "explanation": "Completeness = non-null values / total records = $\\frac{4500}{5000} \\times 100\\% = 90\\%$.",
+      "difficulty": 1
+    },
+    {
+      "id": "t3-35",
+      "type": "NUMERIC",
+      "prompt": "Of the 4,500 filled `phone` values, 180 do not match the required phone format. What is the **validity** of the filled values in percent?",
+      "answer": 96,
+      "tolerance": 0,
+      "explanation": "Valid values = $4500 - 180 = 4320$. Validity (on the values checked) = $\\frac{4320}{4500} \\times 100\\% = 96\\%$. Note that the denominator is the filled values, not all 5,000 rows.",
+      "difficulty": 2
+    },
+    {
+      "id": "t3-36",
+      "type": "SINGLE",
+      "prompt": "The CRM says a customer lives in Budapest, while the billing system says the same customer lives in Debrecen. Which data quality dimension is violated most directly?",
+      "options": ["Uniqueness", "Timeliness", "Consistency", "Completeness"],
+      "answer": 2,
+      "explanation": "Consistency means values agree across tables and systems. Here two systems store contradictory values for the same attribute of the same customer. Nothing is missing (completeness), and the problem is not a duplicate record within one table (uniqueness).",
+      "difficulty": 2
+    },
+    {
+      "id": "t3-37",
+      "type": "TRUE_FALSE",
+      "prompt": "A value that is valid (it matches the required format) is always also accurate.",
+      "answer": false,
+      "explanation": "Validity only checks format, type and range. `anna@example.com` is a valid e-mail address, but it may not be Anna's real address, so it can be valid and still inaccurate.",
+      "difficulty": 2
+    },
+    {
+      "id": "t3-38",
+      "type": "SINGLE",
+      "prompt": "What is **data profiling**?",
+      "options": ["Statistically analysing existing data (nulls, distinct values, patterns, min/max, duplicates) to discover its content and quality problems", "Creating user profiles with access rights", "Measuring CPU usage per query", "Encrypting personal data in backups"],
+      "answer": 0,
+      "explanation": "Data profiling examines the actual data to find its real structure and problems, such as missing values, unexpected patterns, out-of-range values and duplicates. It is usually the first step of a data quality or migration project.",
+      "difficulty": 1
+    },
+    {
+      "id": "t3-39",
+      "type": "SINGLE",
+      "prompt": "Who is responsible day to day for the **definition, quality and correct use** of data in a business area, for example customer data?",
+      "options": ["The database administrator", "The data steward", "The network administrator", "The DBMS vendor"],
+      "answer": 1,
+      "explanation": "A data steward, usually from the business, maintains definitions, reviews quality reports and coordinates corrections for a data domain. The DBA is the technical custodian of the database, not responsible for business meaning.",
+      "difficulty": 1
+    },
+    {
+      "id": "t3-40",
+      "type": "SINGLE",
+      "prompt": "What is the main goal of **master data management (MDM)**?",
+      "options": ["To speed up queries on transactional tables with indexes", "To replace backups with replication", "To create and share one consistent, authoritative \"golden record\" of core entities such as customers and products", "To store all transactions of the company in one table"],
+      "answer": 2,
+      "explanation": "MDM matches, standardises and merges master data from many systems into a single golden record and distributes it, so all systems use the same version of customers, products or suppliers. It is not about indexing, backups or transactional data.",
+      "difficulty": 1
+    },
+    {
+      "id": "t3-41",
+      "type": "MULTI",
+      "prompt": "Which steps are part of a typical **data quality improvement process**? Select all that apply.",
+      "options": ["Data profiling", "Standardisation of formats", "Matching and deduplication", "Disabling all database constraints", "Monitoring quality metrics over time"],
+      "answer": [0, 1, 2, 4],
+      "explanation": "Data quality management profiles data, cleanses and standardises it, deduplicates records and monitors metrics, ideally preventing errors at the source with constraints. Disabling constraints would make quality worse.",
+      "difficulty": 2
+    }
+  ]
+}

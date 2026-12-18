@@ -1,0 +1,460 @@
+{
+  "topic": 5,
+  "questions": [
+    {
+      "id": "t5-01",
+      "type": "SINGLE",
+      "prompt": "Which statement is Bolzano's theorem?",
+      "options": [
+        "If $f$ is differentiable and $f'(x) \\ne 0$ on $[a,b]$, then $f$ has a root in $[a,b]$.",
+        "If $f$ is continuous on $[a,b]$ and $f(a)\\,f(b) < 0$, then $f$ has at least one root in $(a,b)$.",
+        "If $f(a)\\,f(b) > 0$, then $f$ has no root in $[a,b]$.",
+        "If $f$ is continuous on $[a,b]$ and $f(a)\\,f(b) < 0$, then $f$ has exactly one root in $(a,b)$."
+      ],
+      "answer": 1,
+      "explanation": "Bolzano's theorem needs continuity and a sign change, and it gives *at least one* root. Uniqueness needs an extra condition such as strict monotonicity. A same-sign pair $f(a)f(b)>0$ proves nothing: there may be two roots in between.",
+      "difficulty": 1
+    },
+    {
+      "id": "t5-02",
+      "type": "TRUE_FALSE",
+      "prompt": "The function $f(x) = 1/x$ satisfies $f(-1)\\,f(1) < 0$, so by Bolzano's theorem it has a root in $(-1, 1)$.",
+      "answer": false,
+      "explanation": "Bolzano's theorem requires $f$ to be continuous on the whole interval. $1/x$ is not continuous at $0$ and has no root at all; the sign change comes from the jump at the pole.",
+      "difficulty": 1
+    },
+    {
+      "id": "t5-03",
+      "type": "SINGLE",
+      "prompt": "$f(x) = x^3 - x - 2$. Which interval is a valid starting bracket for bisection?",
+      "options": [
+        "$[0, 1]$",
+        "$[2, 3]$",
+        "$[1, 2]$",
+        "$[-1, 0]$"
+      ],
+      "answer": 2,
+      "explanation": "$f(1) = -2 < 0$ and $f(2) = 4 > 0$, so there is a sign change on $[1,2]$. On $[0,1]$ both values are $-2$; on $[2,3]$ both are positive ($4$ and $22$); on $[-1,0]$ both are $-2$.",
+      "difficulty": 1
+    },
+    {
+      "id": "t5-04",
+      "type": "SINGLE",
+      "prompt": "In bisection, if $f(a_k) f(c_k) < 0$ where $c_k$ is the midpoint, what is the next interval?",
+      "options": [
+        "$[c_k, b_k]$",
+        "$[a_k, c_k]$",
+        "$[a_k, b_k]$ unchanged",
+        "$[(a_k+c_k)/2,\\ (c_k+b_k)/2]$"
+      ],
+      "answer": 1,
+      "explanation": "A sign change between $a_k$ and $c_k$ means (by Bolzano) a root lies in $[a_k, c_k]$, so we set $b_{k+1} = c_k$. The other half has no guaranteed sign change.",
+      "difficulty": 1
+    },
+    {
+      "id": "t5-05",
+      "type": "NUMERIC",
+      "prompt": "How many bisection midpoints $n$ are needed on $[0, 1]$ to guarantee an error at most $10^{-3}$? Use the condition $(b-a)/2^n \\le \\varepsilon$ and give the smallest integer $n$.",
+      "answer": 10,
+      "explanation": "$n \\ge \\log_2(1/10^{-3}) = \\log_2 1000 \\approx 9.97$, so $n = 10$. Check: $1/2^{10} = 1/1024 \\approx 0.00098 \\le 0.001$, while $1/2^9 \\approx 0.00195$ is too big.",
+      "difficulty": 2
+    },
+    {
+      "id": "t5-06",
+      "type": "NUMERIC",
+      "prompt": "How many bisection midpoints $n$ are needed on $[1, 2]$ to guarantee an error at most $10^{-6}$? Use $(b-a)/2^n \\le \\varepsilon$ and give the smallest integer $n$.",
+      "answer": 20,
+      "explanation": "$n \\ge \\log_2 10^6 \\approx 19.93$, so $n = 20$ ($2^{20} = 1\\,048\\,576 > 10^6$, but $2^{19} = 524\\,288 < 10^6$).",
+      "difficulty": 2
+    },
+    {
+      "id": "t5-07",
+      "type": "NUMERIC",
+      "prompt": "Apply bisection to $f(x) = x^2 - 3$ on $[1, 2]$. The midpoints are $c_0, c_1, c_2, \\dots$ What is $c_2$ (the third midpoint)? Give 3 decimals.",
+      "answer": 1.625,
+      "tolerance": 0.001,
+      "explanation": "$c_0 = 1.5$, $f(1.5) = -0.75 < 0$, new interval $[1.5, 2]$. $c_1 = 1.75$, $f(1.75) = 0.0625 > 0$, new interval $[1.5, 1.75]$. $c_2 = 1.625$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t5-08",
+      "type": "SINGLE",
+      "prompt": "What is the order of convergence of the bisection method?",
+      "options": [
+        "Quadratic",
+        "Superlinear, about 1.618",
+        "Cubic",
+        "Linear, the error bound is halved in each step"
+      ],
+      "answer": 3,
+      "explanation": "The bracket length is halved per step, so the error bound shrinks by the constant factor $1/2$: linear convergence. About 3.32 steps are needed for each new decimal digit.",
+      "difficulty": 1
+    },
+    {
+      "id": "t5-09",
+      "type": "MULTI",
+      "prompt": "Which statements about the bisection method are true? Select all that apply.",
+      "options": [
+        "It always converges if $f$ is continuous and $f(a)f(b) < 0$.",
+        "It needs the derivative $f'$.",
+        "The number of steps for a given tolerance can be computed in advance.",
+        "It can find the double root of $(x-1)^2$ starting from $[0, 2]$."
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explanation": "Bisection is guaranteed to converge with a valid bracket, and the step count follows from $(b-a)/2^n \\le \\varepsilon$ independently of $f$. It uses only signs of $f$, no derivative. $(x-1)^2 \\ge 0$ never changes sign, so $[0,2]$ is not a bracket and bisection cannot start.",
+      "difficulty": 2
+    },
+    {
+      "id": "t5-10",
+      "type": "SINGLE",
+      "prompt": "Which formula gives the new point $c$ of the regula falsi (false position) method on the bracket $[a, b]$?",
+      "options": [
+        "$c = b - f(b)\\,\\dfrac{b - a}{f(b) - f(a)}$",
+        "$c = \\dfrac{a + b}{2}$",
+        "$c = b - \\dfrac{f(b)}{f'(b)}$",
+        "$c = a + f(a)\\,\\dfrac{b - a}{f(b) - f(a)}$"
+      ],
+      "answer": 0,
+      "explanation": "Regula falsi takes the zero of the chord through $(a, f(a))$ and $(b, f(b))$: $c = b - f(b)(b-a)/(f(b)-f(a))$. The midpoint is bisection, $b - f(b)/f'(b)$ is a Newton step, and the last option has the wrong sign (the correct form from $a$ is $a - f(a)(b-a)/(f(b)-f(a))$).",
+      "difficulty": 2
+    },
+    {
+      "id": "t5-11",
+      "type": "NUMERIC",
+      "prompt": "Do one regula falsi step for $f(x) = x^2 - 2$ on $[1, 2]$. What is $c$? Give 4 decimals.",
+      "answer": 1.3333,
+      "tolerance": 0.0005,
+      "explanation": "$f(1) = -1$, $f(2) = 2$. $c = 2 - 2\\cdot\\frac{2-1}{2-(-1)} = 2 - \\frac{2}{3} = 1.3333$. Since $f(1.3333) = -0.2222 < 0$, the new bracket is $[1.3333, 2]$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t5-12",
+      "type": "SINGLE",
+      "prompt": "Regula falsi is applied to $x^3 - x - 2 = 0$ on $[1, 2]$. The function is convex there. What happens to the endpoints?",
+      "options": [
+        "Both endpoints move toward the root alternately.",
+        "The endpoint $b = 2$ never moves, and convergence is only linear.",
+        "The bracket width halves each step, as in bisection.",
+        "The method diverges because $f$ is convex."
+      ],
+      "answer": 1,
+      "explanation": "For a convex $f$, every chord root lies on the same side of the root (here to the left), so only $a$ is updated and $b = 2$ stays stuck. The iterates still converge (the bracket is kept), but linearly and the bracket width does not go to zero.",
+      "difficulty": 2
+    },
+    {
+      "id": "t5-13",
+      "type": "TRUE_FALSE",
+      "prompt": "The regula falsi method and the secant method use the same formula for the new point, but regula falsi always keeps a bracket with a sign change, while the secant method always uses the two latest iterates.",
+      "answer": true,
+      "explanation": "Both take the zero of a chord. The difference is which two points are used next: regula falsi keeps the sub-interval with a sign change (safe, usually linear); the secant method drops the oldest point (faster, order about 1.618, but can diverge).",
+      "difficulty": 1
+    },
+    {
+      "id": "t5-14",
+      "type": "SINGLE",
+      "prompt": "From which idea is Newton's iteration $x_{k+1} = x_k - f(x_k)/f'(x_k)$ derived?",
+      "options": [
+        "The midpoint of a bracketing interval",
+        "The chord through the last two iterates",
+        "The zero of the tangent line to $f$ at $x_k$",
+        "The fixed point of $g(x) = f(x) + x$"
+      ],
+      "answer": 2,
+      "explanation": "Newton replaces $f$ near $x_k$ by the tangent $t(x) = f(x_k) + f'(x_k)(x - x_k)$ (first-order Taylor expansion) and takes its zero. The chord through two iterates is the secant method; the midpoint is bisection.",
+      "difficulty": 1
+    },
+    {
+      "id": "t5-15",
+      "type": "NUMERIC",
+      "prompt": "Do one Newton step for $f(x) = x^3 - 2x - 5$ from $x_0 = 2$. What is $x_1$? Give 3 decimals.",
+      "answer": 2.1,
+      "tolerance": 0.001,
+      "explanation": "$f(2) = 8 - 4 - 5 = -1$ and $f'(x) = 3x^2 - 2$, so $f'(2) = 10$. $x_1 = 2 - (-1)/10 = 2.1$.",
+      "difficulty": 1
+    },
+    {
+      "id": "t5-16",
+      "type": "NUMERIC",
+      "prompt": "Use Newton's method for $f(x) = x^2 - 5$ with $x_0 = 2$. What is $x_2$? Give 4 decimals.",
+      "answer": 2.2361,
+      "tolerance": 0.0001,
+      "explanation": "Newton for $x^2 - a$ is $x_{k+1} = \\frac12(x_k + a/x_k)$. $x_1 = \\frac12(2 + 2.5) = 2.25$. $x_2 = 2.25 - \\frac{2.25^2 - 5}{2\\cdot2.25} = 2.25 - \\frac{0.0625}{4.5} = 2.236111$. The exact $\\sqrt5 = 2.236068$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t5-17",
+      "type": "NUMERIC",
+      "prompt": "Use Newton's method for $f(x) = \\cos x - x$ (with $x$ in radians) from $x_0 = 0.5$. What is $x_1$? Give 4 decimals.",
+      "answer": 0.7552,
+      "tolerance": 0.0001,
+      "explanation": "$f(0.5) = \\cos 0.5 - 0.5 = 0.377583$, $f'(x) = -\\sin x - 1$, so $f'(0.5) = -1.479426$. $x_1 = 0.5 - 0.377583/(-1.479426) = 0.755222$. The root is $0.739085$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t5-18",
+      "type": "SINGLE",
+      "prompt": "What is the order of convergence of Newton's method at a **simple** root, from a starting point close enough to the root?",
+      "options": [
+        "1 (linear)",
+        "About 1.618",
+        "3 (cubic)",
+        "2 (quadratic)"
+      ],
+      "answer": 3,
+      "explanation": "For a simple root ($f'(x^*) \\ne 0$) and smooth $f$, $|e_{k+1}| \\approx |f''(x^*)/(2f'(x^*))|\\,|e_k|^2$: quadratic convergence, the number of correct digits roughly doubles each step. 1.618 is the secant method.",
+      "difficulty": 1
+    },
+    {
+      "id": "t5-19",
+      "type": "SINGLE",
+      "prompt": "Newton's method is applied to $f(x) = (x-1)^2$ from $x_0 = 2$. How do the iterates behave?",
+      "options": [
+        "$1.5, 1.25, 1.125, \\dots$: linear convergence, the error halves each step",
+        "They reach $x = 1$ exactly after one step",
+        "Quadratic convergence, as for every root",
+        "They diverge because $f'(1) = 0$"
+      ],
+      "answer": 0,
+      "explanation": "Here $x_{k+1} = x_k - \\frac{(x_k-1)^2}{2(x_k-1)} = \\frac{x_k+1}{2}$, so the error halves: $1.5, 1.25, 1.125, \\dots$ At a root of multiplicity $m$ Newton is only linear with factor $1 - 1/m = 1/2$. It still converges; it is just slow.",
+      "difficulty": 2
+    },
+    {
+      "id": "t5-20",
+      "type": "MULTI",
+      "prompt": "Which are possible failure cases of Newton's method? Select all that apply.",
+      "options": [
+        "$f'(x_k) = 0$ or very close to 0 at some iterate",
+        "Cycling, e.g. $x^3 - 2x + 2$ from $x_0 = 0$ alternates between $0$ and $1$",
+        "The start interval has no sign change",
+        "Divergence from a starting point far from the root"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Newton divides by $f'(x_k)$, so a zero or tiny derivative breaks it; it can cycle ($0 \\to 1 \\to 0$ for $x^3-2x+2$) or diverge from a bad start. It does not use a bracket at all, so a missing sign change is a problem for bisection and regula falsi, not for Newton.",
+      "difficulty": 2
+    },
+    {
+      "id": "t5-21",
+      "type": "SINGLE",
+      "prompt": "What is the order of convergence of the secant method at a simple root?",
+      "options": [
+        "1",
+        "$\\frac{1+\\sqrt5}{2} \\approx 1.618$",
+        "2",
+        "$\\sqrt 2 \\approx 1.414$"
+      ],
+      "answer": 1,
+      "explanation": "The secant method is superlinear with order equal to the golden ratio, $(1+\\sqrt5)/2 \\approx 1.618$: faster than linear methods but slower than Newton's quadratic rate per step.",
+      "difficulty": 1
+    },
+    {
+      "id": "t5-22",
+      "type": "MULTI",
+      "prompt": "Which statements about the secant method are true? Select all that apply.",
+      "options": [
+        "It needs two starting values.",
+        "It needs the derivative $f'$.",
+        "The two starting values must bracket the root.",
+        "It needs only one new function evaluation per step."
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "explanation": "The secant method starts from $x_0, x_1$ and reuses the previous function value, so each step costs one new evaluation of $f$. It replaces $f'$ by a difference quotient (no derivative), and it does not need or keep a bracket.",
+      "difficulty": 2
+    },
+    {
+      "id": "t5-23",
+      "type": "NUMERIC",
+      "prompt": "Apply the secant method to $f(x) = x^2 - 2$ with $x_0 = 1$, $x_1 = 2$. What is $x_3$? Give 4 decimals.",
+      "answer": 1.4,
+      "tolerance": 0.0001,
+      "explanation": "$x_2 = 2 - 2\\cdot\\frac{2-1}{2-(-1)} = 1.3333$ with $f(x_2) = -0.2222$. Then $x_3 = 1.3333 - (-0.2222)\\cdot\\frac{1.3333 - 2}{-0.2222 - 2} = 1.3333 + 0.0667 = 1.4000$.",
+      "difficulty": 3
+    },
+    {
+      "id": "t5-24",
+      "type": "SINGLE",
+      "prompt": "Fixed point iteration $x_{k+1} = g(x_k)$ is used on $[a,b]$. Which pair of conditions (Banach fixed point theorem) guarantees convergence from every $x_0 \\in [a,b]$?",
+      "options": [
+        "$g(a)\\,g(b) < 0$ and $g$ is continuous",
+        "$|g'(x)| \\le q < 1$ on $[a,b]$ only",
+        "$g$ maps $[a,b]$ into itself and $|g'(x)| \\le q < 1$ on $[a,b]$",
+        "$g'(x) > 1$ on $[a,b]$ and $g(a) = a$"
+      ],
+      "answer": 2,
+      "explanation": "Banach's theorem needs both: $g([a,b]) \\subseteq [a,b]$ and a contraction, for which $|g'(x)| \\le q < 1$ on the whole interval is sufficient. The derivative bound alone does not keep the iterates inside the interval; a sign change is Bolzano's condition, not a fixed point condition.",
+      "difficulty": 2
+    },
+    {
+      "id": "t5-25",
+      "type": "SINGLE",
+      "prompt": "The equation $x^3 - x - 2 = 0$ (root $x^* \\approx 1.5214$) is rewritten as $x = g(x)$. Which rewriting gives a convergent fixed point iteration near the root?",
+      "options": [
+        "$g(x) = x^3 - 2$",
+        "$g(x) = \\sqrt[3]{x + 2}$",
+        "$g(x) = x^3 - 2 + x$",
+        "$g(x) = 2x^3 - x - 4$"
+      ],
+      "answer": 1,
+      "explanation": "For $g(x) = (x+2)^{1/3}$, $g'(x) = \\frac{1}{3(x+2)^{2/3}} \\le 0.16$ on $[1,2]$ and $g$ maps $[1,2]$ into itself, so it converges. For $g(x) = x^3 - 2$, $|g'(x^*)| = 3(x^*)^2 \\approx 6.94 > 1$, so it diverges; the other two have even larger derivatives at the root.",
+      "difficulty": 2
+    },
+    {
+      "id": "t5-26",
+      "type": "NUMERIC",
+      "prompt": "Fixed point iteration $x_{k+1} = \\cos x_k$ ($x$ in radians) starts from $x_0 = 0$. What is $x_3$? Give 4 decimals.",
+      "answer": 0.8576,
+      "tolerance": 0.0001,
+      "explanation": "$x_1 = \\cos 0 = 1$, $x_2 = \\cos 1 = 0.540302$, $x_3 = \\cos 0.540302 = 0.857553$. The iterates oscillate around the fixed point $0.739085$ and converge because $|\\sin x| \\le \\sin 1 < 1$ on $[0,1]$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t5-27",
+      "type": "NUMERIC",
+      "prompt": "A contraction $g$ on an interval has Lipschitz constant $q = 0.5$, and $|x_1 - x_0| = 0.2$. Using the a priori estimate $|x_k - x^*| \\le \\frac{q^k}{1-q}|x_1 - x_0|$, what is the error bound for $k = 3$? Give 3 decimals.",
+      "answer": 0.05,
+      "tolerance": 0.001,
+      "explanation": "$\\frac{0.5^3}{1 - 0.5}\\cdot 0.2 = \\frac{0.125}{0.5}\\cdot 0.2 = 0.25\\cdot 0.2 = 0.05$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t5-28",
+      "type": "SINGLE",
+      "prompt": "What is the difference between the a priori and the a posteriori error estimates of fixed point iteration?",
+      "options": [
+        "The a priori estimate uses only $x_0$ and $x_1$ and can predict the number of steps; the a posteriori one uses the last two iterates and is usually sharper.",
+        "The a priori estimate is used for Newton's method, the a posteriori estimate for bisection.",
+        "The a posteriori estimate needs the exact root $x^*$.",
+        "They are the same formula with different names."
+      ],
+      "answer": 0,
+      "explanation": "A priori: $|x_k - x^*| \\le \\frac{q^k}{1-q}|x_1 - x_0|$, known before iterating, so you can solve it for $k$. A posteriori: $|x_k - x^*| \\le \\frac{q}{1-q}|x_k - x_{k-1}|$, computed during the run from the latest step. Neither needs $x^*$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t5-29",
+      "type": "TRUE_FALSE",
+      "prompt": "Newton's method can be viewed as a fixed point iteration with $g(x) = x - f(x)/f'(x)$, and at a simple root $g'(x^*) = 0$, which explains its faster-than-linear convergence.",
+      "answer": true,
+      "explanation": "$g'(x) = f(x)f''(x)/f'(x)^2$, which is $0$ at a simple root because $f(x^*) = 0$. A fixed point iteration with $g'(x^*) = 0$ converges faster than linearly; for Newton the order is 2.",
+      "difficulty": 3
+    },
+    {
+      "id": "t5-30",
+      "type": "SINGLE",
+      "prompt": "In Newton's method for a system $F(\\mathbf x) = \\mathbf 0$, what is computed in each step?",
+      "options": [
+        "$\\mathbf x^{(k+1)} = \\mathbf x^{(k)} - F(\\mathbf x^{(k)})$",
+        "Solve $J(\\mathbf x^{(k)})\\,\\boldsymbol\\Delta = -F(\\mathbf x^{(k)})$, then $\\mathbf x^{(k+1)} = \\mathbf x^{(k)} + \\boldsymbol\\Delta$",
+        "$\\mathbf x^{(k+1)} = G(\\mathbf x^{(k)})$ with $\\|J_G\\| < 1$",
+        "Solve $J(\\mathbf x^{(k)})\\,\\boldsymbol\\Delta = F(\\mathbf x^{(k)})$, then $\\mathbf x^{(k+1)} = \\mathbf x^{(k)} + \\boldsymbol\\Delta$"
+      ],
+      "answer": 1,
+      "explanation": "Linearising $F$ at $\\mathbf x^{(k)}$ gives $F(\\mathbf x^{(k)}) + J(\\mathbf x^{(k)})\\boldsymbol\\Delta = \\mathbf 0$, i.e. $J\\boldsymbol\\Delta = -F$, and the correction is added. The last option has the wrong sign (it would move away from the solution); $G$ is fixed point iteration.",
+      "difficulty": 2
+    },
+    {
+      "id": "t5-31",
+      "type": "SINGLE",
+      "prompt": "For $F(x,y) = \\begin{pmatrix} x^2 + y^2 - 4 \\\\ xy - 1\\end{pmatrix}$, what is the Jacobian matrix $J(x,y)$?",
+      "options": [
+        "$\\begin{pmatrix} 2x & y \\\\ 2y & x\\end{pmatrix}$",
+        "$\\begin{pmatrix} 2x & 2y \\\\ x & y\\end{pmatrix}$",
+        "$\\begin{pmatrix} x & y \\\\ 2x & 2y\\end{pmatrix}$",
+        "$\\begin{pmatrix} 2x & 2y \\\\ y & x\\end{pmatrix}$"
+      ],
+      "answer": 3,
+      "explanation": "Row $i$ holds the partial derivatives of equation $i$. Row 1: $\\partial(x^2+y^2-4)/\\partial x = 2x$, $\\partial/\\partial y = 2y$. Row 2: $\\partial(xy-1)/\\partial x = y$, $\\partial/\\partial y = x$. The first option is the transpose, a common mistake.",
+      "difficulty": 2
+    },
+    {
+      "id": "t5-32",
+      "type": "NUMERIC",
+      "prompt": "Do one Newton step for the system $x^2 + y^2 = 4$, $xy = 1$ from $(x_0, y_0) = (2,\\ 0.5)$. What is the new $x$-coordinate $x_1$? Give 4 decimals.",
+      "answer": 1.9333,
+      "tolerance": 0.0005,
+      "explanation": "$F(2, 0.5) = (0.25, 0)$ and $J = \\begin{pmatrix} 4 & 1 \\\\ 0.5 & 2\\end{pmatrix}$. Solving $J\\boldsymbol\\Delta = (-0.25, 0)$: the second row gives $\\Delta_1 = -4\\Delta_2$, then $-15\\Delta_2 = -0.25$, so $\\Delta_2 = 1/60$ and $\\Delta_1 = -1/15 = -0.0667$. Thus $x_1 = 2 - 0.0667 = 1.9333$ (and $y_1 = 0.5167$).",
+      "difficulty": 3
+    },
+    {
+      "id": "t5-33",
+      "type": "NUMERIC",
+      "prompt": "For $F(x,y) = \\begin{pmatrix} x^2 + y^2 - 4 \\\\ xy - 1\\end{pmatrix}$, compute $\\det J$ at the point $(2, 1)$.",
+      "answer": 6,
+      "explanation": "$J(2,1) = \\begin{pmatrix} 2x & 2y \\\\ y & x\\end{pmatrix} = \\begin{pmatrix} 4 & 2 \\\\ 1 & 2\\end{pmatrix}$, so $\\det J = 4\\cdot2 - 2\\cdot1 = 6$. A non-zero determinant means the Newton step can be computed.",
+      "difficulty": 2
+    },
+    {
+      "id": "t5-34",
+      "type": "TRUE_FALSE",
+      "prompt": "Newton's method for systems needs to compute the inverse matrix $J^{-1}$ explicitly in every step.",
+      "answer": false,
+      "explanation": "In practice one solves the linear system $J\\boldsymbol\\Delta = -F$ (e.g. by Gaussian elimination), which is cheaper and more accurate than forming $J^{-1}$. The formula with $J^{-1}$ is only a compact way of writing the step.",
+      "difficulty": 1
+    },
+    {
+      "id": "t5-35",
+      "type": "MULTI",
+      "prompt": "Fixed point iteration $\\mathbf x^{(k+1)} = G(\\mathbf x^{(k)})$ is used for a system on a box $D$. Which conditions together guarantee convergence to a unique fixed point in $D$? Select all that apply.",
+      "options": [
+        "$G(D) \\subseteq D$",
+        "$\\|J_G(\\mathbf x)\\| \\le q < 1$ for all $\\mathbf x \\in D$ in a suitable matrix norm",
+        "$\\det J_F(\\mathbf x) \\ne 0$ in $D$",
+        "Every entry of $J_G$ is less than 1 at one point of $D$"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "The Banach fixed point theorem needs $G$ to map $D$ into itself and to be a contraction; a norm bound $\\|J_G\\| \\le q < 1$ on all of $D$ is sufficient. A non-singular $J_F$ is a condition for Newton, and small entries at a single point do not bound the norm over the whole set.",
+      "difficulty": 3
+    },
+    {
+      "id": "t5-36",
+      "type": "SINGLE",
+      "prompt": "Which method combination gives guaranteed convergence AND fast local convergence, as used in robust root finders?",
+      "options": [
+        "Fixed point iteration with $|g'| > 1$",
+        "Newton's method alone",
+        "A bracketing method (e.g. bisection) combined with Newton or secant steps",
+        "Regula falsi alone"
+      ],
+      "answer": 2,
+      "explanation": "Bracketing methods are safe but slow; Newton and secant are fast but local. Robust codes (e.g. Brent's method, safeguarded Newton) keep a bracket and take fast steps when they stay inside it, falling back to bisection otherwise.",
+      "difficulty": 2
+    },
+    {
+      "id": "t5-37",
+      "type": "MULTI",
+      "prompt": "Which methods are guaranteed to converge when started from a valid bracket $[a,b]$ of a continuous $f$ (with $f(a)f(b)<0$)? Select all that apply.",
+      "options": [
+        "Bisection",
+        "Regula falsi",
+        "Secant method started from $x_0 = a$, $x_1 = b$",
+        "Newton's method started from $x_0 = a$"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Bisection and regula falsi keep a sign-change bracket in every step, so they always converge. The secant and Newton methods do not keep a bracket and can leave the interval or diverge, even with a good start interval.",
+      "difficulty": 2
+    },
+    {
+      "id": "t5-38",
+      "type": "TRUE_FALSE",
+      "prompt": "The stopping rule \\\"bracket width $b_k - a_k < \\varepsilon$\\\" is always safe to use for regula falsi.",
+      "answer": false,
+      "explanation": "With regula falsi one endpoint can get stuck (e.g. $b = 2$ for $x^3 - x - 2$ on $[1,2]$), so the bracket width may never become small even though the iterates converge. Use $|c_{k+1} - c_k| < \\varepsilon$ or $|f(c_k)| < \\delta$ instead.",
+      "difficulty": 2
+    }
+  ]
+}

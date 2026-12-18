@@ -1,0 +1,507 @@
+{
+  "topic": 2,
+  "questions": [
+    {
+      "id": "t2-01",
+      "type": "SINGLE",
+      "prompt": "In Chen notation, which symbol represents a **multi-valued** attribute?",
+      "options": [
+        "A double ellipse",
+        "A dashed ellipse",
+        "An ellipse with an underlined name",
+        "A double rectangle"
+      ],
+      "answer": 0,
+      "explanation": "A multi-valued attribute (e.g. several emails) is a double ellipse. A dashed ellipse is a derived attribute, an underlined name is a key, and a double rectangle is a weak entity set.",
+      "difficulty": 1
+    },
+    {
+      "id": "t2-02",
+      "type": "SINGLE",
+      "prompt": "A student's `age` is calculated from `birth_date` and today's date. What kind of attribute is `age`?",
+      "options": [
+        "Composite",
+        "Derived",
+        "Multi-valued",
+        "Partial key"
+      ],
+      "answer": 1,
+      "explanation": "`age` can be computed from other stored data, so it is a derived attribute (dashed ellipse in Chen notation). It is atomic and single-valued, not composite or multi-valued, and it identifies nothing.",
+      "difficulty": 1
+    },
+    {
+      "id": "t2-03",
+      "type": "SINGLE",
+      "prompt": "Which statement best describes a **weak entity set**?",
+      "options": [
+        "It has very few attributes",
+        "It cannot take part in M:N relationships",
+        "It has no key of its own and is identified by its owner's key plus a partial key",
+        "It always has a derived attribute"
+      ],
+      "answer": 2,
+      "explanation": "A weak entity has only a partial key (discriminator), unique within one owner. Its identifier is the owner's key plus the partial key, through an identifying relationship with total participation.",
+      "difficulty": 1
+    },
+    {
+      "id": "t2-04",
+      "type": "SINGLE",
+      "prompt": "What is the **degree** of the relationship \"LECTURER teaches COURSE in ROOM\"?",
+      "options": [
+        "1 (unary)",
+        "2 (binary)",
+        "3 (ternary)",
+        "It depends on the cardinality ratio"
+      ],
+      "answer": 2,
+      "explanation": "Degree is the number of participating entity sets. Three entity sets (LECTURER, COURSE, ROOM) take part, so it is ternary. Degree does not depend on the cardinality ratio.",
+      "difficulty": 1
+    },
+    {
+      "id": "t2-05",
+      "type": "SINGLE",
+      "prompt": "In Chen notation, how is **total participation** of an entity set in a relationship shown?",
+      "options": [
+        "A dashed line",
+        "Writing N next to the diamond",
+        "A double diamond",
+        "A double line between the entity and the diamond"
+      ],
+      "answer": 3,
+      "explanation": "Total participation (every entity must take part) is a double line. A single line means partial participation; N is a cardinality ratio; a double diamond marks an identifying relationship.",
+      "difficulty": 1
+    },
+    {
+      "id": "t2-06",
+      "type": "SINGLE",
+      "prompt": "Mapping a binary **1:N** relationship DEPARTMENT (1) — offers — (N) COURSE to relations, where does the foreign key go?",
+      "options": [
+        "Into COURSE, referencing DEPARTMENT",
+        "Into DEPARTMENT, referencing COURSE",
+        "Into a new relation with both keys as primary key, always",
+        "Into both tables"
+      ],
+      "answer": 0,
+      "explanation": "The FK goes on the N side: each course has exactly one department, so COURSE gets a `dept_id` column. A department has many courses, so it cannot hold a single `course_id` value.",
+      "difficulty": 1
+    },
+    {
+      "id": "t2-07",
+      "type": "SINGLE",
+      "prompt": "How is a binary **M:N** relationship STUDENT — enrolls — COURSE with attribute `grade` mapped?",
+      "options": [
+        "Add `course_id` to STUDENT and `grade` to COURSE",
+        "Create ENROLLMENT(student_id, course_id, grade) with primary key (student_id, course_id)",
+        "Add `student_id` and `grade` to COURSE",
+        "Merge STUDENT and COURSE into one relation"
+      ],
+      "answer": 1,
+      "explanation": "An M:N relationship always needs a new relation containing both primary keys as foreign keys; together they form the primary key. The relationship attribute `grade` goes into this new relation.",
+      "difficulty": 2
+    },
+    {
+      "id": "t2-08",
+      "type": "SINGLE",
+      "prompt": "A weak entity ROOM (partial key `room_no`) is owned by BUILDING (key `building_code`). What is the primary key of the ROOM relation?",
+      "options": [
+        "`building_code`",
+        "`room_no`",
+        "(`building_code`, `room_no`)",
+        "A new surrogate key is required"
+      ],
+      "answer": 2,
+      "explanation": "A weak entity's primary key is the owner's primary key plus the partial key. `room_no` alone repeats across buildings, and `building_code` alone repeats across rooms of one building.",
+      "difficulty": 2
+    },
+    {
+      "id": "t2-09",
+      "type": "SINGLE",
+      "prompt": "STUDENT has a multi-valued attribute `email`. How is it mapped to the relational model?",
+      "options": [
+        "One column `emails` storing a comma-separated list",
+        "It is not stored at all",
+        "Columns email1, email2, email3 in STUDENT",
+        "A new relation STUDENT_EMAIL(student_id, email) with primary key (student_id, email)"
+      ],
+      "answer": 3,
+      "explanation": "A multi-valued attribute becomes its own relation with the owner's key and the value; both together form the key. A list in one cell violates 1NF, and fixed columns limit the number of values and create NULLs.",
+      "difficulty": 2
+    },
+    {
+      "id": "t2-10",
+      "type": "SINGLE",
+      "prompt": "For a 1:1 relationship LECTURER heads DEPARTMENT, where every department has a head but most lecturers head nothing, which mapping is preferred?",
+      "options": [
+        "Put `head_id` as FK (UNIQUE) in DEPARTMENT",
+        "Put `dept_id` as FK in LECTURER",
+        "Create a new relation with both keys as primary key",
+        "Merge LECTURER and DEPARTMENT"
+      ],
+      "answer": 0,
+      "explanation": "In the foreign key approach the FK goes to the side with total participation (DEPARTMENT), so it is never NULL; UNIQUE keeps it 1:1. Putting it in LECTURER would leave most rows NULL; merging only fits when both sides are total.",
+      "difficulty": 2
+    },
+    {
+      "id": "t2-11",
+      "type": "SINGLE",
+      "prompt": "A table stores (student_id, name, dept_id, dept_name, course_id, grade). After renaming a department in only some of its rows, the department has two names. Which anomaly is this?",
+      "options": [
+        "Insertion anomaly",
+        "Update anomaly",
+        "Deletion anomaly",
+        "Lossy join"
+      ],
+      "answer": 1,
+      "explanation": "Because the department name is stored redundantly in many rows, a change must be made everywhere; missing a copy causes inconsistency, which is an update (modification) anomaly.",
+      "difficulty": 1
+    },
+    {
+      "id": "t2-12",
+      "type": "SINGLE",
+      "prompt": "$R(A, B, C, D, E)$ with $F = \\{A \\to B,\\ B \\to C,\\ CD \\to E\\}$. What is $\\{A, D\\}^+$?",
+      "options": [
+        "$\\{A, B, D\\}$",
+        "$\\{A, B, C, D\\}$",
+        "$\\{A, B, C, D, E\\}$",
+        "$\\{A, D, E\\}$"
+      ],
+      "answer": 2,
+      "explanation": "Start with AD. $A \\to B$ adds B, $B \\to C$ adds C, then $CD \\to E$ fires because C and D are both present and adds E. So the closure is all five attributes and AD is a superkey.",
+      "difficulty": 2
+    },
+    {
+      "id": "t2-13",
+      "type": "SINGLE",
+      "prompt": "$R(A, B, C, D)$ with $F = \\{AB \\to C,\\ B \\to D\\}$. The only candidate key is AB. What is the highest normal form of R?",
+      "options": [
+        "1NF",
+        "2NF",
+        "3NF",
+        "BCNF"
+      ],
+      "answer": 0,
+      "explanation": "D is non-prime and depends on B, which is a proper part of the key AB. That is a partial dependency, so R violates 2NF and is only in 1NF.",
+      "difficulty": 2
+    },
+    {
+      "id": "t2-14",
+      "type": "SINGLE",
+      "prompt": "$R(A, B, C)$ with $F = \\{A \\to B,\\ B \\to C\\}$. What is the highest normal form of R?",
+      "options": [
+        "1NF",
+        "2NF",
+        "3NF",
+        "BCNF"
+      ],
+      "answer": 1,
+      "explanation": "The key is A (single attribute), so there is no partial dependency: 2NF holds. But $A \\to B \\to C$ is a transitive dependency of the non-prime C on the key (B is not a superkey, C not prime), so 3NF fails.",
+      "difficulty": 2
+    },
+    {
+      "id": "t2-15",
+      "type": "SINGLE",
+      "prompt": "$R(A, B, C)$ with $F = \\{AB \\to C,\\ C \\to B\\}$. Candidate keys are AB and AC. What is the highest normal form?",
+      "options": [
+        "1NF",
+        "2NF",
+        "3NF",
+        "BCNF"
+      ],
+      "answer": 2,
+      "explanation": "In $C \\to B$, C is not a superkey, so BCNF fails. But B is prime (part of key AB), so the 3NF condition (X superkey or A prime) holds. R is in 3NF but not BCNF.",
+      "difficulty": 3
+    },
+    {
+      "id": "t2-16",
+      "type": "SINGLE",
+      "prompt": "Which condition defines **BCNF**?",
+      "options": [
+        "Every attribute value is atomic",
+        "No non-prime attribute depends on part of a candidate key",
+        "For every non-trivial FD $X \\to A$, $X$ is a superkey or $A$ is prime",
+        "For every non-trivial FD $X \\to A$, $X$ is a superkey"
+      ],
+      "answer": 3,
+      "explanation": "BCNF requires every determinant of a non-trivial FD to be a superkey. The option with \"or A is prime\" is 3NF; the others describe 1NF and 2NF.",
+      "difficulty": 2
+    },
+    {
+      "id": "t2-17",
+      "type": "SINGLE",
+      "prompt": "Which of Armstrong's axioms says: if $X \\to Y$, then $XZ \\to YZ$?",
+      "options": [
+        "Augmentation",
+        "Reflexivity",
+        "Transitivity",
+        "Pseudotransitivity"
+      ],
+      "answer": 0,
+      "explanation": "Augmentation adds the same attributes Z to both sides. Reflexivity gives $X \\to Y$ when $Y \\subseteq X$, transitivity chains two FDs, and pseudotransitivity is a derived rule.",
+      "difficulty": 1
+    },
+    {
+      "id": "t2-18",
+      "type": "SINGLE",
+      "prompt": "$R$ is decomposed into $R_1(\\text{student\\_id}, \\text{name}, \\text{dept\\_id})$ and $R_2(\\text{dept\\_id}, \\text{dept\\_name})$, with $\\text{dept\\_id} \\to \\text{dept\\_name}$. Why is this decomposition lossless?",
+      "options": [
+        "Because both parts have the same number of attributes",
+        "Because the common attribute dept_id is a key of $R_2$",
+        "Because student_id is in $R_1$",
+        "Because every decomposition is lossless"
+      ],
+      "answer": 1,
+      "explanation": "A binary decomposition is lossless when the common attributes functionally determine all attributes of one part. dept_id → dept_name makes dept_id a key of $R_2$, so joining gives no spurious tuples.",
+      "difficulty": 2
+    },
+    {
+      "id": "t2-19",
+      "type": "SINGLE",
+      "prompt": "Which SQL clause filters **groups** after aggregation?",
+      "options": [
+        "WHERE",
+        "ORDER BY",
+        "HAVING",
+        "DISTINCT"
+      ],
+      "answer": 2,
+      "explanation": "HAVING is evaluated after GROUP BY and can use aggregates such as `COUNT(*)`. WHERE filters individual rows before grouping and cannot use aggregates.",
+      "difficulty": 1
+    },
+    {
+      "id": "t2-20",
+      "type": "SINGLE",
+      "prompt": "Given `enrollment` rows (S1, C1, 5), (S1, C2, 4), (S2, C1, 3), (S2, C4, 4), (S3, C3, 5), (S3, C1, 2), (S5, C2, 5), what does this query return?\n\n```sql\nSELECT course_id, COUNT(*)\nFROM enrollment\nGROUP BY course_id\nHAVING COUNT(*) >= 2;\n```",
+      "options": [
+        "C1 3; C2 2; C3 1; C4 1",
+        "C2 2; C3 1",
+        "C1 3",
+        "C1 3; C2 2"
+      ],
+      "answer": 3,
+      "explanation": "Group counts are C1: 3, C2: 2, C3: 1, C4: 1. HAVING keeps only groups with at least 2 rows, so the result is C1 (3) and C2 (2).",
+      "difficulty": 2
+    },
+    {
+      "id": "t2-21",
+      "type": "SINGLE",
+      "prompt": "Students: S1 Anna, S2 Bence, S4 David. Enrollments exist only for S1 (2 courses) and S2 (1 course). How many rows does this query return?\n\n```sql\nSELECT s.name, e.course_id\nFROM student s\nLEFT JOIN enrollment e ON s.student_id = e.student_id;\n```",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "The left join keeps every student: Anna appears twice (2 courses), Bence once, and David once with NULL for course_id. That is 2 + 1 + 1 = 4 rows. An inner join would give 3.",
+      "difficulty": 2
+    },
+    {
+      "id": "t2-22",
+      "type": "SINGLE",
+      "prompt": "What is the **logical** evaluation order of a SELECT statement's clauses?",
+      "options": [
+        "FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY",
+        "SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY",
+        "FROM, GROUP BY, WHERE, HAVING, ORDER BY, SELECT",
+        "WHERE, FROM, SELECT, GROUP BY, HAVING, ORDER BY"
+      ],
+      "answer": 0,
+      "explanation": "Rows are built (FROM/JOIN), filtered (WHERE), grouped (GROUP BY), groups filtered (HAVING), output computed (SELECT) and finally sorted (ORDER BY). This is why WHERE cannot use aggregates.",
+      "difficulty": 2
+    },
+    {
+      "id": "t2-23",
+      "type": "MULTI",
+      "prompt": "Which of the following are Chen-notation symbols used for **attributes**? Select all that apply.",
+      "options": [
+        "Ellipse",
+        "Double ellipse",
+        "Dashed ellipse",
+        "Diamond",
+        "Double rectangle"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Attributes are ellipses: plain (simple), double (multi-valued) and dashed (derived). A diamond is a relationship and a double rectangle is a weak entity set.",
+      "difficulty": 1
+    },
+    {
+      "id": "t2-24",
+      "type": "MULTI",
+      "prompt": "Which of the following are SQL **DDL** statements? Select all that apply.",
+      "options": [
+        "`CREATE TABLE`",
+        "`INSERT`",
+        "`ALTER TABLE`",
+        "`DROP TABLE`",
+        "`ROLLBACK`"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "DDL defines structure: CREATE, ALTER, DROP (and TRUNCATE). INSERT is DML and ROLLBACK is TCL.",
+      "difficulty": 1
+    },
+    {
+      "id": "t2-25",
+      "type": "MULTI",
+      "prompt": "Which rules are **derived** from Armstrong's axioms (not axioms themselves)? Select all that apply.",
+      "options": [
+        "Union",
+        "Decomposition",
+        "Pseudotransitivity",
+        "Reflexivity",
+        "Transitivity"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The three axioms are reflexivity, augmentation and transitivity. Union, decomposition and pseudotransitivity are derived from them.",
+      "difficulty": 2
+    },
+    {
+      "id": "t2-26",
+      "type": "MULTI",
+      "prompt": "$R(A, B, C, D, E)$ with $F = \\{A \\to B,\\ B \\to C,\\ CD \\to E,\\ E \\to A\\}$. Which are candidate keys? Select all that apply.",
+      "options": [
+        "AD",
+        "BD",
+        "CD",
+        "DE",
+        "AB"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "D is on no right side, so it is in every key, and $D^+ = \\{D\\}$. Each of AD, BD, CD and DE has a closure of all five attributes. AB does not contain D, and $\\{A,B\\}^+ = \\{A, B, C\\}$, so it is not a key.",
+      "difficulty": 3
+    },
+    {
+      "id": "t2-27",
+      "type": "MULTI",
+      "prompt": "A table stores students, their departments and their enrollments together, so department names are repeated. Which problems can this redundancy cause? Select all that apply.",
+      "options": [
+        "Update anomaly",
+        "Insertion anomaly",
+        "Deletion anomaly",
+        "Referential integrity forbids the table",
+        "Spurious tuples when reading the table"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Redundancy causes the three classic anomalies: inconsistent updates, inability to insert a department without a student/enrollment, and loss of the department's name when its last enrollment is deleted. Spurious tuples come from lossy decomposition, not from the redundant table itself.",
+      "difficulty": 2
+    },
+    {
+      "id": "t2-28",
+      "type": "MULTI",
+      "prompt": "Which constraints guarantee that a column cannot contain NULL? Select all that apply.",
+      "options": [
+        "`PRIMARY KEY`",
+        "`NOT NULL`",
+        "`UNIQUE`",
+        "`FOREIGN KEY`"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "A primary key is unique and not null, and NOT NULL forbids NULL directly. UNIQUE usually allows NULLs, and a foreign key may be NULL unless also declared NOT NULL.",
+      "difficulty": 2
+    },
+    {
+      "id": "t2-29",
+      "type": "TRUE_FALSE",
+      "prompt": "A composite attribute and a multi-valued attribute are the same thing.",
+      "answer": false,
+      "explanation": "A composite attribute is one value made of several parts (street + city). A multi-valued attribute has several values of the same kind (several phone numbers). The two classifications are independent.",
+      "difficulty": 1
+    },
+    {
+      "id": "t2-30",
+      "type": "TRUE_FALSE",
+      "prompt": "Every relation whose candidate keys all consist of a single attribute is automatically in 2NF (assuming it is in 1NF).",
+      "answer": true,
+      "explanation": "A partial dependency needs a proper part of a candidate key, which single-attribute keys do not have. So no partial dependency can exist and 2NF holds.",
+      "difficulty": 2
+    },
+    {
+      "id": "t2-31",
+      "type": "TRUE_FALSE",
+      "prompt": "From the FD $AB \\to C$ we can conclude $A \\to C$ by the decomposition rule.",
+      "answer": false,
+      "explanation": "The decomposition rule splits the right-hand side only: $X \\to YZ$ gives $X \\to Y$. The left side cannot be split; (student_id, course_id) → grade does not imply student_id → grade.",
+      "difficulty": 2
+    },
+    {
+      "id": "t2-32",
+      "type": "TRUE_FALSE",
+      "prompt": "Every relation in BCNF is also in 3NF.",
+      "answer": true,
+      "explanation": "BCNF requires every determinant to be a superkey, which is a stricter version of the 3NF condition (superkey or prime right side). So BCNF implies 3NF, but not the other way round.",
+      "difficulty": 1
+    },
+    {
+      "id": "t2-33",
+      "type": "TRUE_FALSE",
+      "prompt": "A BCNF decomposition is always both lossless and dependency preserving.",
+      "answer": false,
+      "explanation": "BCNF decomposition can always be lossless, but it may lose dependencies, as in TEACHING(student, course, lecturer) with lecturer → course. 3NF synthesis guarantees both properties.",
+      "difficulty": 2
+    },
+    {
+      "id": "t2-34",
+      "type": "TRUE_FALSE",
+      "prompt": "`COUNT(*)` and `COUNT(column)` always return the same value.",
+      "answer": false,
+      "explanation": "COUNT(*) counts rows, while COUNT(column) counts only non-NULL values of that column. They differ whenever the column has NULLs, for example after a LEFT JOIN.",
+      "difficulty": 1
+    },
+    {
+      "id": "t2-35",
+      "type": "TRUE_FALSE",
+      "prompt": "An FD can be disproved by a single table instance, but it cannot be proved by looking at the current rows only.",
+      "answer": true,
+      "explanation": "Two rows with equal X and different Y disprove $X \\to Y$. An FD is a rule about all valid data, so the current rows agreeing with it does not prove it.",
+      "difficulty": 2
+    },
+    {
+      "id": "t2-36",
+      "type": "NUMERIC",
+      "prompt": "Using the `enrollment` rows (S1, C1, 5), (S2, C1, 3), (S3, C1, 2), what does `SELECT AVG(grade) FROM enrollment WHERE course_id = 'C1';` return? Round to 2 decimals.",
+      "answer": 3.33,
+      "tolerance": 0.01,
+      "explanation": "The three C1 grades are 5, 3 and 2. Their sum is 10, and 10 / 3 = 3.33.",
+      "difficulty": 1
+    },
+    {
+      "id": "t2-37",
+      "type": "NUMERIC",
+      "prompt": "STUDENT has 5 rows and COURSE has 5 rows. How many rows does `SELECT * FROM student CROSS JOIN course;` return?",
+      "answer": 25,
+      "explanation": "A cross join is the Cartesian product: every student combined with every course, 5 × 5 = 25 rows.",
+      "difficulty": 1
+    },
+    {
+      "id": "t2-38",
+      "type": "NUMERIC",
+      "prompt": "Students have years 2, 3, 1, 3, 1. How many rows does `SELECT name FROM student WHERE year > (SELECT AVG(year) FROM student);` return?",
+      "answer": 2,
+      "explanation": "The average year is (2 + 3 + 1 + 3 + 1) / 5 = 2. Only the two students in year 3 have a year strictly greater than 2.",
+      "difficulty": 2
+    }
+  ]
+}
