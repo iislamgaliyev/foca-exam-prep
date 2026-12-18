@@ -1,0 +1,543 @@
+{
+  "topic": 12,
+  "questions": [
+    {
+      "id": "t12-01",
+      "type": "SINGLE",
+      "prompt": "Which of the following is **not** a task of the operating system?",
+      "options": [
+        "Scheduling processes on the CPU",
+        "Allocating and protecting main memory",
+        "Translating C source code into machine code",
+        "Controlling access to files"
+      ],
+      "answer": 2,
+      "explanation": "Compiling source code is the job of a compiler, which is an ordinary user-mode application. Process scheduling, memory management and file protection are core OS tasks (resource manager and control program roles).",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-02",
+      "type": "SINGLE",
+      "prompt": "In UNIX, what value does `fork()` return in the newly created **child** process?",
+      "options": [
+        "The child's own PID",
+        "0",
+        "$-1$",
+        "The parent's PID"
+      ],
+      "answer": 1,
+      "explanation": "`fork()` returns twice: 0 in the child and the child's PID (a positive number) in the parent. $-1$ is returned (only in the parent) if the fork failed. The child can find its parent's PID with `getppid()`.",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-03",
+      "type": "SINGLE",
+      "prompt": "In the five-state process model, which transition is **not** possible?",
+      "options": [
+        "Ready → Running",
+        "Running → Waiting",
+        "Waiting → Running",
+        "Running → Ready"
+      ],
+      "answer": 2,
+      "explanation": "When the event a waiting process is waiting for occurs, it becomes **ready**, not running: it has to be selected by the scheduler (dispatched) before it runs. The other transitions are dispatch, an I/O request and preemption by an interrupt or time-slice expiry.",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-04",
+      "type": "SINGLE",
+      "prompt": "For a set of processes that are all available at time 0, which non-preemptive algorithm gives the **minimum average waiting time**?",
+      "options": [
+        "FCFS",
+        "Round Robin",
+        "Priority scheduling with arbitrary priorities",
+        "Shortest job first (SJF)"
+      ],
+      "answer": 3,
+      "explanation": "SJF is provably optimal for average waiting time: moving a short job before a long one decreases the short job's waiting time more than it increases the long job's. Its practical problem is that the next burst length must be predicted (e.g. by exponential averaging).",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-05",
+      "type": "SINGLE",
+      "prompt": "The **convoy effect** (many short processes waiting behind one long CPU-bound process) is characteristic of which algorithm?",
+      "options": [
+        "FCFS",
+        "SRTF",
+        "Round Robin with a small quantum",
+        "Multilevel feedback queue"
+      ],
+      "answer": 0,
+      "explanation": "In FCFS the long process keeps the CPU until it finishes or blocks, so every short process behind it waits. E.g. bursts 24, 3, 3 in that order give an average waiting time of 17 ms, against 3 ms if the short ones go first.",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-06",
+      "type": "SINGLE",
+      "prompt": "Which of the following is **not** one of the four necessary conditions for a deadlock?",
+      "options": [
+        "Circular wait",
+        "No preemption",
+        "Starvation",
+        "Hold and wait"
+      ],
+      "answer": 2,
+      "explanation": "The Coffman conditions are mutual exclusion, hold and wait, no preemption and circular wait. Starvation is a different problem: a process could run but is always passed over (e.g. by priority scheduling), whereas deadlocked processes can never proceed.",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-07",
+      "type": "SINGLE",
+      "prompt": "What does the **bounded waiting** requirement of the critical-section problem guarantee?",
+      "options": [
+        "At most one process is in its critical section at a time",
+        "There is a limit on how many times other processes can enter their critical sections after a process has requested entry",
+        "A process may stay in its critical section only for a bounded time",
+        "If no process is in its critical section, the decision about who enters next cannot be postponed forever"
+      ],
+      "answer": 1,
+      "explanation": "Bounded waiting prevents starvation: once a process has asked to enter, others can enter only a bounded number of times before it. The first option is mutual exclusion and the last is progress; the third is not one of the three requirements.",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-08",
+      "type": "SINGLE",
+      "prompt": "Which page-replacement algorithm can suffer from **Belady's anomaly**?",
+      "options": [
+        "LRU",
+        "OPT",
+        "FIFO",
+        "None of them: more frames always give fewer faults"
+      ],
+      "answer": 2,
+      "explanation": "With FIFO, adding frames can increase the number of faults: the string 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5 gives 9 faults with 3 frames but 10 with 4. LRU and OPT are stack algorithms and never show the anomaly.",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-09",
+      "type": "SINGLE",
+      "prompt": "What is the **TLB**?",
+      "options": [
+        "A table on disk that records which blocks are free",
+        "The register that holds the base address of the page table",
+        "The list of processes in the ready queue",
+        "A small, fast associative cache of recently used page-table entries"
+      ],
+      "answer": 3,
+      "explanation": "The translation look-aside buffer caches page-number → frame-number translations. On a TLB hit the page table in memory need not be read, so the effective access time approaches a single memory access (e.g. $0.8 \\cdot 100 + 0.2 \\cdot 200 = 120$ ns with an 80 % hit ratio).",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-10",
+      "type": "SINGLE",
+      "prompt": "Which system is a typical example of a **hard** real-time system?",
+      "options": [
+        "A video streaming client",
+        "An airbag controller in a car",
+        "A time-sharing UNIX server",
+        "A batch payroll system"
+      ],
+      "answer": 1,
+      "explanation": "In a hard real-time system missing a deadline counts as a failure, as with an airbag that fires too late. A streaming client is soft real-time (a late frame only degrades quality); time-sharing and batch systems have no deadline guarantees.",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-11",
+      "type": "SINGLE",
+      "prompt": "What characterises a **microkernel** operating system?",
+      "options": [
+        "The whole OS, including drivers and file systems, runs as one program in kernel mode",
+        "Each layer may only use the services of the layer directly below it",
+        "The kernel is loaded entirely into the CPU cache",
+        "Only minimal functions (IPC, basic scheduling, low-level memory) are in the kernel; drivers and file systems run as user-mode servers communicating by messages"
+      ],
+      "answer": 3,
+      "explanation": "Microkernels (Mach, MINIX 3, QNX, L4) move most services out of the kernel, which improves reliability and security but costs performance due to message passing. The first option describes a monolithic kernel and the second a layered design.",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-12",
+      "type": "SINGLE",
+      "prompt": "Which of these is a **type 1** (bare-metal) hypervisor?",
+      "options": [
+        "Oracle VirtualBox",
+        "Docker",
+        "The Java Virtual Machine",
+        "VMware ESXi"
+      ],
+      "answer": 3,
+      "explanation": "ESXi runs directly on the hardware. VirtualBox is a type 2 (hosted) hypervisor running on a host OS, Docker provides OS-level virtualization (containers sharing the host kernel), and the JVM is a language/process virtual machine.",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-13",
+      "type": "SINGLE",
+      "prompt": "What is the main technical difference between a **container** and a **virtual machine**?",
+      "options": [
+        "Containers share the host's kernel, whereas each VM runs its own guest kernel",
+        "Containers can only run on type 2 hypervisors",
+        "Containers emulate a different CPU architecture",
+        "Virtual machines cannot be snapshotted"
+      ],
+      "answer": 0,
+      "explanation": "Containers isolate processes with kernel features (Linux namespaces and cgroups) but share one kernel, so they are light and start quickly, but cannot run a different OS kernel. A VM virtualizes the hardware and boots its own OS.",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-14",
+      "type": "SINGLE",
+      "prompt": "If the access matrix is stored **column by column** (one list per object), the result is…",
+      "options": [
+        "a capability list",
+        "an access-control list (ACL)",
+        "a page table",
+        "a resource-allocation graph"
+      ],
+      "answer": 1,
+      "explanation": "Columns of the access matrix are objects, so storing each column gives, for each object, the domains and their rights: an ACL (e.g. UNIX permissions, NTFS ACLs). Storing rows gives, for each domain, its objects and rights: a capability list.",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-15",
+      "type": "SINGLE",
+      "prompt": "Which memory-management scheme suffers from **internal** fragmentation but not from external fragmentation?",
+      "options": [
+        "Contiguous allocation with variable partitions",
+        "Pure segmentation",
+        "Paging",
+        "Best-fit allocation"
+      ],
+      "answer": 2,
+      "explanation": "With paging any free frame can be used, so there is no external fragmentation, but the last page of a process is usually not full (on average half a page is wasted). Variable partitions and segmentation have external fragmentation; best fit is a hole-selection strategy for them.",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-16",
+      "type": "SINGLE",
+      "prompt": "Which file allocation method keeps the \"next block\" pointers of all files in a table at the beginning of the volume?",
+      "options": [
+        "Contiguous allocation",
+        "Indexed allocation with inodes",
+        "FAT (file allocation table)",
+        "Bit-vector allocation"
+      ],
+      "answer": 2,
+      "explanation": "FAT is a variant of linked allocation in which the links are stored in a table indexed by block number, so the chain can be followed (and cached) without reading the data blocks. Inodes use index pointers; a bit vector is for free-space management, not file allocation.",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-17",
+      "type": "SINGLE",
+      "prompt": "In the bounded-buffer (producer–consumer) solution with a buffer of $n$ slots, what are the initial values of the semaphores `empty`, `full` and `mutex`?",
+      "options": [
+        "$n$, 0, 1",
+        "0, $n$, 1",
+        "$n$, $n$, 0",
+        "1, 0, $n$"
+      ],
+      "answer": 0,
+      "explanation": "Initially all $n$ slots are empty (`empty = n`), no slot is full (`full = 0`), and the buffer is free (`mutex = 1`). The producer waits on `empty`, the consumer on `full`, and both use `mutex` for mutual exclusion.",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-18",
+      "type": "SINGLE",
+      "prompt": "Which statement best describes a **network operating system** as opposed to a **distributed operating system**?",
+      "options": [
+        "Users are aware of the individual machines and access remote resources explicitly",
+        "The whole network appears to the user as a single computer",
+        "It can only run on a single processor",
+        "It does not include a TCP/IP stack"
+      ],
+      "answer": 0,
+      "explanation": "In a network OS each machine runs its own OS and users explicitly log in or map shares on other machines (e.g. SSH, SMB shares). A distributed OS hides the network and presents one transparent system.",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-19",
+      "type": "MULTI",
+      "prompt": "Which of the following are **shared** by all threads of the same process? Select all that apply.",
+      "options": [
+        "The code (text) section",
+        "The heap",
+        "The stack",
+        "Open files",
+        "The program counter"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Threads share their process's code, global data, heap and open files. Each thread has its own stack, registers and program counter, because each executes its own sequence of function calls.",
+      "difficulty": 2
+    },
+    {
+      "id": "t12-20",
+      "type": "MULTI",
+      "prompt": "Which of these scheduling algorithms are **preemptive**? Select all that apply.",
+      "options": [
+        "SRTF",
+        "Round Robin",
+        "FCFS",
+        "Non-preemptive SJF",
+        "Multilevel feedback queue"
+      ],
+      "answer": [
+        0,
+        1,
+        4
+      ],
+      "explanation": "SRTF preempts when a process with a shorter remaining time arrives, RR preempts when the quantum expires, and multilevel feedback queues preempt for higher-priority queues. FCFS and non-preemptive SJF let the running process keep the CPU until it finishes or blocks.",
+      "difficulty": 2
+    },
+    {
+      "id": "t12-21",
+      "type": "MULTI",
+      "prompt": "Which techniques are deadlock **prevention** (they make one of the four conditions impossible)? Select all that apply.",
+      "options": [
+        "Requiring a process to request all its resources at once",
+        "Numbering resource types and requesting them only in increasing order",
+        "Using the Banker's algorithm before granting a request",
+        "Allowing the OS to preempt resources from a waiting process",
+        "Periodically searching the wait-for graph for cycles"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Requesting everything at once removes hold and wait, a global ordering removes circular wait, and preemption removes no preemption. The Banker's algorithm is deadlock **avoidance** (it uses safe states), and cycle searching is **detection**.",
+      "difficulty": 2
+    },
+    {
+      "id": "t12-22",
+      "type": "MULTI",
+      "prompt": "Which mechanisms make exploiting a buffer overflow harder? Select all that apply.",
+      "options": [
+        "Address space layout randomization (ASLR)",
+        "Non-executable (NX/DEP) data pages",
+        "Stack canaries",
+        "RAID 1 mirroring",
+        "Disk defragmentation"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "ASLR makes addresses unpredictable, NX/DEP prevents injected data from being executed, and canaries detect a smashed stack before the function returns. RAID and defragmentation concern storage availability and performance, not memory-corruption attacks.",
+      "difficulty": 2
+    },
+    {
+      "id": "t12-23",
+      "type": "MULTI",
+      "prompt": "Which of the following are **interprocess communication** mechanisms? Select all that apply.",
+      "options": [
+        "Pipes",
+        "Sockets",
+        "Shared memory segments",
+        "The page table",
+        "The interrupt vector"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Pipes and sockets are message-passing channels and shared memory is the other basic IPC model. The page table is a memory-management structure and the interrupt vector a table of handler addresses; neither is used by processes to communicate.",
+      "difficulty": 2
+    },
+    {
+      "id": "t12-24",
+      "type": "MULTI",
+      "prompt": "Which instructions are normally **privileged** (allowed only in kernel mode)? Select all that apply.",
+      "options": [
+        "Setting the timer",
+        "Disabling interrupts",
+        "Issuing I/O instructions directly to a device",
+        "Adding two registers",
+        "Calling a function in the same program"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Timer control, interrupt control and direct I/O would let a user program take over the machine, so they require kernel mode. Arithmetic and ordinary function calls are harmless and run in user mode; a user program reaches the kernel through system calls (traps).",
+      "difficulty": 2
+    },
+    {
+      "id": "t12-25",
+      "type": "TRUE_FALSE",
+      "prompt": "The LRU page-replacement algorithm can suffer from Belady's anomaly.",
+      "answer": false,
+      "explanation": "False. LRU is a stack algorithm: the set of pages in memory with $n$ frames is always a subset of the set with $n+1$ frames, so more frames can never cause more faults. Belady's anomaly affects FIFO.",
+      "difficulty": 2
+    },
+    {
+      "id": "t12-26",
+      "type": "TRUE_FALSE",
+      "prompt": "An unsafe state (in the sense of the Banker's algorithm) always means that the system is deadlocked.",
+      "answer": false,
+      "explanation": "False. Unsafe only means that the OS can no longer guarantee that every process can finish; processes might release resources early and avoid deadlock. Every deadlocked state is unsafe, but not every unsafe state is deadlocked.",
+      "difficulty": 2
+    },
+    {
+      "id": "t12-27",
+      "type": "TRUE_FALSE",
+      "prompt": "In paging, the offset part of a logical address is copied unchanged into the physical address.",
+      "answer": true,
+      "explanation": "True. Only the page number is translated (through the TLB or page table) into a frame number; the offset within the page stays the same because pages and frames have the same size.",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-28",
+      "type": "TRUE_FALSE",
+      "prompt": "When the I/O a process was waiting for completes, the process moves directly from the waiting state to the running state.",
+      "answer": false,
+      "explanation": "False. It moves from waiting to **ready** and joins the ready queue; it runs only when the scheduler dispatches it. There is no waiting → running transition in the process state diagram.",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-29",
+      "type": "TRUE_FALSE",
+      "prompt": "Containers running on the same host share the host operating system's kernel.",
+      "answer": true,
+      "explanation": "True. Containers are OS-level virtualization: they are isolated with namespaces and cgroups but use the host's kernel. This makes them lightweight, but a Linux host cannot run a Windows container natively.",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-30",
+      "type": "TRUE_FALSE",
+      "prompt": "The SCAN disk-scheduling algorithm moves the head all the way to the end of the disk in the current direction, even if there is no request there.",
+      "answer": true,
+      "explanation": "True. SCAN (the elevator algorithm) travels to the last cylinder (or cylinder 0) before reversing. LOOK is the variant that turns around at the last pending request instead.",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-31",
+      "type": "TRUE_FALSE",
+      "prompt": "If every resource type has exactly one instance, a cycle in the resource-allocation graph means that a deadlock exists.",
+      "answer": true,
+      "explanation": "True. With single-instance resources a cycle is both necessary and sufficient for deadlock. With several instances per type a cycle is only necessary: the deadlock is possible but not certain.",
+      "difficulty": 2
+    },
+    {
+      "id": "t12-32",
+      "type": "NUMERIC",
+      "prompt": "Processes arrive as P1 (arrival 0, burst 5), P2 (1, 3), P3 (2, 8), P4 (3, 6). What is the **average waiting time** under **FCFS**? Round to 2 decimals.",
+      "answer": 5.75,
+      "explanation": "Gantt chart: P1 0–5, P2 5–8, P3 8–16, P4 16–22. Waiting = start − arrival here (no preemption): P1 0, P2 $5-1=4$, P3 $8-2=6$, P4 $16-3=13$. Average $=(0+4+6+13)/4 = 23/4 = 5.75$.",
+      "difficulty": 2,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t12-33",
+      "type": "NUMERIC",
+      "prompt": "Processes arrive as P1 (arrival 0, burst 7), P2 (2, 4), P3 (4, 1), P4 (5, 4). What is the **average waiting time** under **SRTF** (preemptive SJF)? Round to 2 decimals.",
+      "answer": 3,
+      "explanation": "Gantt chart: P1 0–2, P2 2–4 (preempts P1, remaining 5), P3 4–5 (burst 1 < P2's remaining 2), P2 5–7, P4 7–11, P1 11–16. Waiting $= C - A - B$: P1 $16-0-7=9$, P2 $7-2-4=1$, P3 $5-4-1=0$, P4 $11-5-4=2$. Average $=12/4=3$.",
+      "difficulty": 3,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t12-34",
+      "type": "NUMERIC",
+      "prompt": "Three processes arrive at time 0 in the order P1 (burst 5), P2 (burst 3), P3 (burst 1). What is the **average waiting time** under **Round Robin** with quantum $q = 2$? Round to 2 decimals.",
+      "answer": 4.33,
+      "explanation": "Gantt chart: P1 0–2, P2 2–4, P3 4–5 (done), P1 5–7, P2 7–8 (done), P1 8–9 (done). Completion: P1 9, P2 8, P3 5. Waiting $= C - B$: P1 $9-5=4$, P2 $8-3=5$, P3 $5-1=4$. Average $=13/3 \\approx 4.33$.",
+      "difficulty": 2,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t12-35",
+      "type": "NUMERIC",
+      "prompt": "Processes (arrival, burst, priority; a **lower number means higher priority**): P1 (0, 4, 2), P2 (1, 3, 1), P3 (2, 1, 3), P4 (3, 2, 0). What is the **average waiting time** under **preemptive** priority scheduling? Round to 2 decimals.",
+      "answer": 3.5,
+      "explanation": "P1 runs 0–1; P2 (priority 1) preempts it and runs 1–3; P4 (priority 0) preempts P2 and runs 3–5; P2 finishes 5–6; P1 runs 6–9; P3 runs 9–10. Waiting $= C - A - B$: P1 $9-0-4=5$, P2 $6-1-3=2$, P3 $10-2-1=7$, P4 $5-3-2=0$. Average $=14/4=3.5$.",
+      "difficulty": 3,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t12-36",
+      "type": "NUMERIC",
+      "prompt": "How many page faults does **LRU** produce with **3 frames** (initially empty) for the reference string 5, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3?",
+      "answer": 9,
+      "explanation": "Faults on 5, 0, 1 (cold), 2 (evicts 5), 3 (evicts 1), 4 (evicts 2), 2 (evicts 3), 3 (evicts 0), 0 (evicts 4); hits on the first repeated 0, the next 0 and the final 3. Frames end as {0, 2, 3}. Total: 9 faults.",
+      "difficulty": 2
+    },
+    {
+      "id": "t12-37",
+      "type": "NUMERIC",
+      "prompt": "How many page faults does **FIFO** produce with **4 frames** (initially empty) for the reference string 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5?",
+      "answer": 10,
+      "explanation": "Faults: 1, 2, 3, 4 (cold); hits on 1, 2; 5 (evicts 1), 1 (evicts 2), 2 (evicts 3), 3 (evicts 4), 4 (evicts 5), 5 (evicts 1). Total 10. With 3 frames the same string gives only 9: Belady's anomaly.",
+      "difficulty": 2
+    },
+    {
+      "id": "t12-38",
+      "type": "NUMERIC",
+      "prompt": "How many page faults does the **optimal (OPT)** algorithm produce with **3 frames** for the reference string 1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 3, 6?",
+      "answer": 11,
+      "explanation": "OPT evicts the page used farthest in the future. Faults: 1, 2, 3 (cold), then 4, 5, 6, 3, 7, 2, 1 and 6: 11 in total. For comparison, FIFO gives 16 and LRU 15 faults on this string with 3 frames.",
+      "difficulty": 3
+    },
+    {
+      "id": "t12-39",
+      "type": "NUMERIC",
+      "prompt": "The page size is 1 KB (1024 bytes). What is the **offset** within the page of the logical address 10,000?",
+      "answer": 784,
+      "explanation": "Page number $p = \\lfloor 10000/1024 \\rfloor = 9$ (since $9 \\cdot 1024 = 9216$). Offset $d = 10000 - 9216 = 784$.",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-40",
+      "type": "NUMERIC",
+      "prompt": "The page size is 2048 bytes and the page table maps page 2 to frame 6. What is the **physical address** for logical address 5000?",
+      "answer": 13192,
+      "explanation": "$p = \\lfloor 5000/2048 \\rfloor = 2$, $d = 5000 - 4096 = 904$. Page 2 is in frame 6, so the physical address is $6 \\cdot 2048 + 904 = 12288 + 904 = 13192$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t12-41",
+      "type": "NUMERIC",
+      "prompt": "A system has 32-bit logical addresses and 8 KB pages. How many bits of the address are used for the **page number**?",
+      "answer": 19,
+      "explanation": "8 KB $= 2^{13}$ bytes, so the offset needs 13 bits. The page number takes the remaining $32 - 13 = 19$ bits, allowing $2^{19}$ pages per process.",
+      "difficulty": 1
+    },
+    {
+      "id": "t12-42",
+      "type": "NUMERIC",
+      "prompt": "Memory access takes 50 ns and the TLB hit ratio is 90 %. Ignoring the TLB lookup time, what is the **effective memory access time** in ns?",
+      "answer": 55,
+      "explanation": "A hit needs one memory access, a miss two (page table + data): $\\text{EAT} = 0.9 \\cdot 50 + 0.1 \\cdot 100 = 45 + 10 = 55$ ns.",
+      "difficulty": 2
+    },
+    {
+      "id": "t12-43",
+      "type": "NUMERIC",
+      "prompt": "How many processes exist in total (including the original) after this code runs?\n\n```c\nfor (int i = 0; i < 4; i++)\n    fork();\n```",
+      "answer": 16,
+      "explanation": "Every process alive at a `fork` call doubles: 1 → 2 → 4 → 8 → 16 after four iterations ($2^4$). Of these, 15 are newly created children. (Running it and counting the printed lines confirms 16.)",
+      "difficulty": 2
+    },
+    {
+      "id": "t12-44",
+      "type": "NUMERIC",
+      "prompt": "Four processes each need at most 3 units of the same resource type. What is the **minimum** number of units that guarantees no deadlock can occur?",
+      "answer": 9,
+      "explanation": "In the worst case each process holds $k - 1 = 2$ units and waits for one more, using $4 \\cdot 2 = 8$ units. One more unit lets some process finish and release its units, so $R = n(k-1) + 1 = 9$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t12-45",
+      "type": "NUMERIC",
+      "prompt": "The disk head is at cylinder 50. The queue is 82, 170, 43, 140, 24, 16, 190. What is the **total head movement** (in cylinders) under **SSTF**?",
+      "answer": 208,
+      "explanation": "SSTF order: 50 → 43 (7) → 24 (19) → 16 (8) → 82 (66) → 140 (58) → 170 (30) → 190 (20). Total $= 7+19+8+66+58+30+20 = 208$. FCFS on the same queue would need 642.",
+      "difficulty": 2
+    }
+  ]
+}

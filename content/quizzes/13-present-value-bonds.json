@@ -1,0 +1,513 @@
+{
+  "topic": 13,
+  "questions": [
+    {
+      "id": "t13-01",
+      "type": "SINGLE",
+      "prompt": "In a present value calculation, what does the discount rate $r$ represent?",
+      "options": [
+        "The rate of inflation expected next year",
+        "The coupon rate of the company's bonds",
+        "The opportunity cost of capital: the return offered by equivalent-risk investments",
+        "The interest rate the bank charges on overdrafts"
+      ],
+      "answer": 2,
+      "explanation": "The discount rate is the **opportunity cost of capital**: the expected return investors give up by not investing in a capital-market alternative of the same risk. Inflation, a coupon rate or an overdraft rate are not in general the right rate.",
+      "difficulty": 1
+    },
+    {
+      "id": "t13-02",
+      "type": "SINGLE",
+      "prompt": "Which savings offer has the highest effective annual rate (EAR)?",
+      "options": [
+        "8.00% compounded annually",
+        "7.90% APR compounded semi-annually",
+        "7.80% APR compounded continuously",
+        "7.85% APR compounded monthly"
+      ],
+      "answer": 3,
+      "explanation": "Convert each to an EAR: annual $8.00\\%$; semi-annual $(1 + 0.079/2)^2 - 1 = 8.06\\%$; continuous $e^{0.078} - 1 = 8.11\\%$; monthly $(1 + 0.0785/12)^{12} - 1 = 8.14\\%$. The monthly offer is highest although its quoted rate is not.",
+      "difficulty": 2
+    },
+    {
+      "id": "t13-03",
+      "type": "SINGLE",
+      "prompt": "An ordinary annuity of $C$ per year for $T$ years has present value $PV$ at rate $r$. What is the present value of the same payments made at the **start** of each year (annuity due)?",
+      "options": [
+        "$PV \\cdot (1 + r)$",
+        "$PV / (1 + r)$",
+        "$PV + C$ only if $T > 10$",
+        "$PV$, because the number of payments is the same"
+      ],
+      "answer": 0,
+      "explanation": "In an annuity due every payment arrives one period earlier, so each PV is multiplied by $(1 + r)$: $PV_{\\text{due}} = PV_{\\text{ordinary}} \\cdot (1 + r)$. Earlier payments are worth more, so the answer cannot be $PV$ or $PV/(1+r)$.",
+      "difficulty": 1
+    },
+    {
+      "id": "t13-04",
+      "type": "SINGLE",
+      "prompt": "The perpetuity formula $PV = C/r$ is applied to a stream whose first payment is at the end of year 5. At which date is the value given by the formula?",
+      "options": [
+        "Today ($t = 0$)",
+        "At $t = 4$, one period before the first payment",
+        "At $t = 5$, the date of the first payment",
+        "At $t = 6$"
+      ],
+      "answer": 1,
+      "explanation": "The perpetuity (and annuity) formulas always value the stream **one period before the first payment**. With the first payment at $t = 5$, $C/r$ is the value at $t = 4$, which must then be discounted by $(1 + r)^4$ to get today's value.",
+      "difficulty": 2
+    },
+    {
+      "id": "t13-05",
+      "type": "SINGLE",
+      "prompt": "A bond has a 5% annual coupon and the market yield on similar bonds is 6%. How does it trade?",
+      "options": [
+        "At a premium (above face value)",
+        "At par",
+        "At a discount (below face value)",
+        "Its price cannot be determined without the credit rating"
+      ],
+      "answer": 2,
+      "explanation": "When the coupon rate is **below** the yield, the PV of the payments discounted at 6% is less than the face value, so the bond sells at a **discount**. Example: a 3-year 5% bond at a 6% yield costs $50 \\cdot 2.6730 + 1000/1.06^3 = 973.27$ EUR.",
+      "difficulty": 1
+    },
+    {
+      "id": "t13-06",
+      "type": "SINGLE",
+      "prompt": "Why can a project have more than one internal rate of return?",
+      "options": [
+        "Because its cash flows change sign more than once",
+        "Because its cost of capital is higher than its IRR",
+        "Because it has a negative NPV",
+        "Because its cash flows are discounted with annual compounding"
+      ],
+      "answer": 0,
+      "explanation": "NPV $= 0$ is a polynomial equation in $1/(1 + \\text{IRR})$. By Descartes' rule of signs it can have as many positive roots as there are **sign changes** in the cash flows. Example: $-4000, +25000, -25000$ has IRRs of 25% and 400%.",
+      "difficulty": 2
+    },
+    {
+      "id": "t13-07",
+      "type": "SINGLE",
+      "prompt": "Two mutually exclusive projects: A has IRR 25% and NPV 3000 EUR, B has IRR 18% and NPV 4500 EUR, both at a 10% cost of capital. Which should the firm choose?",
+      "options": [
+        "A, because its IRR is higher",
+        "B, because its NPV is higher",
+        "Neither, because their rankings conflict",
+        "Both, because both IRRs exceed 10%"
+      ],
+      "answer": 1,
+      "explanation": "For mutually exclusive projects the NPV rule is decisive: B adds 4500 EUR of value, A only 3000 EUR. IRR rankings can be wrong when projects differ in scale or timing; the incremental cash flows B − A must have an IRR above 10% (since their NPV is $4500 - 3000 = 1500 > 0$).",
+      "difficulty": 2
+    },
+    {
+      "id": "t13-08",
+      "type": "SINGLE",
+      "prompt": "A bond has a modified duration of 6. By approximately how much does its price change if its yield rises by 0.5 percentage points?",
+      "options": [
+        "It rises by about 3%",
+        "It falls by about 0.5%",
+        "It falls by about 6%",
+        "It falls by about 3%"
+      ],
+      "answer": 3,
+      "explanation": "$\\Delta P / P \\approx -D^* \\cdot \\Delta y = -6 \\cdot 0.005 = -0.03$, i.e. a fall of about 3%. Bond prices move in the opposite direction to yields.",
+      "difficulty": 2
+    },
+    {
+      "id": "t13-09",
+      "type": "SINGLE",
+      "prompt": "A bond is quoted at a clean price of 98.50 (% of face value). Accrued interest is 1.25. What does the buyer pay (dirty price)?",
+      "options": [
+        "97.25",
+        "98.50",
+        "99.75",
+        "100.00"
+      ],
+      "answer": 2,
+      "explanation": "Dirty (invoice) price = clean price + accrued interest $= 98.50 + 1.25 = 99.75$% of face value. The accrued interest compensates the seller for the part of the next coupon earned since the last coupon date.",
+      "difficulty": 1
+    },
+    {
+      "id": "t13-10",
+      "type": "SINGLE",
+      "prompt": "Which of these bonds has the greatest interest-rate risk (largest percentage price change for a given change in yield)?",
+      "options": [
+        "A 30-year zero-coupon bond",
+        "A 30-year bond with a 9% coupon",
+        "A 2-year zero-coupon bond",
+        "A 2-year bond with a 9% coupon"
+      ],
+      "answer": 0,
+      "explanation": "Price sensitivity rises with **maturity** and falls with the **coupon**. A 30-year zero has duration equal to its maturity, 30 years, which is longer than the duration of a 30-year coupon bond (whose coupons pull the duration down), and far longer than any 2-year bond.",
+      "difficulty": 2
+    },
+    {
+      "id": "t13-11",
+      "type": "SINGLE",
+      "prompt": "For a bond trading at a **premium**, which ordering is correct?",
+      "options": [
+        "YTM > current yield > coupon rate",
+        "Coupon rate = current yield = YTM",
+        "Current yield > coupon rate > YTM",
+        "Coupon rate > current yield > YTM"
+      ],
+      "answer": 3,
+      "explanation": "Premium means $P > F$. Current yield $= \\text{cpn}/P < \\text{cpn}/F$ = coupon rate. The YTM is lower still because it also includes the loss of the premium as the price is pulled to par. Example: the 6% bond priced at 1043.29: current yield $60/1043.29 = 5.75\\%$, YTM 5%.",
+      "difficulty": 2
+    },
+    {
+      "id": "t13-12",
+      "type": "SINGLE",
+      "prompt": "A bond pays an annual coupon of 45 EUR and trades at 900 EUR. What is its current yield?",
+      "options": [
+        "4.50%",
+        "5.00%",
+        "5.50%",
+        "Equal to the YTM, which is not given"
+      ],
+      "answer": 1,
+      "explanation": "Current yield = annual coupon / price $= 45/900 = 0.05 = 5.00\\%$. The coupon rate is 4.5% (of a 1000 EUR face value); the YTM is higher than 5% because the bond is bought below par.",
+      "difficulty": 1
+    },
+    {
+      "id": "t13-13",
+      "type": "TRUE_FALSE",
+      "prompt": "Other things equal, a higher discount rate gives a lower present value of a future cash inflow.",
+      "answer": true,
+      "explanation": "True. $PV = C_t/(1+r)^t$ decreases as $r$ increases. Example: 1000 EUR in 5 years is worth $1000/1.05^5 = 783.53$ EUR at 5% but $1000/1.10^5 = 620.92$ EUR at 10%.",
+      "difficulty": 1
+    },
+    {
+      "id": "t13-14",
+      "type": "TRUE_FALSE",
+      "prompt": "For a positive quoted rate compounded more than once a year, the effective annual rate is lower than the APR.",
+      "answer": false,
+      "explanation": "False. More frequent compounding means interest earns interest within the year, so $EAR = (1 + r/m)^m - 1 > r$ for $m > 1$. Example: 12% APR compounded monthly gives $1.01^{12} - 1 = 12.68\\%$.",
+      "difficulty": 1
+    },
+    {
+      "id": "t13-15",
+      "type": "TRUE_FALSE",
+      "prompt": "The ordinary annuity formula $PV = C \\cdot \\frac{1}{r}\\left[1 - \\frac{1}{(1+r)^T}\\right]$, with the first payment at the end of year 1, gives the value of the annuity today ($t = 0$).",
+      "answer": true,
+      "explanation": "True. The formula values the stream one period before the first payment; with the first payment at $t = 1$ that is $t = 0$, today. For a delayed annuity the result must be discounted further.",
+      "difficulty": 1
+    },
+    {
+      "id": "t13-16",
+      "type": "TRUE_FALSE",
+      "prompt": "If a project's IRR is above the cost of capital, its NPV is always positive, whatever the pattern of its cash flows.",
+      "answer": false,
+      "explanation": "False. This holds only for conventional (lending-type) projects. For a borrowing-type project ($+1000$ now, $-1500$ later, IRR 50%) the NPV at 10% is $1000 - 1500/1.1 = -363.64$; and with multiple IRRs ($-4000, 25000, -25000$, IRRs 25% and 400%) NPV at 10% is $-1933.88$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t13-17",
+      "type": "TRUE_FALSE",
+      "prompt": "The Macaulay duration of a zero-coupon bond equals its time to maturity.",
+      "answer": true,
+      "explanation": "True. A zero has a single cash flow at $T$, which carries 100% of the weight, so $D = T \\cdot 1 = T$. Coupon bonds have durations shorter than their maturity because some value is received earlier.",
+      "difficulty": 1
+    },
+    {
+      "id": "t13-18",
+      "type": "TRUE_FALSE",
+      "prompt": "For a bond trading at a discount, the current yield is equal to the yield to maturity.",
+      "answer": false,
+      "explanation": "False. For a discount bond coupon rate < current yield < YTM: the YTM also includes the price gain from $P$ up to the face value. Example: 5% coupon, 3 years, price 950: current yield $50/950 = 5.26\\%$, YTM $6.90\\%$.",
+      "difficulty": 1
+    },
+    {
+      "id": "t13-19",
+      "type": "TRUE_FALSE",
+      "prompt": "The growing perpetuity formula $PV = C_1/(r - g)$ can be used when the growth rate $g$ is greater than the discount rate $r$.",
+      "answer": false,
+      "explanation": "False. The formula is the sum of a geometric series that converges only if $(1+g)/(1+r) < 1$, i.e. $r > g$. If $g \\ge r$ the PV is infinite and the formula gives a meaningless (negative or undefined) number.",
+      "difficulty": 1
+    },
+    {
+      "id": "t13-20",
+      "type": "TRUE_FALSE",
+      "prompt": "A bond whose coupon rate equals the market yield to maturity trades at its face value.",
+      "answer": true,
+      "explanation": "True. Discounting coupons equal to $y \\cdot F$ at the rate $y$ gives exactly $F$: e.g. a 6% coupon bond at a 6% yield is worth $60 \\cdot AF(6\\%, 5) + 1000/1.06^5 = 252.74 + 747.26 = 1000$ EUR.",
+      "difficulty": 1
+    },
+    {
+      "id": "t13-21",
+      "type": "MULTI",
+      "prompt": "Which changes **increase** the present value of a single fixed cash flow to be received in the future? Select all that apply.",
+      "options": [
+        "A lower discount rate",
+        "Receiving the cash flow earlier",
+        "A higher discount rate",
+        "Receiving the cash flow later",
+        "More frequent compounding of the same APR"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "$PV = C_t/(1+r)^t$ rises when $r$ falls or $t$ falls. A higher rate, a later date, or more frequent compounding (which raises the effective discount rate) all **reduce** the PV.",
+      "difficulty": 2
+    },
+    {
+      "id": "t13-22",
+      "type": "MULTI",
+      "prompt": "Which are pitfalls of the IRR rule according to Brealey, Myers and Allen? Select all that apply.",
+      "options": [
+        "It cannot distinguish lending from borrowing",
+        "A project can have several IRRs or none",
+        "It can rank mutually exclusive projects wrongly (scale, timing)",
+        "It needs a single cost of capital to compare with, which fails if rates differ over time",
+        "It ignores the time value of money"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "BMA list four pitfalls: lending vs borrowing, multiple rates of return, mutually exclusive projects (scale and timing), and term structure of interest rates. The IRR does **not** ignore the time value of money; it is a discounted cash flow measure, unlike payback.",
+      "difficulty": 2
+    },
+    {
+      "id": "t13-23",
+      "type": "MULTI",
+      "prompt": "Which statements about an amortising (equal-payment) loan are correct? Select all that apply.",
+      "options": [
+        "The interest part of each payment falls over time",
+        "The principal part of each payment rises over time",
+        "The outstanding balance equals the PV of the remaining payments",
+        "The interest part is the same every period",
+        "The sum of all payments equals the loan amount"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Interest is $r \\times$ opening balance, which falls as the loan is repaid, so the principal part $C - \\text{interest}$ rises. The balance is the PV of the remaining payments. The **principal** parts (not the payments) sum to the loan; the payments also include interest. E.g. 10000 EUR at 8% for 3 years: payments $3 \\cdot 3880.34$, interest 800.00, 553.57, 287.43.",
+      "difficulty": 2
+    },
+    {
+      "id": "t13-24",
+      "type": "MULTI",
+      "prompt": "Market interest rates rise by one percentage point. What happens to existing fixed-coupon bonds? Select all that apply.",
+      "options": [
+        "Their prices fall",
+        "Long-maturity bonds fall more in price than short ones",
+        "Their coupon payments stay the same",
+        "Their coupon rates rise to the new market level",
+        "Their prices rise because new buyers earn more"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Coupons are fixed at issue, so the only way the bond can offer the new higher yield is a lower price. Longer bonds lock in below-market coupons for longer, so their prices fall more (e.g. 6% bonds from 6% to 7%: 1-year $-0.93\\%$, 30-year $-12.41\\%$).",
+      "difficulty": 2
+    },
+    {
+      "id": "t13-25",
+      "type": "MULTI",
+      "prompt": "Which statements about NPV are correct? Select all that apply.",
+      "options": [
+        "NPVs of independent projects can be added (value additivity)",
+        "A positive NPV means the project earns more than the opportunity cost of capital",
+        "NPV is based on cash flows, not accounting profits",
+        "$C_0$ must be discounted by one period",
+        "NPV ignores cash flows after the payback period"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "NPV $= C_0 + \\sum C_t/(1+r)^t$: it is additive, uses all cash flows (including those after payback) and measures value added above the cost of capital. $C_0$ occurs today, so its discount factor is 1.",
+      "difficulty": 2
+    },
+    {
+      "id": "t13-26",
+      "type": "MULTI",
+      "prompt": "Which assumptions are behind the statement that the yield to maturity is the return an investor will earn on a bond? Select all that apply.",
+      "options": [
+        "The bond is held until maturity",
+        "The issuer makes all promised payments (no default)",
+        "Coupons are reinvested at the YTM",
+        "The bond is bought at par",
+        "The coupon rate equals the current yield"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The YTM is the IRR of the promised cash flows at the current price. It is realised only if the bond is held to maturity, there is no default, and coupons are reinvested at the YTM. It applies to any price, not only par, and the coupon rate equals the current yield only for a par bond.",
+      "difficulty": 3
+    },
+    {
+      "id": "t13-27",
+      "type": "NUMERIC",
+      "prompt": "You invest 2500 EUR for 6 years at 4% per year, compounded annually. What is the future value in EUR? Round to 2 decimals.",
+      "answer": 3163.3,
+      "explanation": "$FV = PV(1+r)^t = 2500 \\cdot 1.04^6 = 2500 \\cdot 1.2653 = 3163.30$ EUR.",
+      "difficulty": 1,
+      "tolerance": 0.5
+    },
+    {
+      "id": "t13-28",
+      "type": "NUMERIC",
+      "prompt": "What is the present value of 10000 EUR received in 5 years if the discount rate is 7% per year? Answer in EUR, rounded to 2 decimals.",
+      "answer": 7129.86,
+      "explanation": "$DF_5 = 1/1.07^5 = 1/1.4026 = 0.7130$, so $PV = 10000 \\cdot 0.7130 = 7129.86$ EUR.",
+      "difficulty": 1,
+      "tolerance": 0.5
+    },
+    {
+      "id": "t13-29",
+      "type": "NUMERIC",
+      "prompt": "A bank quotes 9% APR compounded monthly. What is the effective annual rate, in percent? Round to 2 decimals (e.g. 12.68 for 12.68%).",
+      "answer": 9.38,
+      "explanation": "Monthly rate $0.09/12 = 0.0075$. $EAR = 1.0075^{12} - 1 = 0.0938 = 9.38\\%$.",
+      "difficulty": 2,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t13-30",
+      "type": "NUMERIC",
+      "prompt": "A project costs 2000 EUR today and returns 800, 900 and 700 EUR at the end of years 1, 2 and 3. The cost of capital is 8%. What is the NPV in EUR? Round to 2 decimals.",
+      "answer": 68.03,
+      "explanation": "$NPV = -2000 + 800/1.08 + 900/1.08^2 + 700/1.08^3 = -2000 + 740.74 + 771.60 + 555.68 = 68.03$ EUR. Positive, so accept.",
+      "difficulty": 2,
+      "tolerance": 0.1
+    },
+    {
+      "id": "t13-31",
+      "type": "NUMERIC",
+      "prompt": "What is the present value of 1500 EUR received at the end of each year for 8 years if the discount rate is 5%? Answer in EUR, rounded to 2 decimals.",
+      "answer": 9694.82,
+      "explanation": "$AF(5\\%, 8) = \\frac{1}{0.05}\\left[1 - \\frac{1}{1.05^8}\\right] = 6.4632$, so $PV = 1500 \\cdot 6.4632 = 9694.82$ EUR.",
+      "difficulty": 2,
+      "tolerance": 0.5
+    },
+    {
+      "id": "t13-32",
+      "type": "NUMERIC",
+      "prompt": "You save 2000 EUR at the **start** of each year for 6 years at 4%. How much do you have at the end of year 6? Answer in EUR, rounded to 2 decimals.",
+      "answer": 13796.59,
+      "explanation": "Ordinary annuity FV factor: $(1.04^6 - 1)/0.04 = 6.6330$, so $FV_{\\text{ordinary}} = 2000 \\cdot 6.6330 = 13265.95$. Payments at the start of the year earn one more year of interest: $FV_{\\text{due}} = 13265.95 \\cdot 1.04 = 13796.59$ EUR.",
+      "difficulty": 2,
+      "tolerance": 0.5
+    },
+    {
+      "id": "t13-33",
+      "type": "NUMERIC",
+      "prompt": "A 25000 EUR loan is repaid in 5 equal annual payments at the end of each year at 6% interest. What is the annual payment in EUR? Round to 2 decimals.",
+      "answer": 5934.91,
+      "explanation": "$AF(6\\%, 5) = (1 - 1.06^{-5})/0.06 = 4.2124$, so $C = 25000/4.2124 = 5934.91$ EUR.",
+      "difficulty": 2,
+      "tolerance": 0.5
+    },
+    {
+      "id": "t13-34",
+      "type": "NUMERIC",
+      "prompt": "For the same loan (25000 EUR, 5 annual payments, 6%, annual payment 5934.91 EUR), what is the outstanding balance right after the first payment? Answer in EUR, rounded to 2 decimals.",
+      "answer": 20565.09,
+      "explanation": "Year-1 interest $= 0.06 \\cdot 25000 = 1500.00$; principal repaid $= 5934.91 - 1500.00 = 4434.91$; balance $= 25000 - 4434.91 = 20565.09$ EUR. Check: PV of the 4 remaining payments $= 5934.91 \\cdot AF(6\\%, 4) = 20565.09$ EUR.",
+      "difficulty": 3,
+      "tolerance": 0.5
+    },
+    {
+      "id": "t13-35",
+      "type": "NUMERIC",
+      "prompt": "A car loan of 18000 EUR is repaid monthly over 4 years at 4.8% APR compounded monthly. What is the monthly payment in EUR? Round to 2 decimals.",
+      "answer": 412.9,
+      "explanation": "Monthly rate $0.048/12 = 0.004$, $T = 48$ months. $C = 18000 \\cdot \\frac{0.004}{1 - 1.004^{-48}} = 18000 \\cdot \\frac{0.004}{1 - 0.8256} = 412.90$ EUR.",
+      "difficulty": 2,
+      "tolerance": 0.1
+    },
+    {
+      "id": "t13-36",
+      "type": "NUMERIC",
+      "prompt": "A growing perpetuity pays 250 EUR at the end of next year, and the payments then grow by 4% per year forever. The discount rate is 9%. What is its present value in EUR?",
+      "answer": 5000,
+      "explanation": "$PV = C_1/(r - g) = 250/(0.09 - 0.04) = 250/0.05 = 5000$ EUR.",
+      "difficulty": 1,
+      "tolerance": 0
+    },
+    {
+      "id": "t13-37",
+      "type": "NUMERIC",
+      "prompt": "A perpetuity pays 600 EUR per year, with the first payment at the end of year 3. The discount rate is 8%. What is its value today in EUR? Round to 2 decimals.",
+      "answer": 6430.04,
+      "explanation": "The formula $C/r = 600/0.08 = 7500$ gives the value at $t = 2$, one period before the first payment. Discount 2 years: $7500/1.08^2 = 7500/1.1664 = 6430.04$ EUR.",
+      "difficulty": 3,
+      "tolerance": 0.5
+    },
+    {
+      "id": "t13-38",
+      "type": "NUMERIC",
+      "prompt": "A project has cash flows $-5000$ today and $+3000$ at the end of year 1 and $+3500$ at the end of year 2. What is its IRR in percent? Round to 2 decimals (e.g. 8.25 for 8.25%).",
+      "answer": 18.88,
+      "explanation": "With $x = 1 + \\text{IRR}$: $-5000x^2 + 3000x + 3500 = 0$, so $x = \\frac{3000 + \\sqrt{3000^2 + 4 \\cdot 5000 \\cdot 3500}}{2 \\cdot 5000} = \\frac{3000 + 8888.19}{10000} = 1.1888$. IRR $= 18.88\\%$. Check: $3000/1.1888 + 3500/1.1888^2 = 5000$.",
+      "difficulty": 3,
+      "tolerance": 0.05
+    },
+    {
+      "id": "t13-39",
+      "type": "NUMERIC",
+      "prompt": "A project's NPV is $+140$ EUR at a 12% discount rate and $-60$ EUR at 16%. Estimate its IRR by linear interpolation, in percent. Round to 2 decimals.",
+      "answer": 14.8,
+      "explanation": "$\\text{IRR} \\approx r_L + (r_H - r_L)\\frac{NPV_L}{NPV_L - NPV_H} = 12\\% + 4\\% \\cdot \\frac{140}{140 - (-60)} = 12\\% + 4\\% \\cdot 0.7 = 14.80\\%$.",
+      "difficulty": 2,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t13-40",
+      "type": "NUMERIC",
+      "prompt": "A bond has face value 1000 EUR, a 7% annual coupon and 4 years to maturity. The yield to maturity is 6%. What is its price in EUR? Round to 2 decimals.",
+      "answer": 1034.65,
+      "explanation": "Coupons: $70 \\cdot AF(6\\%, 4) = 70 \\cdot 3.4651 = 242.56$. Face: $1000/1.06^4 = 792.09$. Price $= 1034.65$ EUR, a premium because the coupon rate (7%) exceeds the yield (6%).",
+      "difficulty": 2,
+      "tolerance": 0.5
+    },
+    {
+      "id": "t13-41",
+      "type": "NUMERIC",
+      "prompt": "What is the price of a zero-coupon bond with face value 1000 EUR, 8 years to maturity and a yield of 4.5% (annual compounding)? Answer in EUR, rounded to 2 decimals.",
+      "answer": 703.19,
+      "explanation": "$P = F/(1+y)^T = 1000/1.045^8 = 1000/1.4221 = 703.19$ EUR.",
+      "difficulty": 1,
+      "tolerance": 0.1
+    },
+    {
+      "id": "t13-42",
+      "type": "NUMERIC",
+      "prompt": "A bond with face value 1000 EUR pays an 8% coupon **semi-annually** and matures in 3 years. The yield is 6% per year (APR, compounded semi-annually). What is its price in EUR? Round to 2 decimals.",
+      "answer": 1054.17,
+      "explanation": "Per half-year: coupon $80/2 = 40$, yield $6\\%/2 = 3\\%$, periods $2 \\cdot 3 = 6$. Coupons: $40 \\cdot AF(3\\%, 6) = 40 \\cdot 5.4172 = 216.69$. Face: $1000/1.03^6 = 837.48$. Price $= 1054.17$ EUR.",
+      "difficulty": 3,
+      "tolerance": 0.5
+    },
+    {
+      "id": "t13-43",
+      "type": "NUMERIC",
+      "prompt": "A bond with face value 1000 EUR, a 5% annual coupon and exactly one year to maturity (one coupon left) trades at 980 EUR. What is its yield to maturity in percent? Round to 2 decimals.",
+      "answer": 7.14,
+      "explanation": "With one payment left, $980 = 1050/(1 + \\text{YTM})$, so $\\text{YTM} = 1050/980 - 1 = 0.0714 = 7.14\\%$. The current yield is only $50/980 = 5.10\\%$.",
+      "difficulty": 2,
+      "tolerance": 0.02
+    },
+    {
+      "id": "t13-44",
+      "type": "NUMERIC",
+      "prompt": "A 2-year bond with face value 1000 EUR pays a 10% annual coupon and yields 10% (so it trades at 1000 EUR). What is its Macaulay duration in years? Round to 2 decimals.",
+      "answer": 1.91,
+      "explanation": "PVs: year 1 $100/1.1 = 90.91$, year 2 $1100/1.1^2 = 909.09$, total 1000. Weights $0.0909$ and $0.9091$. $D = 1 \\cdot 0.0909 + 2 \\cdot 0.9091 = 1.9091$ years.",
+      "difficulty": 3,
+      "tolerance": 0.01
+    }
+  ]
+}

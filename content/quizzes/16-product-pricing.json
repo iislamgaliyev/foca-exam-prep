@@ -1,0 +1,558 @@
+{
+  "topic": 16,
+  "questions": [
+    {
+      "id": "t16-01",
+      "type": "SINGLE",
+      "prompt": "In Kotler and Armstrong's three-level product model, which level answers the question *\"What is the buyer really buying?\"*",
+      "options": [
+        "Core customer value",
+        "Actual product",
+        "Augmented product",
+        "Potential product"
+      ],
+      "answer": 0,
+      "explanation": "The core customer value is the problem-solving benefit the customer is really buying (holes, not drills). The actual product adds quality, features, design, brand and packaging; the augmented product adds services such as warranty and support. 'Potential product' belongs to Kotler and Keller's five-level model.",
+      "difficulty": 1
+    },
+    {
+      "id": "t16-02",
+      "type": "SINGLE",
+      "prompt": "A hotel guest normally expects a clean bed, fresh towels and a working lamp. In Kotler and Keller's five-level model, which level do these attributes form?",
+      "options": [
+        "Core benefit",
+        "Basic product",
+        "Expected product",
+        "Augmented product"
+      ],
+      "answer": 2,
+      "explanation": "The expected product is the set of attributes and conditions buyers normally expect when they buy the product. The core benefit is rest and sleep, the basic product is a room with a bed and bathroom, and the augmented product exceeds expectations (e.g. a superb breakfast).",
+      "difficulty": 1
+    },
+    {
+      "id": "t16-03",
+      "type": "SINGLE",
+      "prompt": "Which of the following is one of the five characteristics of the **actual product** in Kotler and Armstrong's model?",
+      "options": [
+        "Installation and delivery",
+        "Warranty",
+        "Brand name",
+        "Customer credit"
+      ],
+      "answer": 2,
+      "explanation": "The actual product has five characteristics: quality level, features, design, brand name and packaging. Installation, delivery, warranty and credit are additional services and therefore part of the augmented product.",
+      "difficulty": 1
+    },
+    {
+      "id": "t16-04",
+      "type": "SINGLE",
+      "prompt": "A consumer buys life insurance only after an agent contacts her; she had not been thinking about buying it. How does Kotler classify this product?",
+      "options": [
+        "Convenience product",
+        "Shopping product",
+        "Specialty product",
+        "Unsought product"
+      ],
+      "answer": 3,
+      "explanation": "Unsought products are those the consumer either does not know about or does not normally think of buying (life insurance, funeral services, blood donation). They require heavy advertising and personal selling, as in this case.",
+      "difficulty": 1
+    },
+    {
+      "id": "t16-05",
+      "type": "SINGLE",
+      "prompt": "Furniture and major appliances, bought less frequently after careful comparison of quality, price and style, are examples of which consumer product type?",
+      "options": [
+        "Shopping products",
+        "Convenience products",
+        "Specialty products",
+        "Unsought products"
+      ],
+      "answer": 0,
+      "explanation": "Shopping products are bought less frequently and compared carefully on suitability, quality, price and style. Convenience products are bought frequently with little effort; specialty products have strong brand loyalty and little comparison.",
+      "difficulty": 1
+    },
+    {
+      "id": "t16-06",
+      "type": "SINGLE",
+      "prompt": "A company has 4 product lines containing 5, 4, 6 and 3 items. Which statement is correct?",
+      "options": [
+        "The width of the product mix is 18",
+        "The length of the product mix is 18 and the width is 4",
+        "The depth of the product mix is 4",
+        "The length of the product mix is 4.5 and the depth is 18"
+      ],
+      "answer": 1,
+      "explanation": "Width is the number of product lines (4). Length is the total number of items ($5 + 4 + 6 + 3 = 18$), with an average line length of 4.5. Depth is the number of versions of each product (sizes, flavours), which is not given here.",
+      "difficulty": 2
+    },
+    {
+      "id": "t16-07",
+      "type": "SINGLE",
+      "prompt": "A premium car maker adds a cheaper, entry-level model below its current cheapest model. What is this decision called?",
+      "options": [
+        "Line filling",
+        "Upward stretching",
+        "Downward stretching",
+        "Brand extension"
+      ],
+      "answer": 2,
+      "explanation": "Downward stretching lengthens the product line beyond its current range by adding a lower-priced item. Line filling would add items within the existing range; upward stretching adds higher-priced items. The category is unchanged, so it is not a brand extension.",
+      "difficulty": 1
+    },
+    {
+      "id": "t16-08",
+      "type": "SINGLE",
+      "prompt": "Milka launches Milka-branded biscuits. Which brand development strategy is this?",
+      "options": [
+        "Line extension",
+        "Multibrands",
+        "New brand",
+        "Brand extension"
+      ],
+      "answer": 3,
+      "explanation": "Using an existing brand name in a new product category (biscuits instead of chocolate bars) is a brand extension. A line extension would add a new flavour or size within the existing category; multibrands and new brands use new brand names.",
+      "difficulty": 1
+    },
+    {
+      "id": "t16-09",
+      "type": "SINGLE",
+      "prompt": "Which definition of **brand equity** matches Kotler and Armstrong?",
+      "options": [
+        "The differential effect that knowing the brand name has on customer response to the product and its marketing",
+        "The total financial value at which a brand could be sold",
+        "The number of product lines carried under one brand",
+        "The share of the market held by the brand relative to the leader"
+      ],
+      "answer": 0,
+      "explanation": "Brand equity is defined from the customer's side: the differential effect of knowing the brand name on customer response. The financial value of a brand is called brand value; relative share is a BCG concept.",
+      "difficulty": 2
+    },
+    {
+      "id": "t16-10",
+      "type": "SINGLE",
+      "prompt": "An empty seat on today's flight cannot be sold tomorrow. Which characteristic of services does this illustrate?",
+      "options": [
+        "Intangibility",
+        "Perishability",
+        "Inseparability",
+        "Variability"
+      ],
+      "answer": 1,
+      "explanation": "Perishability means services cannot be stored for later sale or use. It forces service firms to match supply and demand through differential pricing, reservations and yield management.",
+      "difficulty": 1
+    },
+    {
+      "id": "t16-11",
+      "type": "SINGLE",
+      "prompt": "Which is the correct order of the **first five** stages of Kotler and Armstrong's new product development process?",
+      "options": [
+        "Idea generation, idea screening, business analysis, concept testing, product development",
+        "Idea generation, idea screening, concept development and testing, marketing strategy development, business analysis",
+        "Idea screening, idea generation, concept testing, product development, business analysis",
+        "Idea generation, concept testing, idea screening, business analysis, marketing strategy development"
+      ],
+      "answer": 1,
+      "explanation": "The eight stages are: idea generation, idea screening, concept development and testing, marketing strategy development, business analysis, product development, test marketing and commercialisation. The business case is analysed before expensive product development starts.",
+      "difficulty": 2
+    },
+    {
+      "id": "t16-12",
+      "type": "SINGLE",
+      "prompt": "In Rogers' diffusion of innovations, which adopter category represents 13.5% of adopters and contains the main **opinion leaders**?",
+      "options": [
+        "Innovators",
+        "Early majority",
+        "Early adopters",
+        "Late majority"
+      ],
+      "answer": 2,
+      "explanation": "Early adopters (13.5%) are guided by respect and are opinion leaders in their communities. Innovators (2.5%) are venturesome risk-takers; the early and late majority each make up 34%.",
+      "difficulty": 1
+    },
+    {
+      "id": "t16-13",
+      "type": "SINGLE",
+      "prompt": "Which product characteristic **slows down** the rate of adoption of an innovation when it is high?",
+      "options": [
+        "Relative advantage",
+        "Compatibility",
+        "Communicability",
+        "Complexity"
+      ],
+      "answer": 3,
+      "explanation": "Complexity is the degree to which the innovation is difficult to understand or use; the more complex, the slower the adoption. High relative advantage, compatibility, divisibility and communicability all speed adoption.",
+      "difficulty": 1
+    },
+    {
+      "id": "t16-14",
+      "type": "SINGLE",
+      "prompt": "In which stage of the product life cycle are sales at their peak, competition is strongest and the marketing objective is to maximise profit while defending market share?",
+      "options": [
+        "Introduction",
+        "Growth",
+        "Maturity",
+        "Decline"
+      ],
+      "answer": 2,
+      "explanation": "In maturity, sales growth slows and peaks because most potential buyers have adopted the product; it is usually the longest stage. Firms defend share and modify the market, product or marketing mix.",
+      "difficulty": 1
+    },
+    {
+      "id": "t16-15",
+      "type": "SINGLE",
+      "prompt": "In the BCG matrix, an SBU with a low relative market share in a high-growth market is called a…",
+      "options": [
+        "Question mark",
+        "Star",
+        "Cash cow",
+        "Dog"
+      ],
+      "answer": 0,
+      "explanation": "Question marks (problem children) are low-share units in high-growth markets. They need a lot of cash; management must decide whether to build them into stars or phase them out.",
+      "difficulty": 1
+    },
+    {
+      "id": "t16-16",
+      "type": "SINGLE",
+      "prompt": "Which pricing objective in Kotler and Keller's list leads naturally to **market-penetration pricing**?",
+      "options": [
+        "Survival",
+        "Maximum market skimming",
+        "Product-quality leadership",
+        "Maximum market share"
+      ],
+      "answer": 3,
+      "explanation": "Firms that want to maximise market share believe higher volume leads to lower unit costs and higher long-run profit, so they set the lowest price, i.e. penetration pricing. Maximum market skimming leads to skimming pricing.",
+      "difficulty": 2
+    },
+    {
+      "id": "t16-17",
+      "type": "SINGLE",
+      "prompt": "According to Kotler and Armstrong, what sets the **ceiling** for a product's price?",
+      "options": [
+        "Customer perceptions of the product's value",
+        "Unit production cost",
+        "The competitor's price",
+        "Government price regulation"
+      ],
+      "answer": 0,
+      "explanation": "Customer perceptions of value set the price ceiling: if customers perceive the price as greater than the value, they will not buy. Product costs set the floor; competitors and other factors decide where the price lands between them.",
+      "difficulty": 1
+    },
+    {
+      "id": "t16-18",
+      "type": "SINGLE",
+      "prompt": "A printer is sold cheaply, but the ink cartridges that must be used with it carry high margins. Which product-mix pricing strategy is this?",
+      "options": [
+        "Optional-product pricing",
+        "Captive-product pricing",
+        "By-product pricing",
+        "Product bundle pricing"
+      ],
+      "answer": 1,
+      "explanation": "Captive-product pricing sets prices for products that must be used with the main product (cartridges, razor blades, coffee capsules). Optional products are voluntary extras; by-products are low-value leftovers of production.",
+      "difficulty": 1
+    },
+    {
+      "id": "t16-19",
+      "type": "SINGLE",
+      "prompt": "A competitor cuts its price. Which of the following is **not** one of the four responses recommended by Kotler and Armstrong?",
+      "options": [
+        "Reduce price to match the competitor",
+        "Raise perceived value while keeping the price",
+        "Launch a low-price fighter brand",
+        "Agree with the competitor on a common price level"
+      ],
+      "answer": 3,
+      "explanation": "The four responses are: reduce price, maintain price but raise perceived value, improve quality and increase price, and launch a low-price fighter brand. Agreeing prices with a competitor is price-fixing, which competition law forbids.",
+      "difficulty": 2
+    },
+    {
+      "id": "t16-20",
+      "type": "SINGLE",
+      "prompt": "A cinema charges 6 EUR on Mondays and 9 EUR on Saturdays for the same film and seat. Which price adjustment strategy is this?",
+      "options": [
+        "Geographical pricing",
+        "Segmented (time-based) pricing",
+        "Psychological pricing",
+        "Functional discount"
+      ],
+      "answer": 1,
+      "explanation": "Segmented pricing sells the same product at different prices where the difference is not based on cost differences; time-based pricing varies the price by season, day or hour. Showing the film costs the same on both days.",
+      "difficulty": 1
+    },
+    {
+      "id": "t16-21",
+      "type": "MULTI",
+      "prompt": "Which of the following are characteristics of **services** in Kotler and Armstrong's framework? Select all that apply.",
+      "options": [
+        "Intangibility",
+        "Inseparability",
+        "Variability",
+        "Perishability",
+        "Divisibility"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "The four characteristics of services are intangibility, inseparability, variability and perishability. Divisibility is a product characteristic that affects the rate of adoption of innovations, not a service characteristic.",
+      "difficulty": 2
+    },
+    {
+      "id": "t16-22",
+      "type": "MULTI",
+      "prompt": "Under which conditions does **market-skimming pricing** make sense? Select all that apply.",
+      "options": [
+        "The product's quality and image support the higher price",
+        "Competitors cannot easily enter the market and undercut the price",
+        "The market is highly price sensitive",
+        "Producing a smaller volume does not cost so much that it cancels the advantage of the higher price",
+        "Unit costs fall sharply as sales volume increases"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Skimming requires that quality and image support the high price, enough buyers want it, small-volume costs are acceptable and competitors cannot enter easily. High price sensitivity and strong scale economies are conditions for penetration pricing.",
+      "difficulty": 2
+    },
+    {
+      "id": "t16-23",
+      "type": "MULTI",
+      "prompt": "Which of the following are **product-mix pricing** strategies? Select all that apply.",
+      "options": [
+        "Optional-product pricing",
+        "By-product pricing",
+        "Product bundle pricing",
+        "FOB-origin pricing",
+        "Product line pricing"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "Kotler and Armstrong's five product-mix pricing strategies are product line, optional-product, captive-product, by-product and product bundle pricing. FOB-origin is a geographical price adjustment.",
+      "difficulty": 2
+    },
+    {
+      "id": "t16-24",
+      "type": "MULTI",
+      "prompt": "Which of the following are **geographical pricing** strategies? Select all that apply.",
+      "options": [
+        "Zone pricing",
+        "Basing-point pricing",
+        "Freight-absorption pricing",
+        "Uniform-delivered pricing",
+        "Loss-leader pricing"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Geographical pricing covers FOB-origin, uniform-delivered, zone, basing-point and freight-absorption pricing. Loss leaders are a form of promotional pricing: selling some products below cost to attract store traffic.",
+      "difficulty": 2
+    },
+    {
+      "id": "t16-25",
+      "type": "MULTI",
+      "prompt": "Which statements about the **BCG growth-share matrix** are correct? Select all that apply.",
+      "options": [
+        "Cash cows generate cash that can fund question marks and stars",
+        "Relative market share is the SBU's share divided by the share of its largest competitor",
+        "Dogs have high market share in low-growth markets",
+        "Stars usually need heavy investment to finance their growth"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Cash cows are high-share units in low-growth markets that produce cash for the rest of the portfolio. Stars need heavy investment to keep up with growth. Relative share is own share divided by the largest competitor's share. Dogs have low share in low-growth markets.",
+      "difficulty": 2
+    },
+    {
+      "id": "t16-26",
+      "type": "MULTI",
+      "prompt": "Which of the following are **cost-based** pricing methods? Select all that apply.",
+      "options": [
+        "Cost-plus (markup) pricing",
+        "Break-even pricing",
+        "Target-return pricing",
+        "Everyday low pricing (EDLP)",
+        "Going-rate pricing"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Cost-plus, break-even and target-return pricing all start from costs. EDLP is a form of good-value (value-based) pricing, and going-rate pricing is competition-based.",
+      "difficulty": 2
+    },
+    {
+      "id": "t16-27",
+      "type": "TRUE_FALSE",
+      "prompt": "According to Kotler and Armstrong, price is the only element of the marketing mix that produces revenue; all other elements represent costs.",
+      "answer": true,
+      "explanation": "Kotler and Armstrong stress this point: product, place and promotion all cost money, while price is the element that generates revenue. It is also the most flexible element of the mix.",
+      "difficulty": 1
+    },
+    {
+      "id": "t16-28",
+      "type": "TRUE_FALSE",
+      "prompt": "Line filling means adding higher-priced items above the current range of a product line.",
+      "answer": false,
+      "explanation": "Line filling adds items within the present range of the line. Adding items above the current range is upward line stretching.",
+      "difficulty": 1
+    },
+    {
+      "id": "t16-29",
+      "type": "TRUE_FALSE",
+      "prompt": "In the product life cycle, profits usually peak before sales do.",
+      "answer": true,
+      "explanation": "Sales peak in maturity, but price competition and the cost of defending market share already reduce unit profits by then, so the profit curve peaks earlier (late growth or early maturity).",
+      "difficulty": 2
+    },
+    {
+      "id": "t16-30",
+      "type": "TRUE_FALSE",
+      "prompt": "Test marketing is a compulsory stage that every new product must go through before commercialisation.",
+      "answer": false,
+      "explanation": "Test marketing is optional. It is costly, slow and alerts competitors, so firms often skip it for simple line extensions, copies of competitor products or when speed to market is critical.",
+      "difficulty": 1
+    },
+    {
+      "id": "t16-31",
+      "type": "TRUE_FALSE",
+      "prompt": "A price elasticity of demand of $-0.4$ means that demand is inelastic, so a small price increase raises total revenue.",
+      "answer": true,
+      "explanation": "With $\\lvert E \\rvert = 0.4 < 1$, the percentage fall in quantity is smaller than the percentage rise in price, so revenue $P \\cdot Q$ increases when the price rises.",
+      "difficulty": 2
+    },
+    {
+      "id": "t16-32",
+      "type": "TRUE_FALSE",
+      "prompt": "Segmented pricing means charging different prices that reflect differences in the cost of serving each segment.",
+      "answer": false,
+      "explanation": "In segmented pricing the price differences are **not** based on differences in costs (student vs adult tickets, off-peak vs peak). Price differences that simply pass on cost differences are not price segmentation.",
+      "difficulty": 2
+    },
+    {
+      "id": "t16-33",
+      "type": "TRUE_FALSE",
+      "prompt": "A markup of 25% on the selling price corresponds to a markup of 33.3% on cost.",
+      "answer": true,
+      "explanation": "$m_c = m_p/(1 - m_p) = 0.25/0.75 = 0.333$. For example, cost 75 EUR and price 100 EUR: the 25 EUR markup is 25% of the price and 33.3% of the cost.",
+      "difficulty": 2
+    },
+    {
+      "id": "t16-34",
+      "type": "NUMERIC",
+      "prompt": "A manufacturer has a unit variable cost of 8 EUR, fixed costs of 120,000 EUR and expects to sell 40,000 units. It adds a markup of 25% **on the selling price**. What is the markup price in EUR? Round to 2 decimals.",
+      "answer": 14.67,
+      "tolerance": 0.01,
+      "explanation": "Unit cost $= 8 + 120{,}000/40{,}000 = 8 + 3 = 11$ EUR. Markup price $= 11/(1 - 0.25) = 11/0.75 = 14.67$ EUR. (With a 25% markup on cost it would be $11 \\times 1.25 = 13.75$ EUR.)",
+      "difficulty": 2
+    },
+    {
+      "id": "t16-35",
+      "type": "NUMERIC",
+      "prompt": "A retailer uses a markup of 25% **on cost**. What is the equivalent markup on the selling price, in percent?",
+      "answer": 20,
+      "tolerance": 0.1,
+      "explanation": "$m_p = m_c/(1 + m_c) = 0.25/1.25 = 0.20 = 20\\%$. Example: cost 100 EUR, price 125 EUR, markup 25 EUR, which is 25% of cost but 20% of the price.",
+      "difficulty": 1
+    },
+    {
+      "id": "t16-36",
+      "type": "NUMERIC",
+      "prompt": "A product sells for 50 EUR, its unit variable cost is 30 EUR and fixed costs are 240,000 EUR. What is the break-even volume in units?",
+      "answer": 12000,
+      "explanation": "Contribution margin $= 50 - 30 = 20$ EUR per unit. $Q_{BE} = FC/(P - VC) = 240{,}000/20 = 12{,}000$ units.",
+      "difficulty": 1
+    },
+    {
+      "id": "t16-37",
+      "type": "NUMERIC",
+      "prompt": "A product sells for 25 EUR with a unit variable cost of 17.50 EUR. Fixed costs are 90,000 EUR. What is the break-even **revenue** in EUR?",
+      "answer": 300000,
+      "explanation": "Contribution margin $= 25 - 17.5 = 7.5$ EUR; contribution margin ratio $= 7.5/25 = 0.3$. Break-even revenue $= FC/CMR = 90{,}000/0.3 = 300{,}000$ EUR (equivalently $12{,}000$ units $\\times 25$ EUR).",
+      "difficulty": 2
+    },
+    {
+      "id": "t16-38",
+      "type": "NUMERIC",
+      "prompt": "Fixed costs are 150,000 EUR, the price is 40 EUR and the unit variable cost is 25 EUR. How many units must be sold to earn a target profit of 60,000 EUR?",
+      "answer": 14000,
+      "explanation": "$Q_{\\text{target}} = (FC + \\Pi)/(P - VC) = (150{,}000 + 60{,}000)/(40 - 25) = 210{,}000/15 = 14{,}000$ units. Check: $14{,}000 \\times 15 - 150{,}000 = 60{,}000$ EUR.",
+      "difficulty": 2
+    },
+    {
+      "id": "t16-39",
+      "type": "NUMERIC",
+      "prompt": "The price of a product rises from 50 EUR to 55 EUR and the quantity demanded falls from 2,000 to 1,700 units. Compute the price elasticity of demand using simple percentage changes from the original values (not the midpoint formula). Give the signed value, rounded to 2 decimals.",
+      "answer": -1.5,
+      "tolerance": 0.01,
+      "explanation": "$\\%\\Delta P = (55 - 50)/50 = +10\\%$; $\\%\\Delta Q = (1{,}700 - 2{,}000)/2{,}000 = -15\\%$. $E = -15\\%/10\\% = -1.5$. Since $\\lvert E\\rvert > 1$, demand is elastic, so the price rise reduces revenue.",
+      "difficulty": 2
+    },
+    {
+      "id": "t16-40",
+      "type": "NUMERIC",
+      "prompt": "For the same product (price raised from 50 EUR to 55 EUR, quantity falling from 2,000 to 1,700 units), by how many EUR does total revenue change? Enter a negative number for a decrease.",
+      "answer": -6500,
+      "explanation": "Revenue before $= 50 \\times 2{,}000 = 100{,}000$ EUR; after $= 55 \\times 1{,}700 = 93{,}500$ EUR. Change $= -6{,}500$ EUR, as expected for elastic demand ($\\lvert E\\rvert = 1.5$).",
+      "difficulty": 2
+    },
+    {
+      "id": "t16-41",
+      "type": "NUMERIC",
+      "prompt": "A firm's unit cost is 20 EUR at an expected volume of 100,000 units. It has invested 2,000,000 EUR and wants a 15% return on investment. What is the target-return price in EUR?",
+      "answer": 23,
+      "explanation": "Target-return price $= \\text{unit cost} + (\\text{ROI} \\times \\text{investment})/\\text{unit sales} = 20 + (0.15 \\times 2{,}000{,}000)/100{,}000 = 20 + 3 = 23$ EUR.",
+      "difficulty": 2
+    },
+    {
+      "id": "t16-42",
+      "type": "NUMERIC",
+      "prompt": "A product sells for 100 EUR with a unit variable cost of 60 EUR. The firm cuts the price by 10%. By what percentage must unit sales rise to keep the total contribution unchanged? Round to 1 decimal.",
+      "answer": 33.3,
+      "tolerance": 0.1,
+      "explanation": "Old contribution margin $= 100 - 60 = 40$ EUR; new price 90 EUR, new margin $= 30$ EUR. Required volume ratio $= 40/30 = 1.333$, i.e. sales must rise by about 33.3%. A 10% price cut needs a much larger volume increase when margins are thin.",
+      "difficulty": 3
+    },
+    {
+      "id": "t16-43",
+      "type": "NUMERIC",
+      "prompt": "An SBU has a 12% market share; its largest competitor has 30%. What is the SBU's relative market share as used in the BCG matrix? Round to 2 decimals.",
+      "answer": 0.4,
+      "tolerance": 0.01,
+      "explanation": "Relative market share $= 12\\%/30\\% = 0.40$. Because it is below 1.0, the SBU is not the market leader: it is a question mark in a fast-growing market or a dog in a slow-growing one.",
+      "difficulty": 1
+    },
+    {
+      "id": "t16-44",
+      "type": "NUMERIC",
+      "prompt": "An innovation will eventually be adopted by 500,000 consumers. Using Rogers' adopter shares, how many consumers are innovators **or** early adopters?",
+      "answer": 80000,
+      "explanation": "Innovators are 2.5% and early adopters 13.5%, together 16%. $0.16 \\times 500{,}000 = 80{,}000$ consumers. These are the first groups a launch campaign should target.",
+      "difficulty": 1
+    },
+    {
+      "id": "t16-45",
+      "type": "NUMERIC",
+      "prompt": "An invoice of 5,000 EUR has terms \"2/10, net 30\". How many EUR does the buyer pay if it settles the invoice on day 8?",
+      "answer": 4900,
+      "explanation": "\"2/10, net 30\" means a 2% cash discount if paid within 10 days, otherwise the full amount is due in 30 days. Day 8 is within the discount period: $5{,}000 \\times 0.98 = 4{,}900$ EUR.",
+      "difficulty": 1
+    }
+  ]
+}

@@ -31,7 +31,7 @@ vi.mock("@/components/lesson/mermaid-diagram", () => ({
 const { LessonMarkdown } = await import("@/components/lesson/lesson-markdown");
 
 /** Topics whose lesson and quiz bank have been written. */
-const WRITTEN_TOPICS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+const WRITTEN_TOPICS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
 /** Topics that need step-by-step numeric examples and NUMERIC questions (AGENTS.md). */
 const CALCULATION_TOPICS = new Set([4, 5, 6, 7, 13, 14, 22]);
 const MIN_NUMERIC_QUESTIONS = 6;

@@ -1,0 +1,537 @@
+{
+  "topic": 14,
+  "questions": [
+    {
+      "id": "t14-01",
+      "type": "SINGLE",
+      "prompt": "Which statement best describes **preferred stock**?",
+      "options": [
+        "It ranks ahead of debt in liquidation and its dividends are tax-deductible",
+        "It pays a fixed dividend that must be paid before any common dividend, and it usually carries no vote",
+        "It gives one vote per share and a residual claim on all profits",
+        "It is a short-term loan that must be repaid at maturity"
+      ],
+      "answer": 1,
+      "explanation": "Preferred stock pays a fixed (usually cumulative) dividend ahead of common dividends and ranks ahead of common stock, but **behind** debt, in liquidation. It normally has no voting rights, and its dividends are paid from after-tax profit, so they are not tax-deductible. Votes and the residual claim belong to common stock.",
+      "difficulty": 1
+    },
+    {
+      "id": "t14-02",
+      "type": "SINGLE",
+      "prompt": "A company sells 5 million **new** shares to the public for the first time. In which market does this happen?",
+      "options": [
+        "Secondary market, because the shares are traded on an exchange",
+        "Money market",
+        "Primary market, as an initial public offering (IPO)",
+        "Derivatives market"
+      ],
+      "answer": 2,
+      "explanation": "When the firm issues new shares and receives the cash, it is a primary-market transaction; the first public sale is an IPO. Later trades of those shares between investors take place in the secondary market, and the firm receives nothing from them.",
+      "difficulty": 1
+    },
+    {
+      "id": "t14-03",
+      "type": "SINGLE",
+      "prompt": "What does the constant-growth (Gordon) model $P_0 = DIV_1/(r-g)$ require?",
+      "options": [
+        "Dividends grow at a constant rate $g$ forever and $r > g$",
+        "Dividends are constant and $g = r$",
+        "The firm pays out all its earnings",
+        "The share is held for exactly one year"
+      ],
+      "answer": 0,
+      "explanation": "The formula is the value of a growing perpetuity, which converges only if dividends grow at a constant rate forever and $r > g$. If $g \\ge r$ the formula gives a negative or infinite price. It does not depend on the holding period, and it allows the firm to retain earnings.",
+      "difficulty": 1
+    },
+    {
+      "id": "t14-04",
+      "type": "SINGLE",
+      "prompt": "A firm reinvests 60% of its earnings at a return on equity exactly equal to its cost of equity $r$. What is its PVGO?",
+      "options": [
+        "Positive, because reinvestment makes earnings grow",
+        "Negative, because dividends are lower",
+        "Equal to $EPS_1/r$",
+        "Zero: growth adds no value when ROE equals $r$"
+      ],
+      "answer": 3,
+      "explanation": "If new investments earn exactly $r$, each has NPV $= 0$, so the present value of growth opportunities is zero and $P_0 = EPS_1/r$. Earnings still grow, but the higher future dividends exactly compensate for the dividends given up today. PVGO is positive only if ROE $> r$.",
+      "difficulty": 1
+    },
+    {
+      "id": "t14-05",
+      "type": "SINGLE",
+      "prompt": "Which of these is an **efficiency** (activity) ratio?",
+      "options": [
+        "Times interest earned",
+        "Quick ratio",
+        "Price–earnings ratio",
+        "Inventory turnover"
+      ],
+      "answer": 3,
+      "explanation": "Inventory turnover $=\\text{COGS}/\\text{inventory}$ measures how productively assets are used, so it is an efficiency ratio. Times interest earned is a leverage (coverage) ratio, the quick ratio is a liquidity ratio and P/E is a market value ratio.",
+      "difficulty": 1
+    },
+    {
+      "id": "t14-06",
+      "type": "SINGLE",
+      "prompt": "How is the **times interest earned** ratio defined?",
+      "options": [
+        "Net income / interest expense",
+        "EBIT / interest expense",
+        "(Net income + interest) / total assets",
+        "Interest expense / total debt"
+      ],
+      "answer": 1,
+      "explanation": "Times interest earned (interest cover) $= EBIT/\\text{interest}$: how many times operating profit covers the interest bill. EBIT is used because interest is paid out of profit before tax. The cash coverage ratio adds depreciation: $(EBIT + \\text{depreciation})/\\text{interest}$.",
+      "difficulty": 1
+    },
+    {
+      "id": "t14-07",
+      "type": "SINGLE",
+      "prompt": "A firm's total debt ratio (total liabilities / total assets) is 0.60. What is its equity multiplier (total assets / equity)?",
+      "options": [
+        "1.67",
+        "0.40",
+        "2.50",
+        "1.50"
+      ],
+      "answer": 2,
+      "explanation": "If liabilities are 60% of assets, equity is 40%, so $A/E = 1/0.40 = 2.5$. Check: $D/E = 0.60/0.40 = 1.5$ and $A/E = 1 + D/E = 2.5$. The value 1.5 is the debt–equity ratio, not the equity multiplier.",
+      "difficulty": 2
+    },
+    {
+      "id": "t14-08",
+      "type": "SINGLE",
+      "prompt": "In Brealey–Myers–Allen, ROA and ROC use **after-tax operating income** in the numerator. What does it equal?",
+      "options": [
+        "Net income $+ (1 - T_c) \\times$ interest expense, i.e. $EBIT(1 - T_c)$",
+        "Net income $-$ dividends",
+        "EBIT + depreciation",
+        "Sales $-$ cost of goods sold"
+      ],
+      "answer": 0,
+      "explanation": "After-tax operating income is the profit the firm would earn with no debt: $EBIT(1 - T_c)$ = net income + after-tax interest. With EBIT 360, tax 25% and interest 60: $360 \\times 0.75 = 270 = 225 + 45$. It measures the return to all capital providers, independent of financing.",
+      "difficulty": 2
+    },
+    {
+      "id": "t14-09",
+      "type": "SINGLE",
+      "prompt": "A firm has current assets of 700 and current liabilities of 400. It uses 100 of cash to pay its suppliers. What happens to the current ratio?",
+      "options": [
+        "It falls from 1.75 to 1.50",
+        "It stays at 1.75",
+        "It rises from 1.75 to 2.00",
+        "It falls from 1.75 to 1.60"
+      ],
+      "answer": 2,
+      "explanation": "Both current assets and current liabilities fall by 100: $600/300 = 2.00$ versus $700/400 = 1.75$. When the current ratio is above 1, paying off current liabilities with current assets raises it. Net working capital stays at 300.",
+      "difficulty": 2
+    },
+    {
+      "id": "t14-10",
+      "type": "SINGLE",
+      "prompt": "What does a high price–earnings ratio most likely indicate, according to the PVGO formula $P_0/EPS_1 = 1/r + PVGO/EPS_1$?",
+      "options": [
+        "The firm has paid out all its earnings as dividends",
+        "Investors expect valuable growth opportunities and/or apply a low discount rate",
+        "The firm's return on equity is below its cost of capital",
+        "The share is certainly overpriced"
+      ],
+      "answer": 1,
+      "explanation": "P/E rises with PVGO (investments earning more than $r$) and with a lower $r$ (low risk). A cash cow with no growth has $P/E = 1/r$. ROE below $r$ gives negative PVGO and a lower P/E. A high P/E alone does not prove the share is overpriced.",
+      "difficulty": 2
+    },
+    {
+      "id": "t14-11",
+      "type": "SINGLE",
+      "prompt": "Which ratio is a **market value** ratio?",
+      "options": [
+        "Market-to-book ratio",
+        "Gross profit margin",
+        "Cash coverage ratio",
+        "Average collection period"
+      ],
+      "answer": 0,
+      "explanation": "Market-to-book $=$ share price / book value per share combines the market price with accounting data, so it is a market value ratio. Gross margin is a profitability ratio, cash coverage a leverage ratio and the average collection period an efficiency ratio.",
+      "difficulty": 1
+    },
+    {
+      "id": "t14-12",
+      "type": "SINGLE",
+      "prompt": "Two firms have the same ROE of 15%. Firm A has net margin 2%, asset turnover 3.0 and equity multiplier 2.5; Firm B has net margin 10%, asset turnover 0.75 and equity multiplier 2.0. What does the DuPont analysis show?",
+      "options": [
+        "Both firms have identical business models",
+        "Firm B relies more on leverage than Firm A",
+        "Firm A has a higher net margin than Firm B",
+        "Firm A relies on high turnover and more leverage, Firm B on high margins"
+      ],
+      "answer": 3,
+      "explanation": "$0.02 \\times 3.0 \\times 2.5 = 0.15$ and $0.10 \\times 0.75 \\times 2.0 = 0.15$. A earns little per euro of sales but turns its assets over quickly and uses more leverage (2.5 vs 2.0); B earns a high margin on slow-turning assets. Same ROE, different drivers.",
+      "difficulty": 2
+    },
+    {
+      "id": "t14-13",
+      "type": "SINGLE",
+      "prompt": "Which of the following correctly describes **book value of equity**?",
+      "options": [
+        "Share price times the number of shares outstanding",
+        "The present value of expected future dividends",
+        "Total assets minus total liabilities at balance-sheet (accounting) values",
+        "The par value of the shares authorised by the charter"
+      ],
+      "answer": 2,
+      "explanation": "Book value is the accounting value of equity: share capital, paid-in capital and retained earnings, which equals assets minus liabilities on the balance sheet. Price times shares is the market value (market capitalisation), and the PV of dividends is the intrinsic value from the DDM.",
+      "difficulty": 1
+    },
+    {
+      "id": "t14-14",
+      "type": "SINGLE",
+      "prompt": "Which **long-term debt ratio** definition does Brealey–Myers–Allen use?",
+      "options": [
+        "Long-term debt / (long-term debt + equity)",
+        "Total liabilities / total assets",
+        "Long-term debt / total assets",
+        "Current liabilities / equity"
+      ],
+      "answer": 0,
+      "explanation": "BMA define the long-term debt ratio as (long-term debt + long-term leases) / (long-term debt + leases + equity), i.e. the share of long-term capital provided by lenders. Total liabilities / total assets is the **total** debt ratio, which also counts current liabilities.",
+      "difficulty": 2
+    },
+    {
+      "id": "t14-15",
+      "type": "SINGLE",
+      "prompt": "A share's dividend was just paid. A student computes the Gordon price as $DIV_0/(r-g)$. What is the effect of this mistake?",
+      "options": [
+        "The price is overstated by the factor $1 + g$",
+        "The price is understated by the factor $1 + g$",
+        "There is no effect, because $DIV_0 = DIV_1$ in the Gordon model",
+        "The price is understated by the factor $1 + r$"
+      ],
+      "answer": 1,
+      "explanation": "The correct price is $DIV_1/(r-g) = DIV_0(1+g)/(r-g)$. Using $DIV_0$ gives a price that is too low by the factor $1 + g$; for example with $DIV_0 = 2$, $g = 5\\%$, $r = 11\\%$: $2/0.06 = 33.33$ instead of $2.10/0.06 = 35.00$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t14-16",
+      "type": "MULTI",
+      "prompt": "Which of the following are **liquidity** ratios? Select all that apply.",
+      "options": [
+        "Current ratio",
+        "Cash ratio",
+        "Net working capital to total assets",
+        "Times interest earned",
+        "Asset turnover"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Current ratio, cash ratio and NWC to total assets all measure the ability to meet short-term obligations. Times interest earned ($EBIT/\\text{interest}$) is a leverage (coverage) ratio, and asset turnover ($\\text{sales}/\\text{assets}$) is an efficiency ratio.",
+      "difficulty": 1
+    },
+    {
+      "id": "t14-17",
+      "type": "MULTI",
+      "prompt": "In the Gordon model $P_0 = DIV_1/(r-g)$, which changes **increase** the share price, other things equal? Select all that apply.",
+      "options": [
+        "A higher expected dividend $DIV_1$",
+        "A higher growth rate $g$ (still below $r$)",
+        "A higher required return $r$",
+        "A lower required return $r$"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "The price rises with the numerator $DIV_1$ and falls with the denominator $r - g$. A higher $g$ or a lower $r$ shrinks $r - g$ and raises the price; a higher $r$ lowers it. Example: $3/(0.10-0.04) = 50$, but $3/(0.10-0.05) = 60$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t14-18",
+      "type": "MULTI",
+      "prompt": "Which rights or features usually belong to **common** shareholders? Select all that apply.",
+      "options": [
+        "Voting rights, e.g. to elect the board of directors",
+        "A residual claim on profits and assets after all other claims",
+        "Limited liability",
+        "A guaranteed fixed annual dividend",
+        "Priority over bondholders in liquidation"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Common shareholders vote, own the residual claim (paid last) and have limited liability. Dividends on common stock are decided by the board and are not guaranteed; a fixed dividend is a feature of preferred stock. Bondholders rank ahead of all shareholders in liquidation.",
+      "difficulty": 2
+    },
+    {
+      "id": "t14-19",
+      "type": "MULTI",
+      "prompt": "Which of these ways can raise a firm's ROE according to the three-step DuPont decomposition? Select all that apply.",
+      "options": [
+        "A higher net profit margin",
+        "A higher asset turnover",
+        "A higher equity multiplier (more leverage)",
+        "A higher dividend payout ratio",
+        "A higher current ratio"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "$ROE = \\text{net margin} \\times \\text{asset turnover} \\times \\text{equity multiplier}$, so raising any of the three factors raises ROE (leverage also raises risk). The payout ratio affects growth, not the current year's ROE, and the current ratio is a liquidity measure that does not appear in the decomposition.",
+      "difficulty": 2
+    },
+    {
+      "id": "t14-20",
+      "type": "MULTI",
+      "prompt": "Which statements about the present value of growth opportunities (PVGO) are true? Select all that apply.",
+      "options": [
+        "$P_0 = EPS_1/r + PVGO$",
+        "PVGO is positive only if new investments earn more than the cost of capital $r$",
+        "Reinvesting at a return below $r$ makes PVGO negative",
+        "Any firm whose earnings grow has a positive PVGO"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The price splits into the no-growth value $EPS_1/r$ and PVGO. PVGO is positive when ROE $> r$, zero when ROE $= r$ and negative when ROE $< r$. Earnings can grow (because of reinvestment) even when PVGO is zero or negative, so growth alone does not create value.",
+      "difficulty": 2
+    },
+    {
+      "id": "t14-21",
+      "type": "MULTI",
+      "prompt": "Which ratios use **cost of goods sold (COGS)** rather than sales in the usual definition? Select all that apply.",
+      "options": [
+        "Inventory turnover",
+        "Days in inventory",
+        "Payables turnover",
+        "Receivables turnover",
+        "Asset turnover"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Inventory and accounts payable are carried at cost, so inventory turnover ($\\text{COGS}/\\text{inventory}$), days in inventory ($\\text{inventory}/(\\text{COGS}/365)$) and payables turnover ($\\text{COGS}/\\text{payables}$) use COGS. Receivables are at selling price, so receivables turnover uses sales; asset turnover also uses sales.",
+      "difficulty": 2
+    },
+    {
+      "id": "t14-22",
+      "type": "TRUE_FALSE",
+      "prompt": "When investors trade existing shares with each other on a stock exchange, the company that issued the shares receives the money.",
+      "answer": false,
+      "explanation": "False. Trading between investors is a secondary-market transaction: the seller receives the money, not the company. The company receives cash only in primary-market issues such as an IPO or a seasoned equity offering.",
+      "difficulty": 1
+    },
+    {
+      "id": "t14-23",
+      "type": "TRUE_FALSE",
+      "prompt": "In the constant-growth dividend discount model, the expected return equals the dividend yield $DIV_1/P_0$ plus the growth rate $g$.",
+      "answer": true,
+      "explanation": "True. Rearranging $P_0 = DIV_1/(r-g)$ gives $r = DIV_1/P_0 + g$. In this model the price grows at $g$, so $g$ is the expected capital gain rate. Example: $2.50/50 + 0.05 = 10\\%$.",
+      "difficulty": 1
+    },
+    {
+      "id": "t14-24",
+      "type": "TRUE_FALSE",
+      "prompt": "A higher inventory turnover means more days of inventory on hand.",
+      "answer": false,
+      "explanation": "False. Days in inventory $= 365/\\text{inventory turnover}$, so they move in opposite directions. Turnover 5 gives $365/5 = 73$ days; turnover 10 gives only 36.5 days.",
+      "difficulty": 1
+    },
+    {
+      "id": "t14-25",
+      "type": "TRUE_FALSE",
+      "prompt": "The cash coverage ratio adds depreciation back to EBIT because depreciation is a non-cash expense.",
+      "answer": true,
+      "explanation": "True. Cash coverage $= (EBIT + \\text{depreciation})/\\text{interest}$. Depreciation reduces EBIT but uses no cash, so EBIT + depreciation is a better measure of the cash available to pay interest. Example: $(360 + 120)/60 = 8.0$ versus TIE $= 360/60 = 6.0$.",
+      "difficulty": 1
+    },
+    {
+      "id": "t14-26",
+      "type": "TRUE_FALSE",
+      "prompt": "The value of a preferred share that pays a fixed dividend forever can be found with the perpetuity formula $P_0 = DIV/r$.",
+      "answer": true,
+      "explanation": "True. A constant dividend forever is a perpetuity, so its present value is $DIV/r$. For example, a 5 EUR dividend at an 8% required return gives $5/0.08 = 62.50$ EUR.",
+      "difficulty": 1
+    },
+    {
+      "id": "t14-27",
+      "type": "TRUE_FALSE",
+      "prompt": "Raising the plowback ratio always increases the share price, because it increases the growth rate of dividends.",
+      "answer": false,
+      "explanation": "False. More plowback raises $g = \\text{plowback} \\times ROE$ but lowers today's dividend. The price rises only if the reinvested money earns more than $r$ (ROE $> r$). With ROE $= r$ the price is unchanged, and with ROE $< r$ it falls (negative PVGO).",
+      "difficulty": 2
+    },
+    {
+      "id": "t14-28",
+      "type": "NUMERIC",
+      "prompt": "A share is expected to pay a dividend of $DIV_1 = 2.40$ EUR next year. Dividends will grow at 5% a year forever and investors require a return of 11%. What is the share price today in EUR (constant-growth model)? Round to 2 decimals.",
+      "answer": 40.0,
+      "explanation": "Gordon model: $P_0 = DIV_1/(r-g) = 2.40/(0.11 - 0.05) = 2.40/0.06 = 40.00$ EUR.",
+      "difficulty": 1,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t14-29",
+      "type": "NUMERIC",
+      "prompt": "A company **has just paid** a dividend of 1.50 EUR per share. Dividends are expected to grow at 4% a year forever and the required return is 9%. What is the share price today in EUR? Round to 2 decimals.",
+      "answer": 31.2,
+      "explanation": "First $DIV_1 = DIV_0(1+g) = 1.50 \\times 1.04 = 1.56$ EUR. Then $P_0 = 1.56/(0.09 - 0.04) = 1.56/0.05 = 31.20$ EUR. Using $DIV_0$ would give a wrong 30.00 EUR.",
+      "difficulty": 2,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t14-30",
+      "type": "NUMERIC",
+      "prompt": "A preferred share pays a fixed dividend of 6.00 EUR per year forever. Investors require 7.5%. What is its price in EUR? Round to 2 decimals.",
+      "answer": 80.0,
+      "explanation": "Zero growth (perpetuity): $P_0 = DIV/r = 6.00/0.075 = 80.00$ EUR.",
+      "difficulty": 1,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t14-31",
+      "type": "NUMERIC",
+      "prompt": "A share sells for 40 EUR. Next year's dividend is expected to be 1.60 EUR and dividends are expected to grow at 6% a year forever. What is the expected (implied) return in percent? Round to 2 decimals (e.g. 8.25 for 8.25%).",
+      "answer": 10.0,
+      "explanation": "$r = DIV_1/P_0 + g = 1.60/40 + 0.06 = 0.04 + 0.06 = 0.10$, i.e. 10.00%: a 4% dividend yield plus 6% expected growth.",
+      "difficulty": 2,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t14-32",
+      "type": "NUMERIC",
+      "prompt": "A firm earns a return on equity of 15% and pays out 30% of its earnings as dividends. Assuming ROE and payout stay constant and no new shares are issued, what is its sustainable growth rate in percent? Round to 2 decimals.",
+      "answer": 10.5,
+      "explanation": "Plowback $= 1 - 0.30 = 0.70$. Sustainable growth $g = \\text{plowback} \\times ROE = 0.70 \\times 15\\% = 10.50\\%$.",
+      "difficulty": 1,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t14-33",
+      "type": "NUMERIC",
+      "prompt": "A share will pay $DIV_1 = 2.00$ EUR and $DIV_2 = 2.30$ EUR. From year 3 on, dividends grow at 4% a year forever. The required return is 10%. What is the share price today in EUR (two-stage model)? Round to 2 decimals.",
+      "answer": 36.67,
+      "explanation": "Step 1: $DIV_3 = 2.30 \\times 1.04 = 2.392$. Step 2: horizon price $P_2 = DIV_3/(r-g) = 2.392/0.06 = 39.8667$. Step 3: $P_0 = \\dfrac{2.00}{1.10} + \\dfrac{2.30 + 39.8667}{1.10^2} = 1.8182 + \\dfrac{42.1667}{1.21} = 1.8182 + 34.8485 = 36.67$ EUR.",
+      "difficulty": 3,
+      "tolerance": 0.02
+    },
+    {
+      "id": "t14-34",
+      "type": "NUMERIC",
+      "prompt": "A share sells for 60 EUR. Next year's earnings per share are expected to be 4.00 EUR and the required return is 10%. What is the present value of growth opportunities (PVGO) per share in EUR? Round to 2 decimals.",
+      "answer": 20.0,
+      "explanation": "No-growth value $= EPS_1/r = 4.00/0.10 = 40.00$ EUR. $PVGO = P_0 - EPS_1/r = 60.00 - 40.00 = 20.00$ EUR: one third of the price comes from expected growth opportunities.",
+      "difficulty": 2,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t14-35",
+      "type": "NUMERIC",
+      "prompt": "A share is expected to pay a dividend of 1.50 EUR and to sell for 45.00 EUR one year from now. Investors require 8%. What is its price today in EUR? Round to 2 decimals.",
+      "answer": 43.06,
+      "explanation": "$P_0 = (DIV_1 + P_1)/(1+r) = (1.50 + 45.00)/1.08 = 46.50/1.08 = 43.0556 \\approx 43.06$ EUR.",
+      "difficulty": 1,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t14-36",
+      "type": "NUMERIC",
+      "prompt": "A firm has cash of 50, marketable securities of 30, receivables of 160, inventory of 240 and current liabilities of 300 (EUR million); it has no other current assets. What is its quick ratio, defined as (cash + marketable securities + receivables) / current liabilities? Round to 2 decimals.",
+      "answer": 0.8,
+      "explanation": "Quick assets $= 50 + 30 + 160 = 240$. Quick ratio $= 240/300 = 0.80$. (The current ratio would be $(240 + 240)/300 = 1.60$; inventory is left out of the quick ratio.)",
+      "difficulty": 1,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t14-37",
+      "type": "NUMERIC",
+      "prompt": "A firm has inventory of 180 and cost of goods sold of 1,095 (EUR million). Using end-of-year inventory and a 365-day year, how many days of inventory does it hold? Round to 1 decimal.",
+      "answer": 60.0,
+      "explanation": "Daily COGS $= 1{,}095/365 = 3.0$. Days in inventory $= 180/3.0 = 60.0$ days. Equivalently, inventory turnover $= 1{,}095/180 = 6.083$ and $365/6.083 = 60.0$ days.",
+      "difficulty": 2,
+      "tolerance": 0.1
+    },
+    {
+      "id": "t14-38",
+      "type": "NUMERIC",
+      "prompt": "A firm has accounts receivable of 300 and sales of 2,190 (EUR million). Using a 365-day year, what is its average collection period in days? Round to 1 decimal.",
+      "answer": 50.0,
+      "explanation": "Daily sales $= 2{,}190/365 = 6.0$. Average collection period $= \\text{receivables}/(\\text{sales}/365) = 300/6.0 = 50.0$ days. Receivables turnover $= 2{,}190/300 = 7.3$ and $365/7.3 = 50$.",
+      "difficulty": 2,
+      "tolerance": 0.1
+    },
+    {
+      "id": "t14-39",
+      "type": "NUMERIC",
+      "prompt": "A firm has EBIT of 420, depreciation of 140 and interest expense of 70 (EUR million). What is its cash coverage ratio, defined as (EBIT + depreciation) / interest? Round to 2 decimals.",
+      "answer": 8.0,
+      "explanation": "Cash coverage $= (420 + 140)/70 = 560/70 = 8.00$. For comparison, times interest earned $= 420/70 = 6.00$.",
+      "difficulty": 2,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t14-40",
+      "type": "NUMERIC",
+      "prompt": "A firm has long-term debt of 500 and shareholders' equity of 800 (EUR million). What is its long-term debt ratio, defined (as in Brealey–Myers–Allen) as long-term debt / (long-term debt + equity)? Round to 3 decimals.",
+      "answer": 0.385,
+      "explanation": "Long-term debt ratio $= 500/(500 + 800) = 500/1{,}300 = 0.3846 \\approx 0.385$. The long-term debt–equity ratio would be $500/800 = 0.625$.",
+      "difficulty": 2,
+      "tolerance": 0.001
+    },
+    {
+      "id": "t14-41",
+      "type": "NUMERIC",
+      "prompt": "A firm has a net profit margin of 6%, an asset turnover of 1.5 and an equity multiplier (total assets / equity) of 2.2. What is its ROE in percent according to the DuPont decomposition? Round to 2 decimals.",
+      "answer": 19.8,
+      "explanation": "$ROE = \\text{net margin} \\times \\text{asset turnover} \\times \\text{equity multiplier} = 0.06 \\times 1.5 \\times 2.2 = 0.198 = 19.80\\%$. ROA (net income basis) is $0.06 \\times 1.5 = 9\\%$, and leverage multiplies it by 2.2.",
+      "difficulty": 2,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t14-42",
+      "type": "NUMERIC",
+      "prompt": "A firm has net income of 150, interest expense of 50, a tax rate of 20% and total assets of 2,000 (EUR million). What is its ROA in percent, defined as in Brealey–Myers–Allen as after-tax operating income / total assets, where after-tax operating income = net income + (1 − tax rate) × interest? Round to 2 decimals.",
+      "answer": 9.5,
+      "explanation": "After-tax operating income $= 150 + (1 - 0.20) \\times 50 = 150 + 40 = 190$. ROA $= 190/2{,}000 = 0.095 = 9.50\\%$. With net income instead, ROA would be $150/2{,}000 = 7.50\\%$.",
+      "difficulty": 2,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t14-43",
+      "type": "NUMERIC",
+      "prompt": "A company has net income of 30 million EUR and 12 million shares outstanding, and its share price is 45 EUR. What is its price–earnings (P/E) ratio? Round to 2 decimals.",
+      "answer": 18.0,
+      "explanation": "EPS $=$ net income / shares $= 30/12 = 2.50$ EUR. P/E $=$ price / EPS $= 45/2.50 = 18.00$.",
+      "difficulty": 1,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t14-44",
+      "type": "NUMERIC",
+      "prompt": "A share costs 32 EUR and the company pays a dividend of 1.20 EUR per share. What is the dividend yield in percent? Round to 2 decimals.",
+      "answer": 3.75,
+      "explanation": "Dividend yield $= DPS/\\text{price} = 1.20/32 = 0.0375 = 3.75\\%$.",
+      "difficulty": 1,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t14-45",
+      "type": "NUMERIC",
+      "prompt": "A company has shareholders' equity of 600 million EUR, 40 million shares outstanding and a share price of 24 EUR. What is its market-to-book ratio? Round to 2 decimals.",
+      "answer": 1.6,
+      "explanation": "Book value per share $= 600/40 = 15.00$ EUR. Market-to-book $= 24/15.00 = 1.60$. Equivalently, market capitalisation $24 \\times 40 = 960$ million EUR divided by book equity 600 million EUR $= 1.60$.",
+      "difficulty": 1,
+      "tolerance": 0.01
+    }
+  ]
+}

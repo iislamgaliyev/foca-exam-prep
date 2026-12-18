@@ -1,0 +1,569 @@
+{
+  "topic": 17,
+  "questions": [
+    {
+      "id": "t17-01",
+      "type": "SINGLE",
+      "prompt": "According to Kotler and Armstrong, which of the following is **not** one of the five major promotion mix tools?",
+      "options": [
+        "Product packaging design",
+        "Sales promotion",
+        "Public relations",
+        "Direct and digital marketing"
+      ],
+      "answer": 0,
+      "explanation": "The five promotion mix tools are advertising, sales promotion, personal selling, public relations and direct and digital marketing. Packaging is part of the product decision, even though it also communicates.",
+      "difficulty": 1
+    },
+    {
+      "id": "t17-02",
+      "type": "SINGLE",
+      "prompt": "Which definition describes **advertising**?",
+      "options": [
+        "Short-term incentives to encourage the purchase or sale of a product",
+        "Any paid form of nonpersonal presentation and promotion of ideas, goods or services by an identified sponsor",
+        "Personal presentation by the firm's sales force to make sales",
+        "Building good relations with the company's various publics through favourable publicity"
+      ],
+      "answer": 1,
+      "explanation": "Advertising is paid, nonpersonal and has an identified sponsor. The other options define sales promotion, personal selling and public relations respectively.",
+      "difficulty": 1
+    },
+    {
+      "id": "t17-03",
+      "type": "SINGLE",
+      "prompt": "What is the main purpose of **integrated marketing communications (IMC)**?",
+      "options": [
+        "To replace advertising entirely with social media",
+        "To integrate the marketing department into the sales department",
+        "To coordinate all communication channels so they deliver a clear, consistent and compelling message",
+        "To spend the same budget on every promotion tool"
+      ],
+      "answer": 2,
+      "explanation": "IMC carefully integrates and coordinates the company's many communication channels and touch points, because consumers combine all brand contacts into one image. It does not prescribe equal budgets or dropping any tool.",
+      "difficulty": 1
+    },
+    {
+      "id": "t17-04",
+      "type": "SINGLE",
+      "prompt": "In the communication process model, the receiver assigning meaning to the symbols transmitted by the sender is called:",
+      "options": [
+        "Encoding",
+        "Feedback",
+        "Response",
+        "Decoding"
+      ],
+      "answer": 3,
+      "explanation": "Encoding puts thought into symbolic form (sender side); decoding is the receiver interpreting those symbols. Response is the receiver's reaction, and feedback is the part of the response that returns to the sender.",
+      "difficulty": 1
+    },
+    {
+      "id": "t17-05",
+      "type": "SINGLE",
+      "prompt": "A TV viewer misses half of a car ad because her phone rings and a competitor's ad runs right after. In the communication model this is:",
+      "options": [
+        "Decoding",
+        "Media",
+        "Noise",
+        "Feedback"
+      ],
+      "answer": 2,
+      "explanation": "Noise is unplanned static or distortion during the communication process, such as distraction and clutter from competing messages. It makes the receiver get a different message than the sender intended.",
+      "difficulty": 1
+    },
+    {
+      "id": "t17-06",
+      "type": "SINGLE",
+      "prompt": "Which sequence lists Kotler and Armstrong's **buyer-readiness stages** in the correct order?",
+      "options": [
+        "Awareness, knowledge, liking, preference, conviction, purchase",
+        "Attention, interest, desire, action, loyalty, advocacy",
+        "Knowledge, awareness, preference, liking, purchase, conviction",
+        "Awareness, interest, evaluation, trial, adoption, purchase"
+      ],
+      "answer": 0,
+      "explanation": "The six buyer-readiness stages (the hierarchy-of-effects model) are awareness, knowledge, liking, preference, conviction and purchase. AIDA is attention, interest, desire, action, and the innovation-adoption model is awareness, interest, evaluation, trial, adoption.",
+      "difficulty": 2
+    },
+    {
+      "id": "t17-07",
+      "type": "SINGLE",
+      "prompt": "An insurance ad says: \"Don't let your family face the future unprotected.\" Which type of appeal is mainly used?",
+      "options": [
+        "Rational appeal",
+        "Moral appeal",
+        "Comparative appeal",
+        "Emotional appeal (fear)"
+      ],
+      "answer": 3,
+      "explanation": "Emotional appeals stir up positive or negative emotions; this message uses fear and guilt about the family's future. A rational appeal would cite price or coverage facts, and a moral appeal would address what is right and proper (e.g. a social cause).",
+      "difficulty": 1
+    },
+    {
+      "id": "t17-08",
+      "type": "SINGLE",
+      "prompt": "Which promotion budget method does the textbook describe as the **most logical** but also the hardest to use?",
+      "options": [
+        "Affordable method",
+        "Objective-and-task method",
+        "Percentage-of-sales method",
+        "Competitive-parity method"
+      ],
+      "answer": 1,
+      "explanation": "The objective-and-task method defines specific objectives, determines the tasks needed and estimates their costs. It forces management to spell out the link between spending and results, but it is often hard to know which tasks achieve which objectives.",
+      "difficulty": 1
+    },
+    {
+      "id": "t17-09",
+      "type": "SINGLE",
+      "prompt": "What is the main criticism of the **percentage-of-sales** budgeting method?",
+      "options": [
+        "It treats sales as the cause of promotion rather than its result",
+        "It ignores what the company can afford",
+        "It always leads to promotion wars",
+        "It requires detailed objectives for every task"
+      ],
+      "answer": 0,
+      "explanation": "Percentage-of-sales sets the budget from sales, so when sales fall the budget falls, just when more promotion may be needed. The textbook criticism is that it wrongly views sales as the cause of promotion rather than the result.",
+      "difficulty": 2
+    },
+    {
+      "id": "t17-10",
+      "type": "SINGLE",
+      "prompt": "A manufacturer focuses on personal selling and trade allowances to persuade wholesalers and retailers to stock and promote its products. This is a:",
+      "options": [
+        "Pull strategy",
+        "Push strategy",
+        "Horizontal marketing strategy",
+        "Disintermediation strategy"
+      ],
+      "answer": 1,
+      "explanation": "In a push strategy marketing effort (mainly personal selling and trade promotion) is directed at channel members, who then push the product to final consumers. A pull strategy targets final consumers with advertising and consumer promotion to create demand.",
+      "difficulty": 1
+    },
+    {
+      "id": "t17-11",
+      "type": "SINGLE",
+      "prompt": "In which stage of the product life cycle does **sales promotion** typically become more important relative to advertising?",
+      "options": [
+        "Introduction",
+        "Growth",
+        "Maturity",
+        "Development"
+      ],
+      "answer": 2,
+      "explanation": "In maturity, sales promotion becomes more important compared with advertising, and advertising mainly reminds. In introduction advertising and PR build awareness and sales promotion supports early trial; in growth sales promotion can be reduced.",
+      "difficulty": 2
+    },
+    {
+      "id": "t17-12",
+      "type": "SINGLE",
+      "prompt": "In media planning, **frequency** means:",
+      "options": [
+        "The percentage of the target market exposed at least once",
+        "The qualitative value of an exposure in a given medium",
+        "The cost of reaching one thousand people",
+        "How many times the average person in the target market is exposed to the message"
+      ],
+      "answer": 3,
+      "explanation": "Frequency is the average number of exposures per exposed person. The percentage exposed is reach, the qualitative value is impact, and cost per thousand is CPM.",
+      "difficulty": 1
+    },
+    {
+      "id": "t17-13",
+      "type": "SINGLE",
+      "prompt": "A manufacturer pays supermarkets to set up special end-of-aisle displays for its products. This is:",
+      "options": [
+        "A premium (consumer promotion)",
+        "Push money paid to consumers",
+        "A display allowance (trade promotion)",
+        "A sales contest (business promotion)"
+      ],
+      "answer": 2,
+      "explanation": "Allowances are trade promotions: an advertising allowance compensates retailers for advertising the product, a display allowance for using special displays. The incentive goes to the reseller, so it is a trade promotion, not a consumer promotion.",
+      "difficulty": 2
+    },
+    {
+      "id": "t17-14",
+      "type": "SINGLE",
+      "prompt": "Which is the correct order of the first steps of the personal selling process?",
+      "options": [
+        "Prospecting and qualifying, preapproach, approach",
+        "Approach, preapproach, prospecting and qualifying",
+        "Preapproach, prospecting and qualifying, approach",
+        "Prospecting and qualifying, approach, preapproach"
+      ],
+      "answer": 0,
+      "explanation": "The seven steps are prospecting and qualifying, preapproach, approach, presentation and demonstration, handling objections, closing and follow-up. The preapproach is research done before the first contact (the approach).",
+      "difficulty": 1
+    },
+    {
+      "id": "t17-15",
+      "type": "SINGLE",
+      "prompt": "A food producer sells to a wholesaler, which sells to small retailers, which sell to consumers. How many levels does the channel have?",
+      "options": [
+        "One",
+        "Three",
+        "Four",
+        "Two"
+      ],
+      "answer": 3,
+      "explanation": "Channel levels count the intermediaries only: wholesaler and retailer are two intermediary levels, so this is a two-level channel. Producer and consumer are part of every channel and are not counted as levels.",
+      "difficulty": 2
+    },
+    {
+      "id": "t17-16",
+      "type": "SINGLE",
+      "prompt": "Two franchisees of the same pizza chain in one city accuse each other of poaching customers. This is:",
+      "options": [
+        "Vertical channel conflict",
+        "Horizontal channel conflict",
+        "Disintermediation",
+        "An administered vertical marketing system"
+      ],
+      "answer": 1,
+      "explanation": "Horizontal conflict occurs among firms at the same level of the channel, such as two franchisees or two retailers. Vertical conflict is between different levels, e.g. the franchisor and a franchisee.",
+      "difficulty": 1
+    },
+    {
+      "id": "t17-17",
+      "type": "SINGLE",
+      "prompt": "A vertical marketing system in which coordination comes from the **size and power** of one member, without ownership or contracts, is:",
+      "options": [
+        "An administered VMS",
+        "A corporate VMS",
+        "A contractual VMS",
+        "A horizontal marketing system"
+      ],
+      "answer": 0,
+      "explanation": "An administered VMS achieves leadership through the size and power of one party (e.g. a dominant manufacturer or retailer). Corporate VMS rests on common ownership, contractual VMS on contracts such as franchises.",
+      "difficulty": 2
+    },
+    {
+      "id": "t17-18",
+      "type": "SINGLE",
+      "prompt": "Coca-Cola licenses bottlers in various markets, which buy its syrup concentrate, bottle the drink and sell it to retailers. This is a:",
+      "options": [
+        "Manufacturer-sponsored retailer franchise",
+        "Manufacturer-sponsored wholesaler franchise",
+        "Service-firm-sponsored retailer franchise",
+        "Corporate VMS"
+      ],
+      "answer": 1,
+      "explanation": "The bottlers act as wholesalers licensed by the manufacturer, so this is a manufacturer-sponsored wholesaler franchise, a form of contractual VMS. Car dealerships are the classic manufacturer-sponsored retailer franchise and McDonald's the service-firm-sponsored retailer franchise.",
+      "difficulty": 3
+    },
+    {
+      "id": "t17-19",
+      "type": "SINGLE",
+      "prompt": "Which distribution intensity is most appropriate for a luxury watch brand that wants to protect its image?",
+      "options": [
+        "Intensive distribution",
+        "Selective distribution",
+        "Exclusive distribution",
+        "Mass distribution through vending machines"
+      ],
+      "answer": 2,
+      "explanation": "Exclusive distribution gives a limited number of dealers the exclusive right to sell the brand in their territories. It enhances the brand's image, allows higher markups and gains strong dealer support, which suits specialty and luxury products.",
+      "difficulty": 1
+    },
+    {
+      "id": "t17-20",
+      "type": "SINGLE",
+      "prompt": "Which transport mode is usually the best choice for high-value, low-bulk or perishable goods that must travel long distances quickly?",
+      "options": [
+        "Water",
+        "Pipeline",
+        "Rail",
+        "Air"
+      ],
+      "answer": 3,
+      "explanation": "Air is the fastest mode for long distances but the most expensive, so it is used for perishables (cut flowers, fresh fish) and high-value, low-bulk items (jewellery, electronics, medicines). Water and rail suit bulky, low-value goods; pipelines only carry liquids and gases.",
+      "difficulty": 1
+    },
+    {
+      "id": "t17-21",
+      "type": "SINGLE",
+      "prompt": "What is the textbook goal of a marketing logistics system?",
+      "options": [
+        "To maximise customer service and minimise distribution cost at the same time",
+        "To minimise inventory regardless of customer service",
+        "To provide a targeted level of customer service at the least cost",
+        "To use only the fastest transportation mode"
+      ],
+      "answer": 2,
+      "explanation": "No logistics system can both maximise customer service and minimise cost, because more service needs more inventory, faster transport and more warehouses. The goal is a targeted service level at the least cost, treating logistics as a system.",
+      "difficulty": 2
+    },
+    {
+      "id": "t17-22",
+      "type": "SINGLE",
+      "prompt": "A retailer that carries a very deep assortment in one product line in a giant store (e.g. sporting goods or furniture) is called a:",
+      "options": [
+        "Category killer",
+        "Convenience store",
+        "Department store",
+        "Factory outlet"
+      ],
+      "answer": 0,
+      "explanation": "A category killer is a giant specialty store with a very deep assortment in one line (e.g. IKEA, Decathlon). A convenience store is small with a limited line, a department store carries many lines, and a factory outlet is an off-price store owned by the manufacturer.",
+      "difficulty": 1
+    },
+    {
+      "id": "t17-23",
+      "type": "SINGLE",
+      "prompt": "Which group of wholesalers does **not** take title to the goods they handle?",
+      "options": [
+        "Full-service merchant wholesalers",
+        "Cash-and-carry wholesalers",
+        "Rack jobbers",
+        "Brokers and agents"
+      ],
+      "answer": 3,
+      "explanation": "Brokers and agents bring buyers and sellers together and earn a commission without taking title. Merchant wholesalers, both full-service and limited-service (cash-and-carry, truck wholesalers, rack jobbers and others), take title to the merchandise.",
+      "difficulty": 2
+    },
+    {
+      "id": "t17-24",
+      "type": "MULTI",
+      "prompt": "Which tools are **consumer** sales promotion tools? Select all that apply.",
+      "options": [
+        "Coupons",
+        "Cash refunds (rebates)",
+        "Push money",
+        "Premiums",
+        "Trade shows"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Coupons, rebates and premiums are offered to final consumers. Push money is a trade promotion (cash or gifts to dealers or their salespeople), and trade shows are a business promotion tool.",
+      "difficulty": 2
+    },
+    {
+      "id": "t17-25",
+      "type": "MULTI",
+      "prompt": "Which are components of **source credibility** according to Kotler and Keller? Select all that apply.",
+      "options": [
+        "Expertise",
+        "Trustworthiness",
+        "Likability",
+        "Frequency",
+        "Reach"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Source credibility depends on expertise (specialised knowledge), trustworthiness (objectivity and honesty) and likability (attractiveness, candour, humour). Reach and frequency are media-planning measures, not source characteristics.",
+      "difficulty": 2
+    },
+    {
+      "id": "t17-26",
+      "type": "MULTI",
+      "prompt": "Which channel functions help **fulfil completed transactions** (rather than complete them)? Select all that apply.",
+      "options": [
+        "Physical distribution",
+        "Financing",
+        "Risk taking",
+        "Negotiation",
+        "Contact"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Kotler and Armstrong list physical distribution, financing and risk taking as functions that help fulfil completed transactions. Information, promotion, contact, matching and negotiation help complete the transactions.",
+      "difficulty": 3
+    },
+    {
+      "id": "t17-27",
+      "type": "MULTI",
+      "prompt": "Which are forms of a **contractual** vertical marketing system? Select all that apply.",
+      "options": [
+        "Wholesaler-sponsored voluntary chains",
+        "Retailer cooperatives",
+        "Franchise organisations",
+        "A manufacturer owning all its retail stores",
+        "A dominant retailer dictating terms without a contract"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Contractual VMSs link independent firms by contracts: voluntary chains, retailer cooperatives and franchises. Full ownership of the retail stores is a corporate VMS, and coordination through power alone is an administered VMS.",
+      "difficulty": 2
+    },
+    {
+      "id": "t17-28",
+      "type": "MULTI",
+      "prompt": "Which criteria does Kotler and Armstrong's channel design process use to **evaluate** channel alternatives? Select all that apply.",
+      "options": [
+        "Economic criteria",
+        "Control criteria",
+        "Adaptability criteria",
+        "Share-of-voice criteria"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Channel alternatives are evaluated on economic criteria (sales, costs, profitability), control (using intermediaries means giving them some control) and adaptability (long-term commitments reduce flexibility). Share of voice is an advertising measure.",
+      "difficulty": 2
+    },
+    {
+      "id": "t17-29",
+      "type": "MULTI",
+      "prompt": "Which are major **logistics functions** in Kotler and Armstrong? Select all that apply.",
+      "options": [
+        "Warehousing",
+        "Inventory management",
+        "Transportation",
+        "Logistics information management",
+        "Copy testing"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "The four major logistics functions are warehousing, inventory management, transportation and logistics information management. Copy testing is a method for evaluating advertising communication effects.",
+      "difficulty": 2
+    },
+    {
+      "id": "t17-30",
+      "type": "TRUE_FALSE",
+      "prompt": "Public relations is generally seen as more credible than advertising, but the company has less control over the message.",
+      "answer": true,
+      "explanation": "News stories and features seem more real and believable to readers than ads, and PR reaches people who avoid ads. However, the media decide what is published and when, so the company cannot control the content as it can with paid advertising.",
+      "difficulty": 1
+    },
+    {
+      "id": "t17-31",
+      "type": "TRUE_FALSE",
+      "prompt": "Gross rating points (GRP) count the number of different people reached by a campaign.",
+      "answer": false,
+      "explanation": "GRP = reach (%) × average frequency, so it counts duplicated exposures, the total weight of the schedule. The number of different people reached is reach; to get reach from GRP you must divide by frequency.",
+      "difficulty": 2
+    },
+    {
+      "id": "t17-32",
+      "type": "TRUE_FALSE",
+      "prompt": "A rebate (cash refund) gives the consumer the price reduction after the purchase rather than at the till.",
+      "answer": true,
+      "explanation": "With a rebate the consumer sends proof of purchase to the manufacturer and receives part of the price back. A coupon, in contrast, reduces the price at the moment of purchase.",
+      "difficulty": 1
+    },
+    {
+      "id": "t17-33",
+      "type": "TRUE_FALSE",
+      "prompt": "If a producer eliminates its wholesalers, the channel functions those wholesalers performed are eliminated as well.",
+      "answer": false,
+      "explanation": "Intermediaries can be eliminated, but their functions cannot. Storage, transport, financing, risk taking and selling must still be performed, by the producer or by the customer, so their costs are shifted rather than removed.",
+      "difficulty": 2
+    },
+    {
+      "id": "t17-34",
+      "type": "TRUE_FALSE",
+      "prompt": "Franchising is an example of a corporate vertical marketing system because the franchisor owns the franchisees' outlets.",
+      "answer": false,
+      "explanation": "Franchisees are independent owners linked to the franchisor by contract, so franchising is a contractual VMS. A corporate VMS integrates successive stages under single ownership.",
+      "difficulty": 2
+    },
+    {
+      "id": "t17-35",
+      "type": "TRUE_FALSE",
+      "prompt": "Selective distribution uses more than one, but fewer than all, of the intermediaries willing to carry a company's products.",
+      "answer": true,
+      "explanation": "This is the textbook definition of selective distribution, typical of shopping goods such as appliances and furniture. It gives good market coverage with more control and lower cost than intensive distribution.",
+      "difficulty": 1
+    },
+    {
+      "id": "t17-36",
+      "type": "TRUE_FALSE",
+      "prompt": "Just-in-time logistics systems aim to hold large safety inventories so that stock-outs never happen.",
+      "answer": false,
+      "explanation": "JIT systems carry only small inventories, often a few days' supply, with new stock arriving exactly when needed. They rely on accurate forecasting and fast, frequent, flexible delivery, which makes them more vulnerable to supply disruptions.",
+      "difficulty": 2
+    },
+    {
+      "id": "t17-37",
+      "type": "TRUE_FALSE",
+      "prompt": "Disintermediation can also mean the displacement of traditional resellers by radically new types of intermediaries.",
+      "answer": true,
+      "explanation": "Kotler and Armstrong define disintermediation as cutting out channel intermediaries or displacing traditional resellers by radically new types of intermediaries, as online travel agencies displaced many traditional travel agents.",
+      "difficulty": 2
+    },
+    {
+      "id": "t17-38",
+      "type": "NUMERIC",
+      "prompt": "A magazine ad costs 18,000 EUR and delivers 1,200,000 exposures to the target audience. What is the CPM in EUR?",
+      "answer": 15,
+      "explanation": "$\\text{CPM} = \\dfrac{\\text{cost}}{\\text{exposures}} \\times 1{,}000 = \\dfrac{18{,}000}{1{,}200{,}000} \\times 1{,}000 = 15$ EUR per thousand exposures.",
+      "difficulty": 1
+    },
+    {
+      "id": "t17-39",
+      "type": "NUMERIC",
+      "prompt": "A media schedule reaches 45% of the target market with an average frequency of 3.2. How many gross rating points (GRP) does it deliver?",
+      "answer": 144,
+      "explanation": "$\\text{GRP} = \\text{reach (\\%)} \\times \\text{frequency} = 45 \\times 3.2 = 144$. GRP counts duplicated exposures, so it can exceed 100.",
+      "difficulty": 1
+    },
+    {
+      "id": "t17-40",
+      "type": "NUMERIC",
+      "prompt": "A campaign delivers 280 GRP with an average frequency of 3.5. What is its reach, in percent of the target market?",
+      "answer": 80,
+      "explanation": "$\\text{Reach} = \\dfrac{\\text{GRP}}{\\text{frequency}} = \\dfrac{280}{3.5} = 80\\%$ of the target market sees the ad at least once.",
+      "difficulty": 2
+    },
+    {
+      "id": "t17-41",
+      "type": "NUMERIC",
+      "prompt": "A company expects sales of 3,200,000 EUR and sets its promotion budget at 3.5% of sales. What is the budget in EUR?",
+      "answer": 112000,
+      "explanation": "Percentage-of-sales method: $0.035 \\times 3{,}200{,}000 = 112{,}000$ EUR. The method is simple but treats sales as the cause of promotion rather than its result.",
+      "difficulty": 1
+    },
+    {
+      "id": "t17-42",
+      "type": "NUMERIC",
+      "prompt": "6 producers each sell to 25 retailers. How many contacts (transactions) are **saved** if all of them deal through a single wholesaler instead of directly with each other?",
+      "answer": 119,
+      "explanation": "Direct: $m \\times n = 6 \\times 25 = 150$ contacts. With one intermediary: $m + n = 6 + 25 = 31$. Saved: $150 - 31 = 119$ contacts, which illustrates the contact efficiency of intermediaries.",
+      "difficulty": 2
+    },
+    {
+      "id": "t17-43",
+      "type": "NUMERIC",
+      "prompt": "A firm has 300 large accounts needing 24 calls a year and 900 small accounts needing 8 calls a year. One salesperson can make 800 calls a year. How many salespeople does the workload approach require?",
+      "answer": 18,
+      "explanation": "Total calls $= 300 \\times 24 + 900 \\times 8 = 7{,}200 + 7{,}200 = 14{,}400$. Salespeople $= 14{,}400 / 800 = 18$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t17-44",
+      "type": "NUMERIC",
+      "prompt": "An own sales force costs 150,000 EUR a year fixed plus 3% commission; sales agents cost no fixed amount but 8% commission. At what annual sales level (in EUR) are both channels equally expensive?",
+      "answer": 3000000,
+      "explanation": "Set $150{,}000 + 0.03S = 0.08S$, so $S = \\dfrac{150{,}000}{0.08 - 0.03} = \\dfrac{150{,}000}{0.05} = 3{,}000{,}000$ EUR. Below this level agents are cheaper; above it the own sales force is cheaper.",
+      "difficulty": 3
+    },
+    {
+      "id": "t17-45",
+      "type": "NUMERIC",
+      "prompt": "A direct mailing costs 1.20 EUR per piece and each order brings a contribution of 30 EUR. What is the break-even response rate, in percent?",
+      "answer": 4,
+      "explanation": "Break-even response rate $= \\dfrac{\\text{cost per piece}}{\\text{contribution per order}} = \\dfrac{1.20}{30} = 0.04 = 4\\%$. With 10,000 pieces (12,000 EUR) the firm needs 400 orders to break even.",
+      "difficulty": 2
+    }
+  ]
+}
