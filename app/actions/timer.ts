@@ -14,6 +14,7 @@ import {
   type TimerSnapshot,
   type TimerState,
 } from "@/lib/progress";
+import { getNow } from "@/lib/now";
 import { TimerConflictError, updateTimer } from "@/lib/timer-store";
 
 export type TimerActionResult = { ok: true; timer: TimerSnapshot } | { ok: false; error: string };
@@ -40,7 +41,7 @@ async function run(
   id: string,
   transition: (state: TimerState, now: Date) => TimerState,
 ): Promise<TimerActionResult> {
-  const now = new Date();
+  const now = await getNow();
   try {
     const state = await updateTimer(userId, id, transition, now);
     return { ok: true, timer: toTimerSnapshot(state, now) };

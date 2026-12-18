@@ -88,7 +88,7 @@ describe("QuizPanel", () => {
     render(<QuizPanel topicId="t1" slug="databases" overview={overview()} />);
     expect(screen.getByText(/20 questions drawn at random from a bank of 35/)).toHaveTextContent("You need 16 correct (80%)");
     await click("Start quiz");
-    expect(actions.startQuiz).toHaveBeenCalledWith({ topicId: "t1" });
+    expect(actions.startQuiz).toHaveBeenCalledWith({ topicId: "t1", kind: "LEARN" });
     expect(screen.getByText("Question 1 of 4")).toBeInTheDocument();
     expect(screen.getByText("Which is a key?")).toBeInTheDocument();
   });
@@ -267,5 +267,82 @@ describe("QuizPanel", () => {
     expect(screen.getByLabelText(/Index/)).not.toBeDisabled();
     await click("Check answer");
     expect(screen.getByRole("status")).toHaveTextContent("Not quite");
+  });
+});
+
+describe("QuizPanel in review mode", () => {
+  /** Answers the 4 questions; `wrong` lists positions answered wrongly. */
+  async function answerAll(wrong: number[] = []) {
+    const steps = [
+      () => fireEvent.click(screen.getByLabelText(wrong.includes(0) ? /Index/ : /Primary key/)),
+      () => {
+        fireEvent.click(screen.getByLabelText(/Atomicity/));
+        if (!wrong.includes(1)) fireEvent.click(screen.getByLabelText(/Isolation/));
+      },
+      () => fireEvent.click(screen.getByLabelText(wrong.includes(2) ? /False/ : /True/)),
+      () => fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: wrong.includes(3) ? "1" : "909.09" } }),
+    ];
+    for (const step of steps) {
+      step();
+      await click("Check answer");
+      await click(/Next question|See results/);
+    }
+  }
+
+  function withOutcome(review: unknown) {
+    const submit = actions.submitQuizAnswer.getMockImplementation()!;
+    actions.submitQuizAnswer.mockImplementation(async (input) => {
+      const res = await submit(input);
+      return { ...res, review: res.result ? review : null };
+    });
+    actions.startQuiz.mockImplementation(async () => ({ ok: true, session: { ...view(), kind: "REVIEW" } }));
+  }
+
+  it("starts a review quiz for the stage being reviewed", async () => {
+    render(<QuizPanel topicId="t1" slug="databases" overview={overview()} kind="REVIEW" review={{ stage: 2 }} />);
+    expect(screen.getByRole("heading", { name: "Review 2 of 3" })).toBeInTheDocument();
+    expect(screen.getByText(/a failed review comes back tomorrow/)).toBeInTheDocument();
+    await click("Start review");
+    expect(actions.startQuiz).toHaveBeenCalledWith({ topicId: "t1", kind: "REVIEW" });
+    expect(screen.getByText("Question 1 of 4")).toBeInTheDocument();
+  });
+
+  it("after a pass shows when the next review is due, with no retry", async () => {
+    withOutcome({ stage: 1, passed: true, mastered: false, nextDueAt: "2026-12-26T12:00:00.000Z", nextStage: 2 });
+    render(<QuizPanel topicId="t1" slug="databases" overview={overview()} kind="REVIEW" review={{ stage: 1 }} />);
+    await click("Start review");
+    await answerAll();
+    expect(screen.getByRole("heading", { name: "Review passed" })).toBeInTheDocument();
+    expect(screen.getByText(/Review 2 of 3 is due on 26 Dec/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Back to reviews" })).toHaveAttribute("href", "/reviews");
+    expect(screen.queryByRole("button", { name: /Retry/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Write notes" })).not.toBeInTheDocument();
+  });
+
+  it("after a failure says the review comes back tomorrow and lists the mistakes", async () => {
+    withOutcome({ stage: 2, passed: false, mastered: false, nextDueAt: "2026-12-27T12:00:00.000Z", nextStage: 2 });
+    render(<QuizPanel topicId="t1" slug="databases" overview={overview()} kind="REVIEW" review={{ stage: 2 }} />);
+    await click("Start review");
+    await answerAll([0, 2]);
+    expect(screen.getByRole("heading", { name: "Review not passed" })).toBeInTheDocument();
+    expect(screen.getByText(/This review comes back on 27 Dec/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Re-read the lesson" })).toHaveAttribute("href", "/topics/databases");
+    expect(screen.getByText("Questions to review (2)")).toBeInTheDocument();
+  });
+
+  it("celebrates a mastered topic after the last stage", async () => {
+    withOutcome({ stage: 3, passed: true, mastered: true, nextDueAt: null, nextStage: null });
+    render(<QuizPanel topicId="t1" slug="databases" overview={overview()} kind="REVIEW" review={{ stage: 3 }} />);
+    await click("Start review");
+    await answerAll();
+    expect(screen.getByRole("heading", { name: "Topic mastered!" })).toBeInTheDocument();
+    expect(screen.getByText(/You passed all 3 reviews/)).toBeInTheDocument();
+  });
+
+  it("shows the server's refusal when no review is due", async () => {
+    actions.startQuiz.mockResolvedValueOnce({ ok: false, error: "This topic has no review due right now." });
+    render(<QuizPanel topicId="t1" slug="databases" overview={overview()} kind="REVIEW" review={{ stage: 1 }} />);
+    await click("Start review");
+    expect(screen.getByRole("alert")).toHaveTextContent("no review due right now");
   });
 });

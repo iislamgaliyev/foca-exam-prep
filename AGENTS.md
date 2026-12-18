@@ -65,6 +65,8 @@ lib/progress.ts               "learnt" rule and timer maths (pure, unit-tested)
 lib/quiz.ts                   question sampling and grading (pure, unit-tested)
 lib/quiz-store.ts             quiz sessions and attempts in the DB (answers locked in server-side)
 lib/learnt-store.ts           the "Learnt" check: sets LEARNT, stops the timer, creates the first review
+lib/review-store.ts           open reviews, completing a review (next stage or MASTERED), the review queue
+lib/now.ts, lib/dev-clock.ts  getNow(): the app's "now", with the dev-only override (cookie offset)
 lib/notes.ts                  note fields, validation and the "My mistakes" draft (pure, unit-tested)
 components/ui, components/lesson, components/quiz, components/notes
 content/lessons/NN-slug.md    lesson content (sections are split on "## " headings)
@@ -125,5 +127,5 @@ The theme is warm and creamy, calm and intuitive:
 - Use Server Components by default and add `"use client"` only where interactivity needs it
 - Validate all server action inputs with zod
 - Use the Prisma client singleton; don't create new clients per request
-- Time-based logic takes a `now` argument (or uses the dev-only "now" override) so it can be tested
+- Time-based logic takes a `now` argument so it can be tested; on the server, get it from `getNow()` (`lib/now.ts`), never `new Date()`, so the dev-only "now" override applies (login rate limiting and sessions keep real time)
 - Before marking a milestone done, run `npm run lint`, `npm run test` and `npm run build`

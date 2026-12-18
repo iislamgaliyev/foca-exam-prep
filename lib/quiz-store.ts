@@ -13,6 +13,7 @@ import { z } from "zod";
 
 import { prisma } from "./db";
 import type { QuizMistake } from "./notes";
+import { completeDueReview, type ReviewOutcome } from "./review-store";
 import {
   QUIZ_SIZE,
   formatAnswer,
@@ -66,6 +67,8 @@ export interface AnswerResult {
   /** The quiz's topic and kind (so a passed practice quiz can trigger the Learnt check). */
   topicId: string;
   kind: QuizKind;
+  /** Set when this answer completed a review quiz and that completed the topic's due review. */
+  review: ReviewOutcome | null;
 }
 
 /** A problem to show the user (stale session, invalid answer...). */
@@ -273,6 +276,7 @@ export async function answerQuizQuestion(
         result: session.completedAt ? scoreResponses(responses, ids.length) : null,
         topicId: session.topicId,
         kind: session.kind,
+        review: null,
       };
     }
     if (position > responses.length) throw new QuizError("Answer the questions in order.");
@@ -294,7 +298,7 @@ export async function answerQuizQuestion(
         where: guard,
         data: { responses: next, answeredCount: next.length },
       });
-      if (count === 1) return { feedback, result: null, topicId: session.topicId, kind: session.kind };
+      if (count === 1) return { feedback, result: null, topicId: session.topicId, kind: session.kind, review: null };
       continue; // another request answered first: re-read
     }
 
@@ -303,8 +307,9 @@ export async function answerQuizQuestion(
       session.startedAt,
       next.map((r) => new Date(r.answeredAt)),
     );
+    let review: ReviewOutcome | null = null;
     try {
-      await prisma.$transaction(async (tx) => {
+      review = await prisma.$transaction(async (tx) => {
         const { count } = await tx.quizSession.updateMany({
           where: guard,
           data: { responses: next, answeredCount: next.length, completedAt: now },
@@ -325,12 +330,14 @@ export async function answerQuizQuestion(
           select: { id: true },
         });
         await tx.quizSession.update({ where: { id: session.id }, data: { attemptId: saved.id } });
+        // A finished review quiz completes the topic's due review and schedules the next one.
+        return session.kind === "REVIEW" ? completeDueReview(tx, userId, session.topicId, score.passed, now) : null;
       });
     } catch (error) {
       if (error instanceof Conflict) continue;
       throw error;
     }
-    return { feedback, result: score, topicId: session.topicId, kind: session.kind };
+    return { feedback, result: score, topicId: session.topicId, kind: session.kind, review };
   }
   throw new QuizError("The quiz changed while your answer was being saved. Try again.");
 }

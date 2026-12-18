@@ -14,6 +14,8 @@ const db = vi.hoisted(() => {
   return mock;
 });
 vi.mock("@/lib/db", () => ({ prisma: db }));
+const reviews = vi.hoisted(() => ({ completeDueReview: vi.fn() }));
+vi.mock("./review-store", () => reviews);
 
 const { QuizError, answerQuizQuestion, getLatestQuizMistakes, getQuizOverview, startQuizSession } = await import(
   "./quiz-store"
@@ -75,6 +77,7 @@ beforeEach(() => {
   for (const model of [db.question, db.quizSession, db.quizAttempt]) {
     for (const fn of Object.values(model)) fn.mockReset();
   }
+  reviews.completeDueReview.mockReset().mockResolvedValue(null);
   db.question.findMany.mockImplementation(async ({ where }: { where: { id?: { in: string[] } } }) =>
     where.id ? where.id.in.map((id) => byId.get(id)).filter(Boolean) : bank,
   );
@@ -130,6 +133,7 @@ describe("answerQuizQuestion", () => {
       result: null,
       topicId: "t1",
       kind: "LEARN",
+      review: null,
     });
     expect(db.quizSession.findFirst).toHaveBeenCalledWith(expect.objectContaining({ where: { id: "s1", userId: "u1" } }));
     expect(db.quizSession.updateMany).toHaveBeenCalledWith({
@@ -203,6 +207,26 @@ describe("answerQuizQuestion", () => {
     // Answers at 20 s and 40 s after the start, the last one at 120 s.
     expect(data.durationSec).toBe(120);
     expect(db.quizSession.update).toHaveBeenCalledWith({ where: { id: "s1" }, data: { attemptId: "a1" } });
+    // A practice quiz doesn't touch reviews.
+    expect(reviews.completeDueReview).not.toHaveBeenCalled();
+    expect(out.review).toBeNull();
+  });
+
+  it("a finished review quiz completes the due review in the same transaction", async () => {
+    const outcome = { stage: 1, passed: false, mastered: false, nextDueAt: "2026-12-19T12:00:00.000Z", nextStage: 1 };
+    reviews.completeDueReview.mockResolvedValueOnce(outcome);
+    db.quizSession.findFirst.mockResolvedValue(session([true, false], { kind: "REVIEW" }));
+    const out = await answerQuizQuestion("u1", "s1", 2, 0, now);
+    expect(db.quizAttempt.create.mock.calls[0][0].data).toMatchObject({ kind: "REVIEW", score: 2, passed: false });
+    // The transaction client is passed through, so the review and the attempt commit together.
+    expect(reviews.completeDueReview).toHaveBeenCalledWith(db, "u1", "t1", false, now);
+    expect(out).toMatchObject({ kind: "REVIEW", result: { score: 2, total: 3, passed: false }, review: outcome });
+  });
+
+  it("doesn't complete a review before the review quiz's last answer", async () => {
+    db.quizSession.findFirst.mockResolvedValue(session([true], { kind: "REVIEW" }));
+    await expect(answerQuizQuestion("u1", "s1", 1, 0, now)).resolves.toMatchObject({ result: null, review: null });
+    expect(reviews.completeDueReview).not.toHaveBeenCalled();
   });
 
   it("passes with 80% and returns the score again on a retried last answer", async () => {

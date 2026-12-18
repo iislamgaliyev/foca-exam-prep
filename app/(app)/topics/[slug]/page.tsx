@@ -18,6 +18,7 @@ import { SectionToc } from "@/components/lesson/section-toc";
 import { Skeleton } from "@/components/ui/skeleton";
 import { requireUser } from "@/lib/auth-guard";
 import { checkTopicLearntSafely } from "@/lib/learnt-store";
+import { getNow } from "@/lib/now";
 import { allStepsDone, isFinishedStatus } from "@/lib/progress";
 import { getLatestQuizMistakes, getQuizOverview } from "@/lib/quiz-store";
 import { getLearnView, getTopicBySlug } from "@/lib/topic-queries";
@@ -50,11 +51,11 @@ export default async function LearnPage({ params, searchParams }: Props) {
 
 async function LearnView({ slug, tab }: { slug: string; tab: LearnTab }) {
   const user = await requireUser();
-  let data = await getLearnView(user.id, slug, new Date());
+  let data = await getLearnView(user.id, slug, await getNow());
   if (!data) notFound();
   // All steps done but not Learnt yet (e.g. an earlier check failed): finish it now.
   if (allStepsDone(data.steps) && !isFinishedStatus(data.status)) {
-    const now = new Date();
+    const now = await getNow();
     if (await checkTopicLearntSafely(user.id, data.topic.id, now)) data = (await getLearnView(user.id, slug, now)) ?? data;
   }
   const { topic, sections } = data;

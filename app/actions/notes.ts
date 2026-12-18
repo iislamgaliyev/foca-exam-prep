@@ -7,6 +7,7 @@ import { requireUser } from "@/lib/auth-guard";
 import { prisma } from "@/lib/db";
 import { checkTopicLearntSafely, type LearntUpdate } from "@/lib/learnt-store";
 import { noteFieldsSchema } from "@/lib/notes";
+import { getNow } from "@/lib/now";
 import { notesComplete } from "@/lib/progress";
 
 export type SaveNotesResult =
@@ -53,7 +54,7 @@ export async function saveNotes(input: {
     await prisma.note.update({ where, data: fields });
   }
 
-  const now = new Date();
+  const now = await getNow();
   return {
     ok: true,
     savedAt: now.toISOString(),

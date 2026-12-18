@@ -8,6 +8,7 @@ import { PageHeader } from "@/components/app-shell/page-header";
 import { TopicBrowser } from "@/components/topics/topic-browser";
 import { Skeleton } from "@/components/ui/skeleton";
 import { requireUser } from "@/lib/auth-guard";
+import { getNow } from "@/lib/now";
 import { getTopicOverviews } from "@/lib/topic-queries";
 
 export const metadata: Metadata = { title: "Topics" };
@@ -26,7 +27,7 @@ export default function TopicsPage() {
 async function Topics() {
   const user = await requireUser();
   await connection();
-  const topics = await getTopicOverviews(user.id, new Date());
+  const topics = await getTopicOverviews(user.id, await getNow());
 
   if (topics.length === 0) {
     return (

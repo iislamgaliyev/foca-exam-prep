@@ -7,6 +7,7 @@ import { currentUser } from "@/lib/auth-guard";
 import { fieldErrors, formValues, loginSchema } from "@/lib/auth-schemas";
 import { INVALID_LOGIN_MESSAGE, type FormState } from "@/lib/form-state";
 import { safeCallbackUrl } from "@/lib/login";
+import { getNow } from "@/lib/now";
 import { minutesUntil } from "@/lib/rate-limit";
 import { pauseAllTimers } from "@/lib/timer-store";
 
@@ -40,7 +41,7 @@ export async function logout(): Promise<void> {
   const user = await currentUser();
   if (user) {
     try {
-      await pauseAllTimers(user.id, new Date());
+      await pauseAllTimers(user.id, await getNow());
     } catch (error) {
       // Never block logging out; an unpaused run stops counting at its heartbeat cutoff anyway.
       console.error("Couldn't pause timers on logout", error);

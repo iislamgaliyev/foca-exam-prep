@@ -6,6 +6,7 @@ import { z } from "zod";
 import { requireUser } from "@/lib/auth-guard";
 import { prisma } from "@/lib/db";
 import { checkTopicLearntSafely, type LearntUpdate } from "@/lib/learnt-store";
+import { getNow } from "@/lib/now";
 
 const markSectionReadSchema = z.object({ sectionId: z.string().min(1).max(64) });
 
@@ -41,5 +42,5 @@ export async function markSectionRead(input: { sectionId: string }): Promise<Mar
     // Two requests for the same section raced; the row exists either way.
     if (!(error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002")) throw error;
   }
-  return { ok: true, learnt: await checkTopicLearntSafely(user.id, section.topicId, new Date()) };
+  return { ok: true, learnt: await checkTopicLearntSafely(user.id, section.topicId, await getNow()) };
 }

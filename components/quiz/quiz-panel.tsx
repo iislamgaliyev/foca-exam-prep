@@ -1,14 +1,25 @@
 "use client";
 
-import { Check, ClipboardCheck, NotebookPen, RotateCcw, X } from "lucide-react";
+import { BookOpen, CalendarCheck, Check, ClipboardCheck, NotebookPen, RotateCcw, Trophy, X } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
 
 import { startQuiz, submitQuizAnswer } from "@/app/actions/quiz";
 import { Button } from "@/components/ui/button";
 import { formatShortDate } from "@/lib/format";
-import { PASS_PERCENT, QUIZ_SIZE, formatAnswer, passMark, type QuizAnswer, type QuizFeedback, type QuizScore } from "@/lib/quiz";
+import {
+  PASS_PERCENT,
+  QUIZ_SIZE,
+  formatAnswer,
+  passMark,
+  type QuizAnswer,
+  type QuizFeedback,
+  type QuizKind,
+  type QuizScore,
+} from "@/lib/quiz";
 import type { QuizAttemptSummary, QuizOverview, QuizSessionView } from "@/lib/quiz-store";
+import type { ReviewOutcome } from "@/lib/review-store";
+import { REVIEW_STAGES } from "@/lib/scheduler";
 import { cn } from "@/lib/utils";
 
 import { useOptionalLearnProgress } from "@/components/lesson/learn-progress";
@@ -36,9 +47,31 @@ function initialPhase(overview: QuizOverview): Phase {
   };
 }
 
-/** The Learn view's Quiz tab: start, answer one question at a time with instant feedback, results, retry. */
-export function QuizPanel({ topicId, slug, overview }: { topicId: string; slug: string; overview: QuizOverview }) {
+/** The review being taken, for a review quiz. */
+export interface ReviewInfo {
+  stage: number;
+}
+
+/**
+ * A quiz: start, answer one question at a time with instant feedback, results.
+ * `kind` LEARN is the Learn view's practice quiz (with retry); REVIEW is a
+ * spaced review (one go, then the next review is scheduled).
+ */
+export function QuizPanel({
+  topicId,
+  slug,
+  overview,
+  kind = "LEARN",
+  review,
+}: {
+  topicId: string;
+  slug: string;
+  overview: QuizOverview;
+  kind?: QuizKind;
+  review?: ReviewInfo;
+}) {
   const [phase, setPhase] = useState<Phase>(() => initialPhase(overview));
+  const [reviewOutcome, setReviewOutcome] = useState<ReviewOutcome | null>(null);
   const [lastAttempt, setLastAttempt] = useState<QuizAttemptSummary | null>(overview.lastAttempt);
   const [everPassed, setEverPassed] = useState(overview.everPassed);
   const [pending, setPending] = useState(false);
@@ -63,7 +96,7 @@ export function QuizPanel({ topicId, slug, overview }: { topicId: string; slug: 
 
   const start = () =>
     run(
-      () => startQuiz({ topicId }),
+      () => startQuiz({ topicId, kind }),
       (res) => {
         if (res.ok) setPhase({ kind: "active", session: res.session, index: 0, result: null });
         else setError(res.error);
@@ -82,6 +115,7 @@ export function QuizPanel({ topicId, slug, overview }: { topicId: string; slug: 
         feedback[index] = res.feedback;
         setPhase({ kind: "active", session: { ...session, feedback }, index, result: res.result });
         if (res.result) {
+          setReviewOutcome(res.review);
           setLastAttempt({ ...res.result, createdAt: new Date().toISOString() });
           if (res.result.passed) setEverPassed(true);
           learnProgress?.report({ quizPassed: res.result.passed && session.kind === "LEARN", learnt: res.learnt });
@@ -107,16 +141,23 @@ export function QuizPanel({ topicId, slug, overview }: { topicId: string; slug: 
             <ClipboardCheck aria-hidden className="size-6" />
           </span>
           <h2 id="quiz-intro-title" className="text-xl font-semibold">
-            Practice quiz
+            {kind === "REVIEW" ? `Review ${review?.stage ?? 1} of ${REVIEW_STAGES}` : "Practice quiz"}
           </h2>
           <p className="max-w-md text-sm text-muted-foreground">
             {total} questions drawn at random from a bank of {overview.bankSize}, one at a time with the explanation after
             each answer. You need {passMark(total)} correct ({PASS_PERCENT}%) to pass.
+            {kind === "REVIEW" ? " You get one go: a failed review comes back tomorrow." : null}
           </p>
-          {lastAttempt ? <LastAttempt attempt={lastAttempt} everPassed={everPassed} /> : null}
+          {lastAttempt ? <LastAttempt attempt={lastAttempt} everPassed={everPassed} kind={kind} /> : null}
           <Button size="lg" onClick={start} disabled={pending} className="px-5">
-            {lastAttempt ? <RotateCcw aria-hidden data-icon="inline-start" /> : null}
-            {pending ? "Drawing questions…" : lastAttempt ? "Take the quiz again" : "Start quiz"}
+            {lastAttempt && kind === "LEARN" ? <RotateCcw aria-hidden data-icon="inline-start" /> : null}
+            {pending
+              ? "Drawing questions…"
+              : kind === "REVIEW"
+                ? "Start review"
+                : lastAttempt
+                  ? "Take the quiz again"
+                  : "Start quiz"}
           </Button>
         </div>
         {errorBox}
@@ -129,6 +170,7 @@ export function QuizPanel({ topicId, slug, overview }: { topicId: string; slug: 
       <QuizResults
         session={phase.session}
         result={phase.result}
+        reviewOutcome={reviewOutcome}
         slug={slug}
         pending={pending}
         onRetry={start}
@@ -184,15 +226,15 @@ export function QuizPanel({ topicId, slug, overview }: { topicId: string; slug: 
   );
 }
 
-function LastAttempt({ attempt, everPassed }: { attempt: QuizAttemptSummary; everPassed: boolean }) {
+function LastAttempt({ attempt, everPassed, kind }: { attempt: QuizAttemptSummary; everPassed: boolean; kind: QuizKind }) {
   return (
     <p className="text-sm">
-      Last attempt:{" "}
+      {kind === "REVIEW" ? "Last review" : "Last attempt"}:{" "}
       <span className={cn("font-semibold tabular-nums", attempt.passed ? "text-[#4f6b45]" : "text-destructive")}>
         {attempt.score}/{attempt.total} · {attempt.passed ? "passed" : "not passed"}
       </span>
       <span className="text-muted-foreground"> on {formatShortDate(new Date(attempt.createdAt))}</span>
-      {everPassed && !attempt.passed ? <span className="text-muted-foreground"> (you passed earlier)</span> : null}
+      {everPassed && !attempt.passed && kind === "LEARN" ? <span className="text-muted-foreground"> (you passed earlier)</span> : null}
     </p>
   );
 }
@@ -200,6 +242,7 @@ function LastAttempt({ attempt, everPassed }: { attempt: QuizAttemptSummary; eve
 function QuizResults({
   session,
   result,
+  reviewOutcome,
   slug,
   pending,
   onRetry,
@@ -207,6 +250,7 @@ function QuizResults({
 }: {
   session: QuizSessionView;
   result: QuizScore;
+  reviewOutcome: ReviewOutcome | null;
   slug: string;
   pending: boolean;
   onRetry: () => void;
@@ -225,8 +269,17 @@ function QuizResults({
           result.passed ? "bg-success-soft ring-success/40" : "bg-card ring-foreground/10",
         )}
       >
+        {reviewOutcome?.mastered ? <Trophy aria-hidden className="size-8 text-success" /> : null}
         <h2 id="quiz-results-title" className="text-xl font-semibold">
-          {result.passed ? "Quiz passed" : "Not passed yet"}
+          {session.kind === "REVIEW"
+            ? reviewOutcome?.mastered
+              ? "Topic mastered!"
+              : result.passed
+                ? "Review passed"
+                : "Review not passed"
+            : result.passed
+              ? "Quiz passed"
+              : "Not passed yet"}
         </h2>
         <p className="font-heading text-5xl font-semibold tabular-nums">
           {result.score}
@@ -234,30 +287,49 @@ function QuizResults({
         </p>
         <p className="text-sm text-muted-foreground">
           {percent}% correct ·{" "}
-          {result.passed
-            ? "Well done! Write your notes to finish this topic."
-            : `You need ${passMark(result.total)} correct to pass. Review the lesson and try again with new questions.`}
+          {session.kind === "REVIEW"
+            ? reviewMessage(result, reviewOutcome)
+            : result.passed
+              ? "Well done! Write your notes to finish this topic."
+              : `You need ${passMark(result.total)} correct to pass. Review the lesson and try again with new questions.`}
         </p>
-        <div className="mt-2 flex flex-wrap justify-center gap-2">
-          <Button size="lg" variant={result.passed ? "outline" : "default"} onClick={onRetry} disabled={pending} className="px-4">
-            <RotateCcw aria-hidden data-icon="inline-start" />
-            {pending ? "Drawing questions…" : "Retry with new questions"}
-          </Button>
-          {result.passed ? (
+        {session.kind === "REVIEW" ? (
+          <div className="mt-2 flex flex-wrap justify-center gap-2">
             <Button asChild size="lg" className="px-4">
-              <Link href={`/topics/${slug}?tab=notes`} scroll={false}>
-                <NotebookPen aria-hidden data-icon="inline-start" />
-                Write notes
+              <Link href="/reviews">
+                <CalendarCheck aria-hidden data-icon="inline-start" />
+                Back to reviews
               </Link>
             </Button>
-          ) : (
             <Button asChild size="lg" variant="outline" className="px-4">
-              <Link href={`/topics/${slug}`} scroll={false}>
-                Back to the lesson
+              <Link href={`/topics/${slug}`}>
+                <BookOpen aria-hidden data-icon="inline-start" />
+                Re-read the lesson
               </Link>
             </Button>
-          )}
-        </div>
+          </div>
+        ) : (
+          <div className="mt-2 flex flex-wrap justify-center gap-2">
+            <Button size="lg" variant={result.passed ? "outline" : "default"} onClick={onRetry} disabled={pending} className="px-4">
+              <RotateCcw aria-hidden data-icon="inline-start" />
+              {pending ? "Drawing questions…" : "Retry with new questions"}
+            </Button>
+            {result.passed ? (
+              <Button asChild size="lg" className="px-4">
+                <Link href={`/topics/${slug}?tab=notes`} scroll={false}>
+                  <NotebookPen aria-hidden data-icon="inline-start" />
+                  Write notes
+                </Link>
+              </Button>
+            ) : (
+              <Button asChild size="lg" variant="outline" className="px-4">
+                <Link href={`/topics/${slug}`} scroll={false}>
+                  Back to the lesson
+                </Link>
+              </Button>
+            )}
+          </div>
+        )}
       </div>
       {errorBox}
 
@@ -294,4 +366,16 @@ function QuizResults({
       )}
     </section>
   );
+}
+
+/** The line under a review quiz's score: what happens next. */
+function reviewMessage(result: QuizScore, outcome: ReviewOutcome | null): string {
+  if (!outcome) {
+    return result.passed ? "Review passed." : `You needed ${passMark(result.total)} correct to pass.`;
+  }
+  if (outcome.mastered) return `You passed all ${REVIEW_STAGES} reviews. This topic is mastered.`;
+  const when = outcome.nextDueAt ? formatShortDate(new Date(outcome.nextDueAt)) : "";
+  return outcome.passed
+    ? `Well done! Review ${outcome.nextStage} of ${REVIEW_STAGES} is due on ${when}.`
+    : `You needed ${passMark(result.total)} correct. This review comes back on ${when}; re-read the lesson before then.`;
 }
