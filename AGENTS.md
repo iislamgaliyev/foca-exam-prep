@@ -27,7 +27,7 @@ The project is being built milestone by milestone. **[agent-docs/plan.md](agent-
 
 - **Next.js 15**: App Router, Server Components and Server Actions, TypeScript in strict mode
 - **PostgreSQL 16** through **Prisma**: Docker locally (`docker-compose.yml`), Railway managed Postgres in production. Don't use SQLite: Railway's container disk is wiped on every deploy.
-- **Auth.js v5**: credentials provider (email + password, hashed with bcrypt), database sessions through the Prisma adapter; **zod** for input validation
+- **Auth.js v5**: credentials provider (email + password, hashed with bcrypt via `bcryptjs`), sessions stored in the `Session` table (opaque cookie token; see `auth.ts` and the M2 notes in the plan); **zod** for input validation
 - **Tailwind CSS + shadcn/ui**, using the cream theme below
 - **Lesson rendering**: `react-markdown` + `remark-gfm`, `remark-math` + `rehype-katex`, Mermaid, Shiki
 - **Recharts** for stats, **Vitest** for unit tests
@@ -113,7 +113,7 @@ The theme is warm and creamy, calm and intuitive:
 - Colours: background `#FBF7EF`, cards `#FFFDF8`, ink `#3A332B`, accent terracotta `#C9714A`, success sage `#7A9A6E`, soft amber for items that are due
 - Fonts: Fraunces (serif) for headings, Inter for body text
 - Generous spacing, rounded cards, subtle shadows; build on shadcn/ui components
-- Every list needs an empty state and a loading state; the layout must be responsive; the quiz must be usable from the keyboard
+- Every list needs an empty state and a loading state (use `<Suspense>` inside the page, not a route-level `loading.tsx` under `app/(app)`; see the M2 notes in the plan); the layout must be responsive; the quiz must be usable from the keyboard
 
 ## Conventions
 

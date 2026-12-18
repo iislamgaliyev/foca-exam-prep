@@ -14,15 +14,18 @@
     "db:down": "docker compose down",
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",
+    "user:create": "tsx scripts/create-user.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
+    "bcryptjs": "^3.0.3",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "dotenv": "^18.0.10",
     "lucide-react": "^1.94.0",
     "next": "15.5.31",
+    "next-auth": "5.0.0-beta.32",
     "radix-ui": "^1.9.1",
     "react": "19.1.0",
     "react-dom": "19.1.0",

@@ -4,12 +4,15 @@ import { useState } from "react";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import type { SessionUser } from "@/lib/access";
 import { Brand } from "./brand";
 import { NavLinks } from "./nav-links";
+import { UserMenu } from "./user-menu";
 
 /** Slide-out navigation for small screens. */
-export function MobileNav() {
+export function MobileNav({ user }: { user: SessionUser }) {
   const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -24,9 +27,10 @@ export function MobileNav() {
         <div className="px-2">
           <Brand />
         </div>
-        <nav aria-label="Main">
-          <NavLinks onNavigate={() => setOpen(false)} />
+        <nav aria-label="Main" className="flex-1">
+          <NavLinks onNavigate={close} />
         </nav>
+        <UserMenu user={user} onNavigate={close} />
       </SheetContent>
     </Sheet>
   );

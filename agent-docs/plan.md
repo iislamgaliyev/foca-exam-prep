@@ -14,7 +14,7 @@ Decisions made: Next.js + **PostgreSQL everywhere** (Docker locally, Railway man
 - **Suggested pace**: finish all new topics by ~Dec 31 (~2/day), leaving the last week for reviews. Dashboard shows "on track / behind".
 
 ## Tech stack
-Next.js 15 (App Router, Server Actions) · TypeScript · Prisma + PostgreSQL 16 (`docker-compose.yml` locally, Railway Postgres in production; native enums and `Json` columns) · **Auth.js v5 (credentials provider, database sessions via Prisma adapter) + bcrypt + zod** · Tailwind CSS + shadcn/ui · `react-markdown` + `remark-gfm` + `remark-math`/`rehype-katex` (formulas) + Mermaid (diagrams) + Shiki (code) · Recharts (stats) · Vitest (unit tests).
+Next.js 15 (App Router, Server Actions) · TypeScript · Prisma + PostgreSQL 16 (`docker-compose.yml` locally, Railway Postgres in production; native enums and `Json` columns) · **Auth.js v5 (credentials provider; sessions stored in the `Session` table via custom jwt encode/decode, see M2 notes) + bcrypt (`bcryptjs`) + zod** · Tailwind CSS + shadcn/ui · `react-markdown` + `remark-gfm` + `remark-math`/`rehype-katex` (formulas) + Mermaid (diagrams) + Shiki (code) · Recharts (stats) · Vitest (unit tests).
 
 ## Data model (`prisma/schema.prisma`)
 Shared content:
@@ -107,16 +107,25 @@ agent-docs/deployment.md                  Railway setup guide
     - **Quiz JSON format**: `{ "topic": N, "questions": [{ "id", "type", "prompt", "options"?, "answer", "tolerance"?, "explanation", "difficulty"? }] }`. `answer` is an option index (SINGLE), an array of indexes (MULTI), a boolean (TRUE_FALSE) or a number (NUMERIC, with `tolerance`, default 0). `difficulty` is 1–3 (default 2). Validated with zod; a bank under 30 questions only prints a warning so partial content can be seeded.
     - `User` also has `emailVerified` and `image` (unused) because the Auth.js Prisma adapter expects them; M2 may add the adapter's `Account`/`VerificationToken` tables if the adapter needs them.
 
-- [ ] **M2 — Authentication and user management**
-  - [ ] Auth.js v5: credentials provider (email + bcrypt password check, inactive users rejected), Prisma adapter, database sessions (30-day expiry), `lastLoginAt` updated on login
-  - [ ] `middleware.ts` redirects every route except `/login` and static assets to `/login`; `requireUser()` and `requireAdmin()` helpers used in all server actions
-  - [ ] `/login` page in the cream style, with zod validation and a generic "invalid email or password" error; logout from the user menu
-  - [ ] Rate limiting: 5 failed attempts per email/IP in 15 minutes → locked out for 15 minutes (`LoginAttempt` table)
-  - [ ] `scripts/create-user.ts` (`npm run user:create`) to make the first admin from the terminal
-  - [ ] `/admin/users`: create user, deactivate/reactivate, reset password; non-admins get 404
-  - [ ] `/account`: change own password (current password required)
-  - [ ] Unit tests: password hashing/verification, rate-limit logic, role guards
+- [x] **M2 — Authentication and user management**
+  - [x] Auth.js v5: credentials provider (email + bcrypt password check, inactive users rejected), database sessions (30-day expiry), `lastLoginAt` updated on login
+  - [x] `middleware.ts` redirects every route except `/login` and static assets to `/login`; `requireUser()` and `requireAdmin()` helpers used in all server actions
+  - [x] `/login` page in the cream style, with zod validation and a generic "invalid email or password" error; logout from the user menu
+  - [x] Rate limiting: 5 failed attempts per email/IP in 15 minutes → locked out for 15 minutes (`LoginAttempt` table)
+  - [x] `scripts/create-user.ts` (`npm run user:create`) to make the first admin from the terminal
+  - [x] `/admin/users`: create user, deactivate/reactivate, reset password; non-admins get 404
+  - [x] `/account`: change own password (current password required)
+  - [x] Unit tests: password hashing/verification, rate-limit logic, role guards
   - *Done when:* signed out, every page redirects to `/login`; the CLI-created admin can log in and create a student; the student can log in but can't open `/admin`; a deactivated user can't log in; tests pass
+  - Notes:
+    - **Sessions without the Prisma adapter.** Auth.js v5 refuses the `database` session strategy when credentials is the only provider (`UnsupportedStrategy`). `auth.ts` therefore uses the `jwt` strategy with a custom `jwt.encode`/`jwt.decode`: the cookie holds an opaque random token (not a JWT), and `lib/session-store.ts` keeps the session as a row in the `Session` table. Every request looks the row up and rejects expired sessions and deactivated users, so logout, deactivation and password resets end sessions at once. Expiry is 30 days, extended at most once a day. `@auth/prisma-adapter` isn't installed, and the unused `emailVerified`/`image` columns on `User` stay.
+    - **Password hashing** uses `bcryptjs` (pure-JS bcrypt, cost 12, so there is no native build on Railway). New passwords must be 8 characters to 72 bytes (bcrypt's limit). Unknown emails are checked against a dummy hash so response times don't reveal which accounts exist.
+    - **Rate limiting** (`lib/rate-limit.ts`, pure): locked while an email *or* an IP has ≥ 5 failures in the last 15 minutes. Only failures after that key's latest successful login count. Attempts during a lockout aren't checked or recorded, so the lockout ends exactly 15 minutes after the 5th failure. The IP is the first `x-forwarded-for` entry. Unknown email, wrong password and deactivated account all give "Invalid email or password."; a lockout says "Too many failed attempts. Try again in N minutes."
+    - **Route protection**: `middleware.ts` runs on the Edge runtime (no Prisma), so it only checks that a session cookie exists. It redirects to `/login?callbackUrl=…`, or answers 401 for `/api/*`; `/login` and `/api/auth/*` are public. The real check is `requireUser()` in `app/(app)/layout.tsx`, `requireAdmin()` in `app/(app)/admin/layout.tsx` (404 for non-admins), and the same helpers at the top of every server action. M13's `/api/health` must be added to `isPublicPath` in `lib/session-cookie.ts`.
+    - **`npm run user:create -- --email … --name … [--admin] [--password …]`**: without `--password` it uses `USER_PASSWORD` or generates and prints a temporary password. Admins can't deactivate themselves. Resetting a user's password signs them out everywhere; changing your own password signs out your other devices.
+    - **`next start` locally** needs `AUTH_TRUST_HOST=true` (Auth.js only trusts the host automatically in development); M13 sets it on Railway.
+    - **No route-level `loading.tsx` under `app/(app)`.** With Next 15.5.31, a `loading.tsx` above a page made server actions that call `revalidatePath` intermittently never commit in production builds (about half the time; dev was fine). The response arrived but the UI stayed pending (`useActionState` never settled). Removing `app/(app)/loading.tsx` fixed it (30/30 runs). Later milestones should show loading states with `<Suspense>` inside pages, and re-test any revalidating action against `npm run build && npm run start`.
+    - `next.config.ts` sets `experimental.optimizePackageImports: ["radix-ui"]`: without it a page using the `radix-ui` barrel (e.g. `Badge`) loaded every primitive (+85 kB on `/admin/users`).
 
 - [ ] **M3 — Topics list and lesson reader**
   - [ ] `/topics` grid grouped by category, with status chip, step dots, search and filter (per logged-in user)
