@@ -66,9 +66,11 @@ lib/quiz.ts                   question sampling and grading (pure, unit-tested)
 lib/quiz-store.ts             quiz sessions and attempts in the DB (answers locked in server-side)
 lib/learnt-store.ts           the "Learnt" check: sets LEARNT, stops the timer, creates the first review
 lib/review-store.ts           open reviews, completing a review (next stage or MASTERED), the review queue
+lib/stats.ts                  dashboard / stats maths: daily time, streak, pace, suggestions (pure, unit-tested)
+lib/stats-queries.ts          dashboard, /stats and admin progress loaders
 lib/now.ts, lib/dev-clock.ts  getNow(): the app's "now", with the dev-only override (cookie offset)
 lib/notes.ts                  note fields, validation and the "My mistakes" draft (pure, unit-tested)
-components/ui, components/lesson, components/quiz, components/notes
+components/ui, components/lesson, components/quiz, components/notes, components/dashboard, components/stats
 content/lessons/NN-slug.md    lesson content (sections are split on "## " headings)
 content/quizzes/NN-slug.json  quiz question banks
 content/topics.json           topic slugs, short titles, time estimates (NN-slug uses these slugs)
@@ -118,7 +120,7 @@ The theme is warm and creamy, calm and intuitive:
 - Colours: background `#FBF7EF`, cards `#FFFDF8`, ink `#3A332B`, accent terracotta `#C9714A`, success sage `#7A9A6E`, soft amber for items that are due
 - Fonts: Fraunces (serif) for headings, Inter for body text
 - Generous spacing, rounded cards, subtle shadows; build on shadcn/ui components
-- Every list needs an empty state and a loading state (use `<Suspense>` inside the page, not a route-level `loading.tsx` under `app/(app)`; see the M2 notes in the plan); the layout must be responsive; the quiz must be usable from the keyboard
+- Every list needs an empty state and a loading state (use `<Suspense>` inside the page, not a route-level `loading.tsx` under `app/(app)`; see the M2 notes in the plan). A page whose own forms call revalidating server actions loads its data without `<Suspense>` (see the M8 notes). The layout must be responsive, and the quiz must be usable from the keyboard
 
 ## Conventions
 

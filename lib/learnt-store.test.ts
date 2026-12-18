@@ -9,6 +9,7 @@ const db = vi.hoisted(() => {
     quizAttempt: { findFirst: vi.fn() },
     note: { findUnique: vi.fn() },
     review: { create: vi.fn() },
+    studyInterval: { create: vi.fn() },
     $transaction: vi.fn(),
   };
   mock.$transaction.mockImplementation(async (fn: (tx: typeof mock) => unknown) => fn(mock));
@@ -35,7 +36,7 @@ const uniqueViolation = () =>
   new Prisma.PrismaClientKnownRequestError("Unique constraint failed", { code: "P2002", clientVersion: "6" });
 
 beforeEach(() => {
-  for (const model of [db.topicProgress, db.lessonSection, db.sectionRead, db.quizAttempt, db.note, db.review]) {
+  for (const model of [db.topicProgress, db.lessonSection, db.sectionRead, db.quizAttempt, db.note, db.review, db.studyInterval]) {
     for (const fn of Object.values(model)) fn.mockReset();
   }
   db.$transaction.mockClear();
@@ -47,6 +48,7 @@ beforeEach(() => {
   db.quizAttempt.findFirst.mockResolvedValue({ id: "a1" });
   db.note.findUnique.mockResolvedValue(fullNote);
   db.review.create.mockResolvedValue({});
+  db.studyInterval.create.mockResolvedValue({});
 });
 
 describe("topicStepsDone", () => {
@@ -106,6 +108,10 @@ describe("checkTopicLearnt", () => {
     expect(db.review.create).toHaveBeenCalledWith({
       data: { userId: "u1", topicId: "t1", stage: 1, dueAt: new Date("2026-12-21T12:00:00Z") },
     });
+    // The banked 10-minute run is recorded for the daily chart.
+    expect(db.studyInterval.create).toHaveBeenCalledWith({
+      data: { userId: "u1", topicId: "t1", startedAt: t0, seconds: 600 },
+    });
     expect(out).toEqual({
       timer: {
         status: "LEARNT",
@@ -152,6 +158,7 @@ describe("checkTopicLearnt", () => {
       },
     });
     expect(db.review.create).toHaveBeenCalledTimes(1);
+    expect(db.studyInterval.create).not.toHaveBeenCalled();
     expect(out?.timer.activeSeconds).toBe(0);
   });
 

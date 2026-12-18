@@ -276,3 +276,21 @@ export function fromTimerSnapshot(snapshot: TimerSnapshot): TimerState {
     timerPausedManually: snapshot.pausedManually,
   };
 }
+
+/** A run of the timer that a transition banked: when it started and the seconds it added. */
+export interface BankedInterval {
+  startedAt: Date;
+  seconds: number;
+}
+
+/**
+ * The run banked by a transition from `prev` to `next`, or null if none was.
+ * Every transition that adds to `activeSeconds` does so by banking the run
+ * that started at `prev.timerRunningSince`, so the difference is that run's
+ * counted length. The timer store records it as a StudyInterval (M8).
+ */
+export function bankedInterval(prev: TimerState, next: TimerState): BankedInterval | null {
+  const seconds = next.activeSeconds - prev.activeSeconds;
+  if (seconds <= 0 || !prev.timerRunningSince) return null;
+  return { startedAt: prev.timerRunningSince, seconds };
+}

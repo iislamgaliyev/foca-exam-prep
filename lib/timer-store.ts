@@ -4,11 +4,15 @@
  * `lib/progress.ts` and writes the result back with a compare-and-set, so
  * two concurrent calls (e.g. a heartbeat racing a pause) can't bank the
  * same run twice. Callers pass the id from `requireUser()`.
+ *
+ * A write that banks a run also records it as a StudyInterval, in the same
+ * transaction, so the intervals of a topic always add up to its
+ * activeSeconds (they feed the daily study-time chart and the streak).
  */
 import { Prisma } from "@prisma/client";
 
 import { prisma } from "./db";
-import { INITIAL_TIMER_STATE, pauseTimer, type TimerState } from "./progress";
+import { INITIAL_TIMER_STATE, bankedInterval, pauseTimer, type TimerState } from "./progress";
 
 export const TIMER_SELECT = {
   id: true,
@@ -90,11 +94,19 @@ export async function updateTimer(
       }
     }
 
-    const { count } = await prisma.topicProgress.updateMany({
-      where: unchangedSince(row),
-      data: next,
+    const interval = bankedInterval(current, next);
+    if (!interval) {
+      const { count } = await prisma.topicProgress.updateMany({ where: unchangedSince(row), data: next });
+      if (count === 1) return next;
+      continue;
+    }
+    const written = await prisma.$transaction(async (tx) => {
+      const { count } = await tx.topicProgress.updateMany({ where: unchangedSince(row), data: next });
+      if (count !== 1) return false;
+      await tx.studyInterval.create({ data: { userId, topicId, ...interval } });
+      return true;
     });
-    if (count === 1) return next;
+    if (written) return next;
   }
   throw new TimerConflictError();
 }

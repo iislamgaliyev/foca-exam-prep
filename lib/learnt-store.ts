@@ -5,7 +5,7 @@
  * `checkTopicLearnt` runs after anything that can complete a step (a section
  * read, a passed practice quiz, saved notes). When all three steps are done
  * and the topic isn't learnt yet it sets LEARNT, stops the timer for good
- * (banking the current run) and creates the stage-1 review, in one
+ * (banking the current run as a StudyInterval) and creates the stage-1 review, in one
  * transaction. The status change is a compare-and-set, so concurrent checks
  * create exactly one review.
  */
@@ -15,6 +15,7 @@ import { prisma } from "./db";
 import {
   INITIAL_TIMER_STATE,
   allStepsDone,
+  bankedInterval,
   completeTopic,
   isFinishedStatus,
   notesComplete,
@@ -63,7 +64,9 @@ export async function checkTopicLearnt(userId: string, topicId: string, now: Dat
     if (row && isFinishedStatus(row.status)) return null;
     if (!(await topicStepsDone(userId, topicId))) return null;
 
-    const next = completeTopic(row ? stateOf(row) : INITIAL_TIMER_STATE, now);
+    const current = row ? stateOf(row) : INITIAL_TIMER_STATE;
+    const next = completeTopic(current, now);
+    const interval = bankedInterval(current, next);
     const dueAt = firstReviewDueAt(now);
     try {
       await prisma.$transaction(async (tx) => {
@@ -76,6 +79,8 @@ export async function checkTopicLearnt(userId: string, topicId: string, now: Dat
         } else {
           await tx.topicProgress.create({ data: { userId, topicId, ...next, completedAt: now } });
         }
+        // The run banked by stopping the timer counts towards today's study time.
+        if (interval) await tx.studyInterval.create({ data: { userId, topicId, ...interval } });
         await tx.review.create({ data: { userId, topicId, stage: 1, dueAt } });
       });
     } catch (error) {

@@ -262,7 +262,16 @@ export function QuizQuestion({
         </div>
       ) : null}
 
-      <div className="flex justify-end">
+      <div className="flex items-center justify-end gap-4">
+        <p className="mr-auto hidden text-xs text-muted-foreground sm:block" data-testid="quiz-shortcuts">
+          {question.type === "NUMERIC" ? null : (
+            <>
+              <kbd className="rounded border border-border bg-muted px-1.5 font-sans">1</kbd>–
+              <kbd className="rounded border border-border bg-muted px-1.5 font-sans">{Math.min(9, options.length)}</kbd> choose ·{" "}
+            </>
+          )}
+          <kbd className="rounded border border-border bg-muted px-1.5 font-sans">Enter</kbd> {answered ? "next" : "check"}
+        </p>
         {answered ? (
           <Button ref={nextRef} type="submit" size="lg" className="px-4">
             {isLast ? "See results" : "Next question"}

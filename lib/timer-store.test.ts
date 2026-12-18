@@ -1,9 +1,15 @@
 import { Prisma } from "@prisma/client";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const db = vi.hoisted(() => ({
-  topicProgress: { findUnique: vi.fn(), findMany: vi.fn(), create: vi.fn(), updateMany: vi.fn() },
-}));
+const db = vi.hoisted(() => {
+  const mock = {
+    topicProgress: { findUnique: vi.fn(), findMany: vi.fn(), create: vi.fn(), updateMany: vi.fn() },
+    studyInterval: { create: vi.fn() },
+    $transaction: vi.fn(),
+  };
+  mock.$transaction.mockImplementation(async (fn: (tx: typeof mock) => unknown) => fn(mock));
+  return mock;
+});
 vi.mock("@/lib/db", () => ({ prisma: db }));
 
 const { pauseAllTimers, TimerConflictError, updateTimer } = await import("./timer-store");
@@ -26,6 +32,8 @@ const uniqueViolation = () =>
 
 beforeEach(() => {
   for (const fn of Object.values(db.topicProgress)) fn.mockReset();
+  db.studyInterval.create.mockReset().mockResolvedValue({});
+  db.$transaction.mockClear();
   db.topicProgress.findUnique.mockResolvedValue(runningRow);
   db.topicProgress.updateMany.mockResolvedValue({ count: 1 });
   db.topicProgress.create.mockResolvedValue({});
@@ -49,6 +57,32 @@ describe("updateTimer", () => {
       },
       data: next,
     });
+  });
+
+  it("records the banked run as a study interval in the same transaction", async () => {
+    await updateTimer("u1", "t1", pauseManual, now);
+    expect(db.$transaction).toHaveBeenCalledTimes(1);
+    // The run started at t0 and added 60 s (100 → 160).
+    expect(db.studyInterval.create).toHaveBeenCalledWith({
+      data: { userId: "u1", topicId: "t1", startedAt: t0, seconds: 60 },
+    });
+  });
+
+  it("doesn't record an interval when the compare-and-set loses", async () => {
+    const pausedRow = { ...runningRow, activeSeconds: 150, timerRunningSince: null, timerLastSeenAt: null };
+    db.topicProgress.findUnique.mockResolvedValueOnce(runningRow).mockResolvedValueOnce(pausedRow);
+    db.topicProgress.updateMany.mockResolvedValueOnce({ count: 0 });
+    await updateTimer("u1", "t1", pauseManual, now);
+    // First attempt lost; the second read was already paused, so nothing more is banked.
+    expect(db.studyInterval.create).not.toHaveBeenCalled();
+  });
+
+  it("writes heartbeats without a transaction or an interval", async () => {
+    const { heartbeatTimer } = await import("./progress");
+    await updateTimer("u1", "t1", heartbeatTimer, now);
+    expect(db.topicProgress.updateMany).toHaveBeenCalledTimes(1);
+    expect(db.$transaction).not.toHaveBeenCalled();
+    expect(db.studyInterval.create).not.toHaveBeenCalled();
   });
 
   it("re-reads and retries when another request changed the row first", async () => {

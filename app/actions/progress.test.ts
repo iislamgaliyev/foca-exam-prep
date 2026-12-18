@@ -38,7 +38,8 @@ describe("markSectionRead", () => {
     await expect(markSectionRead(input)).resolves.toEqual({ ok: true, learnt: null });
     expect(db.sectionRead.upsert).toHaveBeenCalledWith({
       where: { userId_sectionId: { userId: "u1", sectionId: "sec1" } },
-      create: { userId: "u1", sectionId: "sec1" },
+      // readAt follows getNow() so the dev clock moves it too (the streak uses it).
+      create: { userId: "u1", sectionId: "sec1", readAt: expect.any(Date) },
       update: {},
     });
   });

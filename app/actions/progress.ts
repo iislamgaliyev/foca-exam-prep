@@ -32,15 +32,17 @@ export async function markSectionRead(input: { sectionId: string }): Promise<Mar
   const section = await prisma.lessonSection.findUnique({ where: { id: sectionId }, select: { id: true, topicId: true } });
   if (!section) return { ok: false, error: "This section no longer exists. Reload the page." };
 
+  const now = await getNow();
   try {
     await prisma.sectionRead.upsert({
       where: { userId_sectionId: { userId: user.id, sectionId } },
-      create: { userId: user.id, sectionId },
+      // readAt follows the app's clock (dev override included); stats use it for the streak.
+      create: { userId: user.id, sectionId, readAt: now },
       update: {},
     });
   } catch (error) {
     // Two requests for the same section raced; the row exists either way.
     if (!(error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002")) throw error;
   }
-  return { ok: true, learnt: await checkTopicLearntSafely(user.id, section.topicId, await getNow()) };
+  return { ok: true, learnt: await checkTopicLearntSafely(user.id, section.topicId, now) };
 }

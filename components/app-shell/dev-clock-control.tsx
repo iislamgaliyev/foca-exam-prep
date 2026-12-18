@@ -1,7 +1,6 @@
 "use client";
 
 import { FlaskConical } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
 import { setDevClock } from "@/app/actions/dev-clock";
@@ -18,7 +17,6 @@ const STEPS = [1, 3, 5, 7];
  * schedule can be walked through. Only rendered when the override is enabled.
  */
 export function DevClockControl({ offsetMs, now }: { offsetMs: number; now: string }) {
-  const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const offsetDays = Math.round(offsetMs / MS_PER_DAY);
@@ -30,7 +28,10 @@ export function DevClockControl({ offsetMs, now }: { offsetMs: number; now: stri
       try {
         const res = await setDevClock({ days });
         if (!res.ok) setError(res.error);
-        else router.refresh();
+        // A full reload, not router.refresh(): on pages that stream behind
+        // <Suspense> (dashboard, reviews) a refresh after an action often
+        // never commits in production builds (see the M8 notes in the plan).
+        else window.location.reload();
       } catch {
         setError("Couldn't reach the server.");
       }

@@ -34,6 +34,7 @@ Per-user progress (every one has `userId`, unique on `(userId, topicId)` / `(use
 - `QuizSession` — userId, topicId, kind, questionIds (JSON), responses (JSON), answeredCount, startedAt, completedAt, attemptId: the quiz being taken, so answers are locked in on the server (added in M5)
 - `Note` — userId, topicId, learned, future, mistakes (Markdown), updatedAt
 - `Review` — userId, topicId, stage (1–3), dueAt, completedAt, passed
+- `StudyInterval` — userId, topicId, startedAt, seconds: one banked timer run, for the daily chart and the streak (added in M8)
 
 ## Content (the biggest part)
 - Authored as files, seeded into the DB by `prisma/seed.ts` (re-runnable without wiping progress or users):
@@ -70,6 +71,7 @@ lib/progress.ts                           "is learnt" evaluation, timer math (pu
 lib/quiz.ts                               question sampling + grading (pure, tested)
 lib/quiz-store.ts                         quiz sessions and attempts in the DB (server-only)
 lib/review-store.ts                       open reviews, completing a review, the review queue (server-only)
+lib/stats.ts, lib/stats-queries.ts        dashboard / stats maths (pure, tested) and their DB loaders
 lib/dev-clock.ts, lib/now.ts              dev-only "now" override; getNow() for all study-rule dates
 components/ui/*                           shadcn components, themed
 components/lesson/*                       Markdown renderer, callouts, Mermaid, TOC
@@ -208,12 +210,21 @@ agent-docs/deployment.md                  Railway setup guide
     - `EmptyState` takes optional `children` for actions.
     - Verified against `npm run build && next start` (with `DEV_NOW_ENABLED=true`) and real Postgres in headless Chrome, with two temporary users and a temporary 5-question bank (removed afterwards): the Learn page finished a topic → `/reviews` showed it upcoming "Due in 3 days" and its review page "Not due yet"; +3 days → due today, passed → stage 2 on 26 Dec; +5 → failed 3/5 → stage 2 again "Due tomorrow"; +1 → passed → stage 3 on 3 Jan; +7 → passed → "Topic mastered!", topic card MASTERED, countdown followed the shifted date. The DB had four reviews with exactly those dates and results, the topic MASTERED, four REVIEW attempts with their durations and unchanged learning time. Reloading mid-review resumed it. The second user saw no reviews and "No review scheduled".
 
-- [ ] **M8 — Dashboard and stats**
-  - [ ] Dashboard: countdown, progress ring, Today panel (reviews due and suggested next topics), on-track / behind indicator, total time, streak, progress by category
-  - [ ] `/stats`: time per topic, quiz score history, daily study-time chart
-  - [ ] Admin user list shows each user's progress (x/22 learnt, total time)
-  - [ ] UI polish pass: empty states, loading states, responsive layout, keyboard-friendly quiz
+- [x] **M8 — Dashboard and stats**
+  - [x] Dashboard: countdown, progress ring, Today panel (reviews due and suggested next topics), on-track / behind indicator, total time, streak, progress by category
+  - [x] `/stats`: time per topic, quiz score history, daily study-time chart
+  - [x] Admin user list shows each user's progress (x/22 learnt, total time)
+  - [x] UI polish pass: empty states, loading states, responsive layout, keyboard-friendly quiz
   - *Done when:* the dashboard shows real data after studying one topic
+  - Notes:
+    - **New `StudyInterval` table** (migration `study_interval`): `userId, topicId, startedAt, seconds`, one row per banked timer run. The daily chart and the streak need to know *when* time was studied, and `activeSeconds` is only a total. `bankedInterval(prev, next)` (`lib/progress.ts`, pure) is the run a transition banked (start = `prev.timerRunningSince`, seconds = the increase in `activeSeconds`). `updateTimer` writes it in a transaction with the compare-and-set only when a run is banked (heartbeats stay a single `updateMany`), and `checkTopicLearnt` writes it in its Learnt transaction. So **per (user, topic) the intervals add up to `activeSeconds`**. The migration backfills existing time as one interval per topic dated `startedAt`. `SectionRead.readAt` is now set from `getNow()` (it was the DB default) so the streak follows the dev clock.
+    - **Maths** (`lib/stats.ts`, pure, tested): days are calendar days in Debrecen. `splitByDay` splits a run at local midnight (DST-aware `startOfCalendarDay`). **Daily study time** = learning intervals + the live part of a running timer + REVIEW quiz durations (counted on the day the quiz finished). Practice quizzes run inside the Learn view while the timer runs, so they aren't added again. The chart shows the last 14 days (`DAILY_CHART_DAYS`). **Streak** = consecutive days with any study activity (study time, a quiz attempt or a section read). It still counts up to yesterday until today ends. **Total time** = learning (`elapsedSeconds` of every topic) + review time.
+    - **Pace** (`computePace`): a steady pace from the day the account was created (`User.createdAt` in Debrecen) to the end of `PACE_TARGET_DATE` (2026-12-31). At the start of plan day *i* of *n*, `floor(total × i / n)` topics should be learnt: fewer is "behind" (with how many). `todayGoal` = `ceil(total × (i+1) / n)` − learnt. After Dec 31 every topic is expected. "Learnt" counts LEARNT and MASTERED. The card shows topics to go and the topics per day needed.
+    - **Today panel**: overdue and due-today reviews (from `getReviewQueue`, Start/Continue links), or the next upcoming review. **Suggestions** (`suggestNextTopics`): topics in progress first, then not started, in topic order, 2–3 of them (`todayGoal` clamped to 2..3).
+    - **Loaders** (`lib/stats-queries.ts`): `getDashboard(userId, now)`, `getStats(userId, now)` (every query filtered by `userId`), and `getUserProgressSummaries(now)` for the admin list (learnt count and learning + review time per user, running timers included; only called after `requireAdmin()`).
+    - **UI**: `components/dashboard/` (`ProgressRing` is an SVG `role="meter"`) and `components/stats/`. Charts are Recharts client components (`stats-charts.tsx`) in theme colours: stacked bars for daily and per-topic time (with a "Show as a table" fallback), and a scatter of quiz scores with the 80% line plus a table of the latest 10 attempts. Each chart has an empty state, and `/stats` shows a page empty state until there is any time or attempt. Dashboard and stats load behind `<Suspense>` with skeletons. Grids use `grid-cols-1` on mobile, because an implicit column grows with nowrap text (checked: no horizontal overflow at 390 px). The quiz shows its keyboard shortcuts (1–n choose, Enter check/next) on sm+ screens. Recharts adds about 144 kB to `/stats` only.
+    - **Streaming vs. actions (extends the M2 note).** With the admin list inside `<Suspense>`, "Create user" (an action calling `revalidatePath`) never committed in a production build (0/15). The page therefore loads its data up front again (15/15 after the change). The dev clock's `router.refresh()` had the same problem on streamed pages: it already failed 2/3 on M7's `/reviews` and always on the new dashboard. The control now does a full `window.location.reload()` after setting the cookie. **Rule: a page whose own forms call revalidating actions shouldn't stream its data behind `<Suspense>`.** Read-only pages (dashboard, stats, topics, reviews) can.
+    - Verified against `npm run build && next start` (with `DEV_NOW_ENABLED=true`) and real Postgres in headless Chrome, with a temporary admin and student and a temporary 5-question bank (all removed afterwards). Before studying, the dashboard showed 0/22, "On track" and topic 1 suggested, and /stats showed its empty state. After start → read → quiz 5/5 → notes, the topic was Learnt. The dashboard then showed the ring at 1/22, total and today's time, a 1-day streak, the next review on 21 Dec, Informatics 1/12, and topic 2 suggested. /stats drew three charts and listed the attempt. +3 days on the dev clock → the review was due in the Today panel and the streak was 0. The admin list showed "1/22 learnt · < 1 min studied" for the student. In the DB the student's intervals summed exactly to `activeSeconds`.
 
 - [ ] **M9 — Content batch 1 (topics 1–5)**: lessons and quiz banks (~35 questions each, minimum 30) for Databases ×3, Least squares/interpolation, Non-linear equations
 - [ ] **M10 — Content batch 2 (topics 6–11)**: Hypothesis testing, Regression and time series, Security concepts, Cryptography, Procedural programming, OOP

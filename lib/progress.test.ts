@@ -6,6 +6,7 @@ import {
   INITIAL_TIMER_STATE,
   TIMER_STALE_AFTER_SECONDS,
   allStepsDone,
+  bankedInterval,
   completeTopic,
   completedStepCount,
   elapsedSeconds,
@@ -354,5 +355,41 @@ describe("the Learnt rule", () => {
     expect(isStatusBehind("LEARNT", "LEARNT")).toBe(false);
     expect(isStatusBehind("LEARNT", "IN_PROGRESS")).toBe(false);
     expect(isStatusBehind("LEARNT", "MASTERED")).toBe(true);
+  });
+});
+
+describe("bankedInterval", () => {
+  const t0 = new Date("2026-12-18T10:00:00Z");
+  const running = {
+    ...INITIAL_TIMER_STATE,
+    status: "IN_PROGRESS" as const,
+    startedAt: t0,
+    activeSeconds: 300,
+    timerRunningSince: t0,
+    timerLastSeenAt: t0,
+  };
+
+  it("is the run that a pause banked: its start and the seconds it added", () => {
+    const later = new Date("2026-12-18T10:02:00Z");
+    expect(bankedInterval(running, pauseTimer(running, later, { manual: true }))).toEqual({ startedAt: t0, seconds: 120 });
+  });
+
+  it("covers a stale run banked by a resume and the run stopped by Learnt", () => {
+    const muchLater = new Date("2026-12-18T12:00:00Z");
+    // Only counted up to the heartbeat cutoff.
+    expect(bankedInterval(running, resumeTimer(running, muchLater, { manual: false }))).toEqual({
+      startedAt: t0,
+      seconds: TIMER_STALE_AFTER_SECONDS,
+    });
+    const soon = new Date("2026-12-18T10:01:00Z");
+    expect(bankedInterval(running, completeTopic(running, soon))).toEqual({ startedAt: t0, seconds: 60 });
+  });
+
+  it("is null when nothing was banked", () => {
+    const soon = new Date("2026-12-18T10:01:00Z");
+    expect(bankedInterval(running, heartbeatTimer(running, soon))).toBeNull();
+    expect(bankedInterval(INITIAL_TIMER_STATE, startLearning(INITIAL_TIMER_STATE, soon))).toBeNull();
+    // An immediate pause adds 0 seconds.
+    expect(bankedInterval(running, pauseTimer(running, t0, { manual: true }))).toBeNull();
   });
 });

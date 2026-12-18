@@ -61,13 +61,14 @@ model Topic {
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
 
-  sections     LessonSection[]
-  questions    Question[]
-  progress     TopicProgress[]
-  quizAttempts QuizAttempt[]
-  quizSessions QuizSession[]
-  notes        Note[]
-  reviews      Review[]
+  sections       LessonSection[]
+  questions      Question[]
+  progress       TopicProgress[]
+  quizAttempts   QuizAttempt[]
+  quizSessions   QuizSession[]
+  notes          Note[]
+  reviews        Review[]
+  studyIntervals StudyInterval[]
 }
 
 model LessonSection {
@@ -126,13 +127,14 @@ model User {
   emailVerified DateTime?
   image         String?
 
-  sessions     Session[]
-  sectionReads SectionRead[]
-  progress     TopicProgress[]
-  quizAttempts QuizAttempt[]
-  quizSessions QuizSession[]
-  notes        Note[]
-  reviews      Review[]
+  sessions       Session[]
+  sectionReads   SectionRead[]
+  progress       TopicProgress[]
+  quizAttempts   QuizAttempt[]
+  quizSessions   QuizSession[]
+  notes          Note[]
+  reviews        Review[]
+  studyIntervals StudyInterval[]
 }
 
 model Session {
@@ -197,6 +199,24 @@ model TopicProgress {
   topic Topic @relation(fields: [topicId], references: [id], onDelete: Cascade)
 
   @@unique([userId, topicId])
+  @@index([topicId])
+}
+
+// One banked run of a topic's study timer: when it started and how many
+// seconds were counted. Written in the same write that adds `seconds` to
+// TopicProgress.activeSeconds, so per (user, topic) the intervals add up to
+// activeSeconds. Used for the daily study-time chart and the streak (M8).
+model StudyInterval {
+  id        String   @id @default(cuid())
+  userId    String
+  topicId   String
+  startedAt DateTime
+  seconds   Int
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic Topic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@index([userId, startedAt])
   @@index([topicId])
 }
 
