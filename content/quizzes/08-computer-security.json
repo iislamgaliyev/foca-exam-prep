@@ -1,0 +1,670 @@
+{
+  "topic": 8,
+  "questions": [
+    {
+      "id": "t8-01",
+      "type": "SINGLE",
+      "prompt": "Which three objectives form the core of the NIST definition of computer security?",
+      "options": [
+        "Authentication, authorisation, accounting",
+        "Confidentiality, integrity, availability",
+        "Privacy, possession, utility",
+        "Prevention, detection, correction"
+      ],
+      "answer": 1,
+      "explanation": "NIST SP 800-12 defines computer security as protecting an information system to preserve the confidentiality, integrity and availability (CIA) of its resources. AAA is an access-control concept, possession and utility come from the Parkerian hexad, and prevention/detection/correction are control functions.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-02",
+      "type": "SINGLE",
+      "prompt": "A student breaks into the university database and changes his exam grade from 2 to 5. Which security objective is primarily violated?",
+      "options": [
+        "Confidentiality",
+        "Availability",
+        "Integrity",
+        "Non-repudiation"
+      ],
+      "answer": 2,
+      "explanation": "Integrity means data is modified only in authorised ways. Changing a grade is an unauthorised modification. Nothing is necessarily disclosed (confidentiality) and the system remains usable (availability).",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-03",
+      "type": "SINGLE",
+      "prompt": "A web server is flooded with requests from thousands of compromised machines and stops answering legitimate customers. Which objective is attacked?",
+      "options": [
+        "Availability",
+        "Integrity",
+        "Confidentiality",
+        "Authenticity"
+      ],
+      "answer": 0,
+      "explanation": "This is a distributed denial-of-service (DDoS) attack. Its goal is to deny timely and reliable access to authorised users, i.e. to violate availability. No data has to be read or changed.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-04",
+      "type": "SINGLE",
+      "prompt": "Which statement best describes a **vulnerability**?",
+      "options": [
+        "Any circumstance with the potential to cause harm to an asset",
+        "The expected annual monetary loss from an event",
+        "A measure that reduces risk",
+        "A weakness in a system, procedure or control that could be exploited"
+      ],
+      "answer": 3,
+      "explanation": "A vulnerability is a weakness, such as an unpatched server or an unlocked door. The potential to cause harm describes a threat, a measure that reduces risk is a control, and the expected annual loss is the ALE.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-05",
+      "type": "TRUE_FALSE",
+      "prompt": "In computer security, a flood that destroys a basement server room is a threat even though nobody intended it.",
+      "answer": true,
+      "explanation": "Threats include any circumstance with the potential to cause harm, whether intentional (attacks) or not (natural disasters, accidents, errors). Only deliberate threats are called attacks.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-06",
+      "type": "TRUE_FALSE",
+      "prompt": "The aim of security management is to reduce risk to zero, whatever the cost.",
+      "answer": false,
+      "explanation": "Risk can never be eliminated completely. Security reduces risk to an acceptable level at a reasonable cost; the remaining residual risk is consciously accepted by management.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-07",
+      "type": "SINGLE",
+      "prompt": "Which property ensures that a sender cannot later deny having sent a message?",
+      "options": [
+        "Availability",
+        "Non-repudiation",
+        "Confidentiality",
+        "Utility"
+      ],
+      "answer": 1,
+      "explanation": "Non-repudiation (part of accountability) provides proof of origin or delivery, usually through digital signatures and audit logs, so the sender cannot plausibly deny the action.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-08",
+      "type": "MULTI",
+      "prompt": "Which mechanisms provide **integrity** protection for data? Select all that apply.",
+      "options": [
+        "Cryptographic hash functions",
+        "Digital signatures",
+        "Message authentication codes (MAC)",
+        "An uninterruptible power supply",
+        "Network sniffing"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Hashes, MACs and digital signatures all detect unauthorised changes to data. A UPS protects availability (power), and sniffing is an attack against confidentiality, not a control.",
+      "difficulty": 2
+    },
+    {
+      "id": "t8-09",
+      "type": "SINGLE",
+      "prompt": "Which security objective is added by the Parkerian hexad to cover a stolen but fully encrypted backup tape (nothing is disclosed, but control over the data is lost)?",
+      "options": [
+        "Possession (control)",
+        "Utility",
+        "Authenticity",
+        "Availability"
+      ],
+      "answer": 0,
+      "explanation": "Parker's hexad adds possession, authenticity and utility to CIA. Possession covers losing control of data even when no disclosure happens, such as a stolen encrypted tape. Utility covers data that exists but is unusable, e.g. encrypted with a lost key.",
+      "difficulty": 3
+    },
+    {
+      "id": "t8-10",
+      "type": "SINGLE",
+      "prompt": "A company installs badge readers on the server room door. How is this control classified by **type** and **function**?",
+      "options": [
+        "Technical, detective",
+        "Administrative, deterrent",
+        "Physical, preventive",
+        "Physical, corrective"
+      ],
+      "answer": 2,
+      "explanation": "Badge readers are a physical access control and their main job is to stop unauthorised people from entering, so they are preventive. (Their entry logs can also support detection, but prevention is the main function.)",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-11",
+      "type": "SINGLE",
+      "prompt": "A security officer reviews the firewall logs every Monday to look for suspicious activity. This is mainly a(n) ... control.",
+      "options": [
+        "Preventive",
+        "Detective",
+        "Recovery",
+        "Deterrent"
+      ],
+      "answer": 1,
+      "explanation": "Log review identifies incidents after they have started or happened, so its function is detective. It is an administrative (procedural) control by type. It does not stop the attack itself.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-12",
+      "type": "SINGLE",
+      "prompt": "A three-person company cannot separate payment entry from payment approval, so the owner reviews every bank statement monthly instead. What kind of control is the owner's review?",
+      "options": [
+        "Deterrent",
+        "Recovery",
+        "Directive",
+        "Compensating"
+      ],
+      "answer": 3,
+      "explanation": "A compensating control is an alternative used when the primary control (here separation of duties) is not feasible. The owner's review provides a similar level of protection by other means.",
+      "difficulty": 2
+    },
+    {
+      "id": "t8-13",
+      "type": "MULTI",
+      "prompt": "Which of the following are **administrative** controls? Select all that apply.",
+      "options": [
+        "Security awareness training",
+        "Background checks before hiring",
+        "An intrusion prevention system",
+        "A written incident response plan",
+        "A mantrap at the building entrance"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Administrative (managerial) controls are policies, procedures and people-management measures: training, screening and plans. An IPS is a technical control and a mantrap is a physical control.",
+      "difficulty": 2
+    },
+    {
+      "id": "t8-14",
+      "type": "TRUE_FALSE",
+      "prompt": "Restoring a file server from last night's backup after a ransomware attack is an example of a recovery control.",
+      "answer": true,
+      "explanation": "Recovery controls restore systems and data to normal operation after an incident. Backups and the restore procedure are the classic example; a hot site failover is another.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-15",
+      "type": "SINGLE",
+      "prompt": "Why are gas-based fire suppression systems (e.g. inert gas) generally preferred over ordinary water sprinklers in server rooms?",
+      "options": [
+        "Water damages the electronic equipment it is meant to protect",
+        "Gas systems are always cheaper to install",
+        "Gas systems also protect against power surges",
+        "Building codes forbid sprinklers in all IT rooms"
+      ],
+      "answer": 0,
+      "explanation": "Water can destroy servers and cause short circuits, so data centres prefer clean-agent gas systems or pre-action sprinklers. Gas systems are usually more expensive, do nothing against power surges, and building codes do not ban sprinklers in general.",
+      "difficulty": 2
+    },
+    {
+      "id": "t8-16",
+      "type": "SINGLE",
+      "prompt": "What is the main purpose of a UPS in a server room?",
+      "options": [
+        "To supply power for several days during a long blackout",
+        "To bridge short power outages and allow a clean shutdown or the start of a generator",
+        "To cool the servers when the air conditioning fails",
+        "To detect intruders in the room"
+      ],
+      "answer": 1,
+      "explanation": "A UPS (uninterruptible power supply) uses batteries to bridge minutes of outage and to smooth voltage problems. For long outages a generator is needed; the UPS covers the gap until it starts.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-17",
+      "type": "SINGLE",
+      "prompt": "A company needs to resume operations at an alternative location within a few hours, and already has hardware and network there, but data must first be restored from backups. Which type of backup site is this?",
+      "options": [
+        "Hot site",
+        "Cold site",
+        "Warm site",
+        "Mirrored site"
+      ],
+      "answer": 2,
+      "explanation": "A warm site has hardware and connectivity in place but not current data, so systems must be restored and configured, which takes hours to days. A hot site has current data and runs immediately; a cold site has only space, power and cooling; a mirrored site runs in parallel.",
+      "difficulty": 2
+    },
+    {
+      "id": "t8-18",
+      "type": "TRUE_FALSE",
+      "prompt": "A cold site is the most expensive backup site option, but it allows recovery within minutes.",
+      "answer": false,
+      "explanation": "It is the opposite: a cold site only provides space, power, cooling and cabling, so it is the cheapest option but recovery takes days to weeks. The hot site is the expensive, fast option.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-19",
+      "type": "SINGLE",
+      "prompt": "An attacker calls an employee, pretends to be from the IT help desk and asks for her password to \"fix a mailbox problem\". Which social engineering technique is this?",
+      "options": [
+        "Baiting",
+        "Tailgating",
+        "Dumpster diving",
+        "Pretexting (vishing)"
+      ],
+      "answer": 3,
+      "explanation": "The attacker invents a believable scenario (pretext) and uses the phone, which is vishing. Baiting uses enticing items such as infected USB sticks, tailgating is following someone through a secured door, and dumpster diving searches the rubbish.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-20",
+      "type": "SINGLE",
+      "prompt": "Infected USB sticks labelled \"Salaries 2026\" are left in the company car park. Which technique is this?",
+      "options": [
+        "Baiting",
+        "Whaling",
+        "Quid pro quo",
+        "Shoulder surfing"
+      ],
+      "answer": 0,
+      "explanation": "Baiting uses a tempting physical or digital item to make the victim take an action, here plugging in the USB stick. Whaling targets executives by e-mail, quid pro quo offers a service in exchange, and shoulder surfing is watching someone type.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-21",
+      "type": "SINGLE",
+      "prompt": "What distinguishes **spear phishing** from ordinary phishing?",
+      "options": [
+        "It is carried out by telephone",
+        "It always contains a virus attachment",
+        "It is targeted at a specific person or group using personal details",
+        "It only targets mobile phones through SMS"
+      ],
+      "answer": 2,
+      "explanation": "Spear phishing is personalised for specific victims, which makes it more convincing. Phone-based phishing is vishing, SMS-based phishing is smishing, and phishing does not always carry malware: many attacks just steal credentials through a fake site.",
+      "difficulty": 2
+    },
+    {
+      "id": "t8-22",
+      "type": "MULTI",
+      "prompt": "Which controls mainly reduce the risk of **fraud by a single insider**? Select all that apply.",
+      "options": [
+        "Separation of duties",
+        "Mandatory vacation",
+        "Job rotation",
+        "Full-disk encryption",
+        "Anomaly-based IDS on the internet link"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Separation of duties forces collusion, while mandatory vacation and job rotation put another person in the role, which tends to reveal ongoing fraud. Disk encryption protects lost devices, and an IDS on the internet link targets external network attacks.",
+      "difficulty": 2
+    },
+    {
+      "id": "t8-23",
+      "type": "SINGLE",
+      "prompt": "A marketing intern can read the HR department's salary folder. Which principle is violated?",
+      "options": [
+        "Defence in depth",
+        "Least privilege",
+        "Non-repudiation",
+        "Job rotation"
+      ],
+      "answer": 1,
+      "explanation": "Least privilege says each user should have only the access needed for their job. An intern in marketing does not need HR salary data, so these permissions should be removed and access reviews done regularly.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-24",
+      "type": "TRUE_FALSE",
+      "prompt": "Separation of duties makes fraud impossible, even if two employees cooperate.",
+      "answer": false,
+      "explanation": "Separation of duties means one person alone cannot complete a fraudulent process, but it can be defeated by collusion between two or more people. Job rotation, mandatory vacation and audits help detect collusion.",
+      "difficulty": 2
+    },
+    {
+      "id": "t8-25",
+      "type": "SINGLE",
+      "prompt": "Which malware type spreads **by itself across a network** by exploiting vulnerabilities, without needing a host file or any user action?",
+      "options": [
+        "Virus",
+        "Trojan horse",
+        "Worm",
+        "Logic bomb"
+      ],
+      "answer": 2,
+      "explanation": "A worm is self-propagating: it copies itself to other machines through the network. A virus needs a host file and a user to run it, a trojan relies on the user installing disguised software, and a logic bomb waits for a trigger inside existing code.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-26",
+      "type": "SINGLE",
+      "prompt": "A user installs a free \"PDF converter\" that works as advertised but also secretly opens a remote-access backdoor. The program does not copy itself anywhere. What is it?",
+      "options": [
+        "Worm",
+        "Rootkit only",
+        "Ransomware",
+        "Trojan horse"
+      ],
+      "answer": 3,
+      "explanation": "A trojan horse is malware disguised as legitimate, useful software that the user installs voluntarily. It does not self-replicate, unlike viruses and worms. Hiding its presence in the OS would be rootkit behaviour, and it does not encrypt data for ransom.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-27",
+      "type": "SINGLE",
+      "prompt": "Which type of malware is designed mainly to **hide** the presence of an attacker and other malicious processes by modifying the operating system?",
+      "options": [
+        "Rootkit",
+        "Adware",
+        "Worm",
+        "Keylogger"
+      ],
+      "answer": 0,
+      "explanation": "A rootkit is installed with administrator (root) privileges and modifies the OS or firmware to conceal files, processes and network connections. That makes it very hard to detect; often the only safe fix is to reinstall the system.",
+      "difficulty": 2
+    },
+    {
+      "id": "t8-28",
+      "type": "MULTI",
+      "prompt": "Which statements about **botnets** are correct? Select all that apply.",
+      "options": [
+        "Infected machines are controlled remotely through a command-and-control server",
+        "They are often used to launch DDoS attacks and send spam",
+        "A botnet requires the owners of the infected PCs to cooperate knowingly",
+        "They can be used for credential stuffing"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "A botnet is a network of compromised zombie machines controlled through C&C by a bot herder and used for DDoS, spam, credential stuffing and more. The owners usually have no idea their machines are infected.",
+      "difficulty": 2
+    },
+    {
+      "id": "t8-29",
+      "type": "SINGLE",
+      "prompt": "A login query is built as `\"SELECT * FROM users WHERE name = '\" + input + \"'\"`. What is the most effective primary defence against SQL injection here?",
+      "options": [
+        "Encrypting the network connection with TLS",
+        "Using a parameterised query (prepared statement)",
+        "Hiding error messages from users",
+        "Installing antivirus on the database server"
+      ],
+      "answer": 1,
+      "explanation": "Parameterised queries send user input separately from the SQL code, so input can never change the query's structure. TLS protects data in transit but not against malicious input, hiding errors only makes exploitation harder, and antivirus does not inspect SQL logic.",
+      "difficulty": 2
+    },
+    {
+      "id": "t8-30",
+      "type": "SINGLE",
+      "prompt": "An attacker posts a comment containing a `<script>` tag on a forum; the script runs in the browser of every user who views the comment and steals their session cookie. What attack is this?",
+      "options": [
+        "SQL injection",
+        "Buffer overflow",
+        "Stored cross-site scripting (XSS)",
+        "Replay attack"
+      ],
+      "answer": 2,
+      "explanation": "Cross-site scripting injects script into pages that other users view; when it is saved on the server (in a comment) it is stored XSS. SQL injection targets the database, a buffer overflow targets memory in a program, and a replay attack resends captured messages.",
+      "difficulty": 2
+    },
+    {
+      "id": "t8-31",
+      "type": "TRUE_FALSE",
+      "prompt": "An IDS (intrusion detection system) automatically blocks malicious traffic, while an IPS only raises alerts.",
+      "answer": false,
+      "explanation": "It is the other way round: an IDS monitors and alerts (detective control), while an IPS sits inline in the traffic path and can block attacks automatically (preventive control).",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-32",
+      "type": "SINGLE",
+      "prompt": "A **zero-day** exploit is best described as:",
+      "options": [
+        "An attack on a vulnerability for which no patch is yet available from the vendor",
+        "An attack that causes zero downtime",
+        "Malware that deletes itself after zero days",
+        "An exploit that has been publicly known for a long time"
+      ],
+      "answer": 0,
+      "explanation": "Zero-day means the vendor has had zero days to fix the flaw, because it is unknown to them or still unpatched. Signature-based tools cannot recognise it, so defence in depth, least privilege and behaviour-based detection matter.",
+      "difficulty": 2
+    },
+    {
+      "id": "t8-33",
+      "type": "SINGLE",
+      "prompt": "Which combination is genuine **multi-factor authentication**?",
+      "options": [
+        "A password and the answer to a security question",
+        "Two different passwords",
+        "A password and a one-time code from an authenticator app on the user's phone",
+        "A username and a password"
+      ],
+      "answer": 2,
+      "explanation": "MFA requires factors from at least two different categories. A password (something you know) plus a code from a phone app (something you have) qualifies. A password plus a security question, or two passwords, are both knowledge factors, and a username is only an identifier.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-34",
+      "type": "SINGLE",
+      "prompt": "In which access control model does the **system** decide access by comparing a subject's clearance with an object's classification label, so that users cannot change the permissions?",
+      "options": [
+        "Discretionary access control (DAC)",
+        "Role-based access control (RBAC)",
+        "Rule-based access control",
+        "Mandatory access control (MAC)"
+      ],
+      "answer": 3,
+      "explanation": "In MAC, the system enforces access using security labels (e.g. Secret, Top Secret) and users cannot override it; it is typical of military systems. In DAC the owner decides, in RBAC permissions come from job roles, and rule-based control applies global rules such as time limits.",
+      "difficulty": 2
+    },
+    {
+      "id": "t8-35",
+      "type": "SINGLE",
+      "prompt": "A hospital assigns permissions to \"Nurse\", \"Doctor\" and \"Billing clerk\" and then places each employee in one of these. Which model is this?",
+      "options": [
+        "Role-based access control (RBAC)",
+        "Discretionary access control (DAC)",
+        "Mandatory access control (MAC)",
+        "Attribute-based access control (ABAC)"
+      ],
+      "answer": 0,
+      "explanation": "RBAC assigns permissions to roles and users to roles, which makes administration easy and supports least privilege. DAC lets each owner decide, MAC uses labels and clearances, and ABAC evaluates attributes such as department, time and device.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-36",
+      "type": "TRUE_FALSE",
+      "prompt": "Under the 3-2-1 backup rule you keep at least three copies of data, on two different types of media, with one copy off-site.",
+      "answer": true,
+      "explanation": "That is exactly the 3-2-1 rule. Against ransomware many organisations add an offline or immutable copy, because online copies can be encrypted too.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-37",
+      "type": "SINGLE",
+      "prompt": "In the security policy hierarchy, which type of document is **not mandatory**?",
+      "options": [
+        "Policy",
+        "Standard",
+        "Guideline",
+        "Procedure"
+      ],
+      "answer": 2,
+      "explanation": "Guidelines are recommendations and best practices, so they are advisory. Policies (management intent), standards (specific requirements), baselines (minimum configurations) and procedures (step-by-step instructions) are mandatory.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-38",
+      "type": "SINGLE",
+      "prompt": "\"All laptops must use AES-256 full-disk encryption.\" In the policy hierarchy this statement is best classified as a:",
+      "options": [
+        "Policy",
+        "Standard",
+        "Guideline",
+        "Procedure"
+      ],
+      "answer": 1,
+      "explanation": "A standard makes the policy specific and measurable by naming mandatory technologies and settings. A policy states high-level intent without naming technologies, a procedure gives step-by-step instructions, and a guideline is optional advice.",
+      "difficulty": 2
+    },
+    {
+      "id": "t8-39",
+      "type": "SINGLE",
+      "prompt": "Which statement about **ISO/IEC 27001** is correct?",
+      "options": [
+        "It is a guideline that organisations cannot be certified against",
+        "It specifies requirements for an information security management system (ISMS) and can be certified",
+        "It defines the AES encryption algorithm",
+        "It is a US law on medical data privacy"
+      ],
+      "answer": 1,
+      "explanation": "ISO/IEC 27001 specifies ISMS requirements based on risk management and the PDCA cycle, and organisations can be certified by accredited auditors. ISO/IEC 27002 is the implementation guidance, AES is defined in FIPS 197, and the US medical privacy law is HIPAA.",
+      "difficulty": 2
+    },
+    {
+      "id": "t8-40",
+      "type": "SINGLE",
+      "prompt": "A company decides to buy cyber insurance to cover the financial losses from a possible data breach. Which risk treatment option is this?",
+      "options": [
+        "Risk avoidance",
+        "Risk acceptance",
+        "Risk mitigation",
+        "Risk transfer"
+      ],
+      "answer": 3,
+      "explanation": "Insurance shifts the financial impact to a third party, so it is risk transfer (sharing). The company remains responsible for protecting the data; avoidance would mean stopping the activity, mitigation means adding controls, and acceptance means doing nothing more by a documented decision.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-41",
+      "type": "MULTI",
+      "prompt": "Which of the following are valid **risk treatment** options? Select all that apply.",
+      "options": [
+        "Avoid",
+        "Mitigate",
+        "Transfer",
+        "Accept",
+        "Ignore"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "The four standard options are avoid, mitigate (reduce), transfer (share) and accept (retain). Ignoring a risk is not a treatment: acceptance must be an informed, documented management decision.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-42",
+      "type": "NUMERIC",
+      "prompt": "An asset is worth 200,000 EUR. A fire would destroy 40% of it. What is the **single loss expectancy (SLE)** in EUR?",
+      "answer": 80000,
+      "explanation": "SLE = AV × EF = 200,000 × 0.40 = 80,000 EUR. The SLE is the expected loss from one occurrence of the threat.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-43",
+      "type": "NUMERIC",
+      "prompt": "A threat has a single loss expectancy of 80,000 EUR and is expected to occur once every 10 years. What is the **annualised loss expectancy (ALE)** in EUR?",
+      "answer": 8000,
+      "explanation": "Once every 10 years means ARO = 1/10 = 0.1. ALE = SLE × ARO = 80,000 × 0.1 = 8,000 EUR per year.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-44",
+      "type": "NUMERIC",
+      "prompt": "A company owns laptops worth 1,500 EUR each. A stolen laptop is a total loss (EF = 100%), and on average 4 laptops are stolen per year. What is the ALE (EUR) for laptop theft?",
+      "answer": 6000,
+      "explanation": "SLE = 1,500 × 1.0 = 1,500 EUR. ARO = 4 per year. ALE = 1,500 × 4 = 6,000 EUR per year. Note that ARO can be greater than 1 because it is a yearly frequency, not a probability.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-45",
+      "type": "NUMERIC",
+      "prompt": "A risk has ALE = 6,250 EUR and SLE = 125,000 EUR. What is the **annualised rate of occurrence (ARO)**? Give it as a decimal.",
+      "answer": 0.05,
+      "explanation": "From ALE = SLE × ARO, ARO = ALE / SLE = 6,250 / 125,000 = 0.05, which means one occurrence every 20 years.",
+      "difficulty": 2,
+      "tolerance": 0.001
+    },
+    {
+      "id": "t8-46",
+      "type": "NUMERIC",
+      "prompt": "Without a control, ALE = 8,000 EUR. With the control, ALE = 2,000 EUR. The control costs 3,500 EUR per year. What is the annual **value of the control** in EUR (a negative number would mean it is not cost-effective)?",
+      "answer": 2500,
+      "explanation": "Value = ALE before − ALE after − annual cost = 8,000 − 2,000 − 3,500 = 2,500 EUR per year. It is positive, so the control is cost-effective.",
+      "difficulty": 2
+    },
+    {
+      "id": "t8-47",
+      "type": "NUMERIC",
+      "prompt": "An asset is worth 500,000 EUR and one incident is expected to cost 125,000 EUR. What is the **exposure factor** as a percentage?",
+      "answer": 25,
+      "explanation": "SLE = AV × EF, so EF = SLE / AV = 125,000 / 500,000 = 0.25 = 25%.",
+      "difficulty": 2,
+      "tolerance": 0.1
+    },
+    {
+      "id": "t8-48",
+      "type": "NUMERIC",
+      "prompt": "On a 1–5 qualitative scale, a risk has likelihood 4 and impact 5. Using risk score = likelihood × impact, what is its score?",
+      "answer": 20,
+      "explanation": "Risk score = 4 × 5 = 20 out of a maximum of 25. In most matrices this falls in the high band and should be treated first.",
+      "difficulty": 1
+    },
+    {
+      "id": "t8-49",
+      "type": "SINGLE",
+      "prompt": "What does the **recovery point objective (RPO)** specify?",
+      "options": [
+        "The maximum acceptable time to restore a system after a disruption",
+        "The maximum acceptable amount of data loss, measured as time back to the last usable copy",
+        "The absolute longest outage the business can survive",
+        "The location of the backup site"
+      ],
+      "answer": 1,
+      "explanation": "RPO is about data loss: if RPO = 1 hour, backups or replication must run at least hourly. The maximum time to restore is the RTO, and the absolute limit the business can survive is the MTD.",
+      "difficulty": 2
+    },
+    {
+      "id": "t8-50",
+      "type": "SINGLE",
+      "prompt": "What is the relationship between a business continuity plan (BCP) and a disaster recovery plan (DRP)?",
+      "options": [
+        "They are identical documents with different names",
+        "The BCP is part of the DRP and covers only IT",
+        "The DRP is the IT-focused part of the broader BCP",
+        "The DRP is written only after a disaster has happened"
+      ],
+      "answer": 2,
+      "explanation": "The BCP keeps critical business functions running (people, premises, suppliers, manual workarounds). The DRP is the IT part: restoring systems and data. Both are prepared and tested in advance.",
+      "difficulty": 2
+    },
+    {
+      "id": "t8-51",
+      "type": "SINGLE",
+      "prompt": "During a malware outbreak, the response team disconnects infected machines from the network and disables the compromised account. Which incident response phase is this?",
+      "options": [
+        "Containment",
+        "Eradication",
+        "Lessons learned",
+        "Preparation"
+      ],
+      "answer": 0,
+      "explanation": "Containment stops the incident from spreading and causing more damage. Eradication then removes the cause (malware, vulnerability), recovery restores systems, and lessons learned improves controls afterwards. Preparation happens before any incident.",
+      "difficulty": 2
+    },
+    {
+      "id": "t8-52",
+      "type": "TRUE_FALSE",
+      "prompt": "In incident response, evidence such as memory images and logs should be preserved before infected machines are wiped.",
+      "answer": true,
+      "explanation": "Wiping first destroys the evidence needed to understand the attack, to find other compromised systems and possibly to take legal action. Evidence is collected during containment and documented with a chain of custody.",
+      "difficulty": 2
+    }
+  ]
+}

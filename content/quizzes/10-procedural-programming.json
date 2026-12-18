@@ -1,0 +1,487 @@
+{
+  "topic": 10,
+  "questions": [
+    {
+      "id": "t10-01",
+      "type": "SINGLE",
+      "prompt": "According to the structured programming theorem (Böhm and Jacopini), which three control structures are enough to express any algorithm?",
+      "options": [
+        "Sequence, recursion and `goto`",
+        "Declaration, assignment and output",
+        "Sequence, selection and iteration",
+        "Selection, procedure call and exception handling"
+      ],
+      "answer": 2,
+      "explanation": "Böhm and Jacopini showed that sequence (one statement after another), selection (if/else) and iteration (loops) are sufficient. Each has one entry and one exit, so `goto` is not needed; subprograms and exceptions are useful but not required.",
+      "difficulty": 1
+    },
+    {
+      "id": "t10-02",
+      "type": "SINGLE",
+      "prompt": "What does **stepwise refinement** (top-down design) mean in procedural programming?",
+      "options": [
+        "Splitting the problem into sub-problems repeatedly until each piece is simple enough to code directly",
+        "Optimising the finished program step by step to make it faster",
+        "Writing the lowest-level functions first and combining them later",
+        "Compiling and testing the program after every single line"
+      ],
+      "answer": 0,
+      "explanation": "Stepwise refinement (Wirth) starts from the whole task and decomposes it level by level into smaller sub-tasks, which typically become procedures. Writing the low-level parts first is bottom-up design, the opposite approach.",
+      "difficulty": 1
+    },
+    {
+      "id": "t10-03",
+      "type": "MULTI",
+      "prompt": "Which of the following are **composite (structured)** data types? Select all that apply.",
+      "options": [
+        "array",
+        "enumeration",
+        "record (`struct`)",
+        "`char`",
+        "string"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Arrays, records (structs) and strings are built from other types. Enumerations and `char` are simple (scalar, ordinal) types: each value is one indivisible item.",
+      "difficulty": 1
+    },
+    {
+      "id": "t10-04",
+      "type": "TRUE_FALSE",
+      "prompt": "The C standard guarantees that an `int` occupies exactly 4 bytes.",
+      "answer": false,
+      "explanation": "Type sizes in C are implementation-defined. The standard only requires `int` to hold at least the range -32767..32767 (16 bits) and fixes the order char ≤ short ≤ int ≤ long. 4 bytes is merely the common case on today's machines.",
+      "difficulty": 1
+    },
+    {
+      "id": "t10-05",
+      "type": "NUMERIC",
+      "prompt": "What is the value of `d * 2` after this code runs?\n\n```c\nint a = 7;\ndouble d = a / 2;\n```",
+      "answer": 6,
+      "explanation": "`a / 2` divides two integers, so it is integer division: 7 / 2 = 3. Only then is 3 converted to the double 3.0 and stored in `d`. So `d * 2` = 6, not 7.",
+      "difficulty": 2
+    },
+    {
+      "id": "t10-06",
+      "type": "SINGLE",
+      "prompt": "A C function contains the declaration `static int calls = 0;`. What are the scope and the lifetime of `calls`?",
+      "options": [
+        "Global scope, lifetime of one function call",
+        "Local scope (only this function), lifetime of the whole program run",
+        "Local scope, lifetime of one function call",
+        "Global scope, lifetime of the whole program run"
+      ],
+      "answer": 1,
+      "explanation": "A static local variable is visible only inside its function (local scope), but its storage exists for the whole run, so it keeps its value between calls and is initialised only once.",
+      "difficulty": 2
+    },
+    {
+      "id": "t10-07",
+      "type": "SINGLE",
+      "prompt": "Given `#define SQUARE(a) a * a`, what is the value of `SQUARE(1 + 2)`?",
+      "options": [
+        "9",
+        "5",
+        "7",
+        "It is a compile error"
+      ],
+      "answer": 1,
+      "explanation": "A macro is plain text substitution: `SQUARE(1 + 2)` becomes `1 + 2 * 1 + 2`. With `*` before `+` that is 1 + 2 + 2 = 5. The safe form is `#define SQUARE(a) ((a) * (a))`.",
+      "difficulty": 2
+    },
+    {
+      "id": "t10-08",
+      "type": "NUMERIC",
+      "prompt": "What is the value of the C expression `2 + 3 * 4 - 6 / 4` (all operands are `int`)?",
+      "answer": 13,
+      "explanation": "`*` and `/` bind tighter than `+` and `-`: 3 * 4 = 12 and 6 / 4 = 1 (integer division). Then left to right: 2 + 12 - 1 = 13.",
+      "difficulty": 1
+    },
+    {
+      "id": "t10-09",
+      "type": "SINGLE",
+      "prompt": "In C99 and later, what are the values of `-7 / 2` and `-7 % 2`?",
+      "options": [
+        "-3 and -1",
+        "-4 and 1",
+        "-3 and 1",
+        "-4 and -1"
+      ],
+      "answer": 0,
+      "explanation": "C integer division truncates toward zero, so -3.5 becomes -3. The remainder satisfies (a / b) * b + a % b == a: (-3) * 2 + r = -7 gives r = -1, so `%` takes the sign of the dividend. (Python's `//` would give -4 and `%` 1.)",
+      "difficulty": 2
+    },
+    {
+      "id": "t10-10",
+      "type": "SINGLE",
+      "prompt": "With `int x = 6;`, how does C evaluate `x & 1 == 0`?",
+      "options": [
+        "As `(x & 1) == 0`, giving 1",
+        "As `(x & 1) == 0`, giving 0",
+        "It is a compile error because `&` needs parentheses",
+        "As `x & (1 == 0)`, giving 0"
+      ],
+      "answer": 3,
+      "explanation": "`==` has higher precedence than bitwise `&`. So the expression is `x & (1 == 0)` = `6 & 0` = 0. To test whether x is even, write `(x & 1) == 0`, which gives 1.",
+      "difficulty": 3
+    },
+    {
+      "id": "t10-11",
+      "type": "SINGLE",
+      "prompt": "What does this C code print?\n\n```c\nint x = 3, y = 0;\nif (x > 2 || ++y) x++;\nprintf(\"%d %d\\n\", x, y);\n```",
+      "options": [
+        "4 0",
+        "4 1",
+        "3 1",
+        "3 0"
+      ],
+      "answer": 0,
+      "explanation": "`||` short-circuits: `x > 2` is already true, so `++y` is never evaluated and y stays 0. The condition is true, so `x++` makes x = 4. Output: `4 0`.",
+      "difficulty": 2
+    },
+    {
+      "id": "t10-12",
+      "type": "TRUE_FALSE",
+      "prompt": "In C, the expression `3 > 2 > 1` evaluates to 1 (true).",
+      "answer": false,
+      "explanation": "Relational operators are left-associative: `(3 > 2) > 1` is `1 > 1`, which is 0. C does not chain comparisons like mathematics; write `3 > 2 && 2 > 1`.",
+      "difficulty": 2
+    },
+    {
+      "id": "t10-13",
+      "type": "TRUE_FALSE",
+      "prompt": "In C, `a = b = 5;` sets both `a` and `b` to 5, because assignment is right-associative.",
+      "answer": true,
+      "explanation": "Assignment groups from right to left: `a = (b = 5)`. The inner assignment stores 5 in b and its value is 5, which is then assigned to a.",
+      "difficulty": 1
+    },
+    {
+      "id": "t10-14",
+      "type": "SINGLE",
+      "prompt": "What does this C code print?\n\n```c\nint x = -5, y = -1;\nif (x > 0)\n    if (y > 0)\n        printf(\"A\");\nelse\n    printf(\"B\");\n```",
+      "options": [
+        "B",
+        "A",
+        "Nothing",
+        "AB"
+      ],
+      "answer": 2,
+      "explanation": "Dangling else: the `else` belongs to the nearest unmatched `if`, the inner `if (y > 0)`, whatever the indentation says. Since `x > 0` is false, the whole inner if/else is skipped and nothing is printed.",
+      "difficulty": 3
+    },
+    {
+      "id": "t10-15",
+      "type": "NUMERIC",
+      "prompt": "What does `sw(2)` return?\n\n```c\nint sw(int n) {\n    int r = 0;\n    switch (n) {\n        case 0: r += 1;\n        case 1: r += 10; break;\n        case 2: r += 100;\n        default: r += 1000;\n    }\n    return r;\n}\n```",
+      "answer": 1100,
+      "explanation": "Control jumps to `case 2` and adds 100. There is no `break`, so execution falls through into `default` and adds 1000. Result 1100.",
+      "difficulty": 2
+    },
+    {
+      "id": "t10-16",
+      "type": "NUMERIC",
+      "prompt": "How many times does the body of this loop run?\n\n```c\nint count = 0;\nfor (int i = 0; i < 20; i += 3)\n    count++;\n```",
+      "answer": 7,
+      "explanation": "i takes the values 0, 3, 6, 9, 12, 15, 18; the next value 21 fails `i < 20`. That is 7 iterations (= ceiling of 20 / 3).",
+      "difficulty": 1
+    },
+    {
+      "id": "t10-17",
+      "type": "NUMERIC",
+      "prompt": "What is the value of `steps` after this code runs?\n\n```c\nint n = 1000, steps = 0;\nwhile (n > 1) {\n    n /= 2;\n    steps++;\n}\n```",
+      "answer": 9,
+      "explanation": "Integer halving: 1000 → 500 → 250 → 125 → 62 → 31 → 15 → 7 → 3 → 1. That is 9 divisions, after which `1 > 1` is false.",
+      "difficulty": 2
+    },
+    {
+      "id": "t10-18",
+      "type": "NUMERIC",
+      "prompt": "What is the value of `m` after this code runs?\n\n```c\nint m = 0;\ndo {\n    m += 3;\n} while (m < 10);\n```",
+      "answer": 12,
+      "explanation": "The post-test loop runs with m = 3, 6, 9 (each < 10, so continue) and then 12, where `12 < 10` is false and the loop stops. m = 12.",
+      "difficulty": 1
+    },
+    {
+      "id": "t10-19",
+      "type": "NUMERIC",
+      "prompt": "What is the value of `s` after this loop?\n\n```c\nint s = 0;\nfor (int t = 1; t <= 10; t++) {\n    if (t % 3 == 0) continue;\n    if (t == 8) break;\n    s += t;\n}\n```",
+      "answer": 19,
+      "explanation": "t = 1, 2 are added; 3 is skipped by `continue`; 4, 5 are added; 6 is skipped; 7 is added; at t = 8 the loop breaks. s = 1 + 2 + 4 + 5 + 7 = 19.",
+      "difficulty": 2
+    },
+    {
+      "id": "t10-20",
+      "type": "TRUE_FALSE",
+      "prompt": "Pascal's `repeat ... until cond` loop keeps repeating while `cond` is true.",
+      "answer": false,
+      "explanation": "`repeat ... until` stops when the condition becomes true; it repeats while the condition is false. C's `do ... while (cond)` is the opposite: it repeats while the condition is true.",
+      "difficulty": 2
+    },
+    {
+      "id": "t10-21",
+      "type": "SINGLE",
+      "prompt": "What does this C code print?\n\n```c\nint i;\nfor (i = 0; i < 5; i++);\n    printf(\"%d\\n\", i);\n```",
+      "options": [
+        "0 1 2 3 4 (one per line)",
+        "5",
+        "0 1 2 3 4 5 (one per line)",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanation": "The semicolon right after the `for` header is an empty loop body. The loop just counts i up to 5, then the `printf` (despite its indentation) runs once, printing 5.",
+      "difficulty": 2
+    },
+    {
+      "id": "t10-22",
+      "type": "SINGLE",
+      "prompt": "Which statement correctly describes the difference between a function and a procedure?",
+      "options": [
+        "A procedure can have parameters but a function cannot",
+        "A function is always recursive; a procedure never is",
+        "A function returns a value and can be used in an expression; a procedure performs an action and returns no value",
+        "In C, procedures are declared with the keyword `procedure`"
+      ],
+      "answer": 2,
+      "explanation": "Functions compute a value (`y = square(x) + 1`); procedures are called as statements for their effect. Pascal has separate `function` and `procedure` keywords; in C a procedure is a function with return type `void`.",
+      "difficulty": 1
+    },
+    {
+      "id": "t10-23",
+      "type": "SINGLE",
+      "prompt": "In the call `double avg = average(grades, 4);`, what are `grades` and `4`?",
+      "options": [
+        "Actual parameters (arguments)",
+        "Formal parameters",
+        "Local variables of `average`",
+        "Return values"
+      ],
+      "answer": 0,
+      "explanation": "Actual parameters are the expressions supplied at the call. Formal parameters are the names in the function's definition (for example `int a[], int n`), which receive the actual values.",
+      "difficulty": 1
+    },
+    {
+      "id": "t10-24",
+      "type": "NUMERIC",
+      "prompt": "What does `g(20)` return?\n\n```c\nint g(int n) {\n    if (n <= 1) return 1;\n    return n + g(n / 2);\n}\n```",
+      "answer": 38,
+      "explanation": "g(20) = 20 + g(10) = 20 + 10 + g(5) = 30 + 5 + g(2) = 35 + 2 + g(1) = 37 + 1 = 38. Note the integer divisions 5 / 2 = 2 and 2 / 2 = 1.",
+      "difficulty": 2
+    },
+    {
+      "id": "t10-25",
+      "type": "NUMERIC",
+      "prompt": "How many times in total is `fib` called (including the first call) when evaluating `fib(5)`?\n\n```c\nint fib(int n) {\n    if (n < 2) return n;\n    return fib(n - 1) + fib(n - 2);\n}\n```",
+      "answer": 15,
+      "explanation": "Let C(n) be the number of calls: C(0) = C(1) = 1 and C(n) = 1 + C(n-1) + C(n-2). So C(2) = 3, C(3) = 5, C(4) = 9, C(5) = 1 + 9 + 5 = 15. Naive recursion repeats work and grows exponentially.",
+      "difficulty": 3
+    },
+    {
+      "id": "t10-26",
+      "type": "SINGLE",
+      "prompt": "What does `f(3)` print?\n\n```c\nvoid f(int n) {\n    if (n == 0) return;\n    printf(\"%d \", n);\n    f(n - 1);\n    printf(\"%d \", n);\n}\n```",
+      "options": [
+        "3 2 1",
+        "1 2 3 3 2 1",
+        "3 2 1 1 2 3",
+        "3 2 1 0 0 1 2 3"
+      ],
+      "answer": 2,
+      "explanation": "The first `printf` runs on the way down (3, 2, 1). f(0) returns without printing. The second `printf` runs as each call returns, in reverse order (1, 2, 3). Output: `3 2 1 1 2 3`.",
+      "difficulty": 2
+    },
+    {
+      "id": "t10-27",
+      "type": "SINGLE",
+      "prompt": "What does this C program print?\n\n```c\nvoid swap_wrong(int a, int b) { int t = a; a = b; b = t; }\nvoid swap(int *a, int *b) { int t = *a; *a = *b; *b = t; }\n\nint main(void) {\n    int x = 1, y = 2;\n    swap_wrong(x, y);\n    printf(\"%d %d\\n\", x, y);\n    swap(&x, &y);\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}\n```",
+      "options": [
+        "2 1, then 1 2",
+        "1 2, then 2 1",
+        "1 2, then 1 2",
+        "2 1, then 2 1"
+      ],
+      "answer": 1,
+      "explanation": "`swap_wrong` receives copies (pass by value), so main's x and y are unchanged: `1 2`. `swap` receives their addresses and swaps through the pointers, so the second line is `2 1`.",
+      "difficulty": 2
+    },
+    {
+      "id": "t10-28",
+      "type": "NUMERIC",
+      "prompt": "What is printed for `z`?\n\n```c\nvoid add2(int *x, int *y) { *x += 2; *y += 2; }\n\nint z = 5;\nadd2(&z, &z);\nprintf(\"%d\\n\", z);\n```",
+      "answer": 9,
+      "explanation": "Both pointers point to the same variable z (aliasing), so z is increased twice: 5 → 7 → 9. This is how pass by reference behaves with aliased arguments.",
+      "difficulty": 2
+    },
+    {
+      "id": "t10-29",
+      "type": "SINGLE",
+      "prompt": "Pseudocode: `procedure p(x, y) { x := x + 1; y := y + 1; }`, `a := 1`, call `p(a, a)`. If parameters are passed **by value-result** (copy-in, copy-out), what is `a` afterwards?",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "With value-result, x and y each receive a copy of 1, each becomes 2, and at return 2 is copied back to a (twice). So a = 2. By reference it would be 3 (both names alias a), and by value it would stay 1.",
+      "difficulty": 3
+    },
+    {
+      "id": "t10-30",
+      "type": "SINGLE",
+      "prompt": "Pseudocode with indexes from 1: `i := 1; a[1] := 10; a[2] := 20;` and `procedure q(x) { i := i + 1; x := x + 5; }`. After the call `q(a[i])` with **call by name**, what is the array?",
+      "options": [
+        "(10, 20)",
+        "(15, 20)",
+        "(15, 25)",
+        "(10, 25)"
+      ],
+      "answer": 3,
+      "explanation": "Call by name substitutes the expression `a[i]` and re-evaluates it at each use. When `x := x + 5` runs, i is already 2, so it updates a[2]: a = (10, 25). By reference the address of a[1] would be fixed at the call, giving (15, 20).",
+      "difficulty": 3
+    },
+    {
+      "id": "t10-31",
+      "type": "MULTI",
+      "prompt": "With which parameter passing methods can the called subprogram change the value of the caller's variable? Select all that apply.",
+      "options": [
+        "By value",
+        "By reference",
+        "By value-result",
+        "By result"
+      ],
+      "answer": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "By reference changes the caller's variable immediately through the alias; by value-result and by result copy the formal's final value back at return. By value only changes a local copy.",
+      "difficulty": 2
+    },
+    {
+      "id": "t10-32",
+      "type": "TRUE_FALSE",
+      "prompt": "In C, when an array is passed to a function, a copy of all its elements is made, so the function cannot modify the caller's array.",
+      "answer": false,
+      "explanation": "An array argument decays to a pointer to its first element. The function works on the caller's elements and can modify them (unless the parameter is declared `const`). Only the pointer itself is copied.",
+      "difficulty": 2
+    },
+    {
+      "id": "t10-33",
+      "type": "TRUE_FALSE",
+      "prompt": "In C, the order in which the arguments of `f(g(), h())` are evaluated is unspecified.",
+      "answer": true,
+      "explanation": "C leaves the evaluation order of function arguments unspecified, so either `g` or `h` may run first. Java and Python, by contrast, guarantee left-to-right evaluation.",
+      "difficulty": 2
+    },
+    {
+      "id": "t10-34",
+      "type": "SINGLE",
+      "prompt": "What happens when you open an **existing** file with `fopen(\"data.txt\", \"w\")`?",
+      "options": [
+        "The file is opened for reading only",
+        "The file is truncated to zero length and its old contents are lost",
+        "New data is added after the existing contents",
+        "`fopen` fails and returns `NULL` because the file exists"
+      ],
+      "answer": 1,
+      "explanation": "Mode \"w\" creates the file if it does not exist and truncates it if it does. To keep the contents and write at the end use \"a\"; to read use \"r\".",
+      "difficulty": 1
+    },
+    {
+      "id": "t10-35",
+      "type": "NUMERIC",
+      "prompt": "A file contains the three lines `1`, `2`, `3`. What does this code print?\n\n```c\nint x = 0, sum = 0;\nwhile (!feof(fp)) {\n    fscanf(fp, \"%d\", &x);\n    sum += x;\n}\nprintf(\"%d\\n\", sum);\n```",
+      "answer": 9,
+      "explanation": "`feof` becomes true only after a read has failed. After reading 3 the loop runs once more: `fscanf` fails, x keeps the value 3, and 3 is added again. Sum = 1 + 2 + 3 + 3 = 9. Loop on `fscanf(...) == 1` instead.",
+      "difficulty": 3
+    },
+    {
+      "id": "t10-36",
+      "type": "NUMERIC",
+      "prompt": "A binary file was written with `fwrite` from `int data[5] = {11, 22, 33, 44, 55};`. After `fseek(fp, 3 * sizeof(int), SEEK_SET);` and `fread(&value, sizeof(int), 1, fp);`, what is `value`?",
+      "answer": 44,
+      "explanation": "`fseek` moves to byte offset 3 * sizeof(int), which is the start of element index 3 (counting from 0). Reading one int there gives data[3] = 44. This is random (direct) access.",
+      "difficulty": 2
+    },
+    {
+      "id": "t10-37",
+      "type": "MULTI",
+      "prompt": "Which streams are opened automatically for every C program? Select all that apply.",
+      "options": [
+        "`stdout`",
+        "`stdlog`",
+        "`stdin`",
+        "`stderr`",
+        "`stdfile`"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "`<stdio.h>` provides `stdin` (keyboard by default), `stdout` (screen) and `stderr` (screen, used for error messages and not affected by redirecting stdout). `stdlog` and `stdfile` do not exist.",
+      "difficulty": 1
+    },
+    {
+      "id": "t10-38",
+      "type": "SINGLE",
+      "prompt": "What does this Python code print?\n\n```python\ndef f(x):\n    try:\n        print(\"start\")\n        r = 10 // x\n        print(\"result\", r)\n    except ZeroDivisionError:\n        print(\"division by zero\")\n    finally:\n        print(\"cleanup\")\n\nf(0)\n```",
+      "options": [
+        "start, result 0, cleanup",
+        "start, division by zero, cleanup",
+        "start, division by zero",
+        "division by zero, cleanup"
+      ],
+      "answer": 1,
+      "explanation": "`start` is printed, then `10 // 0` raises ZeroDivisionError, so the rest of the try block (`print(\"result\", r)`) is skipped. The matching except prints `division by zero`, and `finally` always runs, printing `cleanup`.",
+      "difficulty": 2
+    },
+    {
+      "id": "t10-39",
+      "type": "SINGLE",
+      "prompt": "An exception is raised inside function `c`, which was called by `b`, which was called by `a`. Only `a` has a matching handler. What happens?",
+      "options": [
+        "`c` and `b` are terminated; the exception propagates up the call stack and `a`'s handler runs",
+        "The program stops immediately, because `c` has no handler",
+        "Execution continues in `c` with the statement after the one that raised the exception",
+        "`b` resumes after its call to `c`, and then `a`'s handler runs"
+      ],
+      "answer": 0,
+      "explanation": "If a subprogram has no matching handler, it is terminated and the exception propagates to its caller (stack unwinding). The remaining statements of `c` and `b` never run; `a`'s handler runs, and `a` continues after its try statement.",
+      "difficulty": 2
+    },
+    {
+      "id": "t10-40",
+      "type": "TRUE_FALSE",
+      "prompt": "Standard C provides `try` / `catch` blocks for handling run-time errors.",
+      "answer": false,
+      "explanation": "C has no built-in exception mechanism. Errors are reported through return values (such as `NULL` or -1), the global `errno`, and messages printed with `perror`. `try`/`catch` belongs to C++, Java and C#.",
+      "difficulty": 1
+    },
+    {
+      "id": "t10-41",
+      "type": "TRUE_FALSE",
+      "prompt": "In Java and Python, a `finally` block runs even if the `try` block executes a `return` statement.",
+      "answer": true,
+      "explanation": "The `finally` block always runs when control leaves the try statement, whether normally, by an exception or by `return`. That is why it is used for cleanup such as closing files.",
+      "difficulty": 2
+    },
+    {
+      "id": "t10-42",
+      "type": "SINGLE",
+      "prompt": "Why is `if (p != NULL && p->value > 0)` safe in C even when `p` is `NULL`?",
+      "options": [
+        "`->` checks for null pointers automatically",
+        "The compiler reorders the conditions so the null test runs last",
+        "`&&` evaluates both operands in parallel",
+        "`&&` short-circuits: if the left operand is false, the right operand is not evaluated"
+      ],
+      "answer": 3,
+      "explanation": "`&&` evaluates its left operand first. If `p != NULL` is false, the result is already 0 and `p->value` is never evaluated, so the null pointer is never dereferenced. C does not reorder `&&` operands.",
+      "difficulty": 1
+    }
+  ]
+}

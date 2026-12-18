@@ -1,0 +1,538 @@
+{
+  "topic": 6,
+  "questions": [
+    {
+      "id": "t6-01",
+      "type": "SINGLE",
+      "prompt": "In hypothesis testing, what is a **type I error**?",
+      "options": [
+        "Not rejecting $H_0$ when $H_0$ is false",
+        "Rejecting $H_0$ when $H_0$ is true",
+        "Rejecting $H_0$ when $H_0$ is false",
+        "Choosing a one-sided test instead of a two-sided one"
+      ],
+      "answer": 1,
+      "explanation": "A type I error is a false rejection: $H_0$ is true but the sample leads us to reject it. Its probability is the significance level $\\alpha$. Not rejecting a false $H_0$ is a type II error (probability $\\beta$); rejecting a false $H_0$ is a correct decision.",
+      "difficulty": 1
+    },
+    {
+      "id": "t6-02",
+      "type": "SINGLE",
+      "prompt": "Which statement correctly describes the **p-value** of a test?",
+      "options": [
+        "The probability that $H_0$ is true",
+        "The probability that $H_1$ is true",
+        "The probability, assuming $H_0$ is true, of a test statistic at least as extreme as the observed one",
+        "The probability of a type II error"
+      ],
+      "answer": 2,
+      "explanation": "The p-value is computed under the assumption that $H_0$ holds: it is the probability of a result at least as extreme as the one observed. It is not a probability that a hypothesis is true. Reject $H_0$ when $p \\le \\alpha$.",
+      "difficulty": 1
+    },
+    {
+      "id": "t6-03",
+      "type": "SINGLE",
+      "prompt": "A machine should fill bottles with 1 litre. We want to check whether it is miscalibrated in either direction. Which pair of hypotheses is correct?",
+      "options": [
+        "$H_0: \\mu \\ne 1$, $H_1: \\mu = 1$",
+        "$H_0: \\mu = 1$, $H_1: \\mu > 1$",
+        "$H_0: \\mu > 1$, $H_1: \\mu \\le 1$",
+        "$H_0: \\mu = 1$, $H_1: \\mu \\ne 1$"
+      ],
+      "answer": 3,
+      "explanation": "The equality always belongs to $H_0$. Because a deviation in either direction matters, the alternative is two-sided: $H_1: \\mu \\ne 1$. A right-tailed alternative would ignore underfilling.",
+      "difficulty": 1
+    },
+    {
+      "id": "t6-04",
+      "type": "SINGLE",
+      "prompt": "What is the critical region of a **two-sided** $z$-test at $\\alpha = 0.05$?",
+      "options": [
+        "$\\lvert z\\rvert > 1.960$",
+        "$z > 1.645$",
+        "$\\lvert z\\rvert > 1.645$",
+        "$\\lvert z\\rvert > 2.576$"
+      ],
+      "answer": 0,
+      "explanation": "For a two-sided test, $\\alpha = 0.05$ is split into $0.025$ in each tail, so the critical value is $z_{0.975} = 1.960$. 1.645 is the one-sided 5% value and 2.576 is the two-sided 1% value.",
+      "difficulty": 1
+    },
+    {
+      "id": "t6-05",
+      "type": "SINGLE",
+      "prompt": "A sample of $n = 12$ comes from a normal population with **unknown** $\\sigma$. Which test and distribution should be used for $H_0: \\mu = \\mu_0$?",
+      "options": [
+        "$z$-test with $N(0,1)$",
+        "$t$-test with $t_{11}$",
+        "$t$-test with $t_{12}$",
+        "$\\chi^2$-test with 11 df"
+      ],
+      "answer": 1,
+      "explanation": "With $\\sigma$ unknown and a small normal sample, use $T = (\\bar x - \\mu_0)/(s/\\sqrt n)$, which follows a $t$-distribution with $n - 1 = 11$ degrees of freedom. The $\\chi^2$ test is for a variance, not a mean.",
+      "difficulty": 1
+    },
+    {
+      "id": "t6-06",
+      "type": "SINGLE",
+      "prompt": "A pooled two-sample $t$-test compares groups of sizes $n_1 = 10$ and $n_2 = 15$. How many degrees of freedom does the test statistic have?",
+      "options": [
+        "25",
+        "24",
+        "23",
+        "9"
+      ],
+      "answer": 2,
+      "explanation": "The pooled $t$-test has $df = n_1 + n_2 - 2 = 10 + 15 - 2 = 23$: one degree of freedom is lost for each estimated group mean.",
+      "difficulty": 1
+    },
+    {
+      "id": "t6-07",
+      "type": "SINGLE",
+      "prompt": "Twenty employees take a typing test before and after a training course. Which parametric test compares the mean scores?",
+      "options": [
+        "Paired $t$-test on the 20 differences",
+        "Pooled two-sample $t$-test with 38 df",
+        "$F$-test for two variances",
+        "$\\chi^2$ test of independence"
+      ],
+      "answer": 0,
+      "explanation": "The same people are measured twice, so the samples are dependent (paired). Compute $d_i$ = after $-$ before and run a one-sample $t$-test on the differences with $df = 19$. An independent-samples test would ignore the pairing and lose power.",
+      "difficulty": 1
+    },
+    {
+      "id": "t6-08",
+      "type": "SINGLE",
+      "prompt": "Which test is the non-parametric alternative to the **independent two-sample $t$-test**?",
+      "options": [
+        "Wilcoxon signed-rank test",
+        "Kruskal–Wallis test",
+        "Sign test",
+        "Mann–Whitney $U$ test"
+      ],
+      "answer": 3,
+      "explanation": "Mann–Whitney $U$ (Wilcoxon rank-sum) ranks the pooled sample of two independent groups. The sign test and Wilcoxon signed-rank test are for one sample or paired data; Kruskal–Wallis is for three or more groups.",
+      "difficulty": 1
+    },
+    {
+      "id": "t6-09",
+      "type": "SINGLE",
+      "prompt": "Which test is the non-parametric alternative to **one-way ANOVA**?",
+      "options": [
+        "Mann–Whitney $U$ test",
+        "Kruskal–Wallis test",
+        "Paired $t$-test",
+        "Sign test"
+      ],
+      "answer": 1,
+      "explanation": "Kruskal–Wallis ranks all observations of $k \\ge 3$ independent groups together and compares the rank sums; $H$ is approximately $\\chi^2_{k-1}$. It extends Mann–Whitney to more than two groups.",
+      "difficulty": 1
+    },
+    {
+      "id": "t6-10",
+      "type": "SINGLE",
+      "prompt": "A $\\chi^2$ test of independence is run on a contingency table with 3 rows and 4 columns. How many degrees of freedom does it have?",
+      "options": [
+        "12",
+        "11",
+        "7",
+        "6"
+      ],
+      "answer": 3,
+      "explanation": "For independence, $df = (r - 1)(c - 1) = (3 - 1)(4 - 1) = 2 \\cdot 3 = 6$. 11 would be the number of cells minus one, which ignores the estimated row and column totals.",
+      "difficulty": 2
+    },
+    {
+      "id": "t6-11",
+      "type": "SINGLE",
+      "prompt": "A $\\chi^2$ goodness-of-fit test checks whether counts in 6 categories follow a Poisson distribution whose mean $\\lambda$ was **estimated from the data**. How many degrees of freedom?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "Goodness of fit has $df = k - 1 - m$, where $m$ is the number of estimated parameters. Here $6 - 1 - 1 = 4$. Forgetting to subtract the estimated $\\lambda$ would give 5.",
+      "difficulty": 2
+    },
+    {
+      "id": "t6-12",
+      "type": "SINGLE",
+      "prompt": "Why do we use one-way ANOVA to compare 4 group means instead of running all pairwise $t$-tests at $\\alpha = 0.05$?",
+      "options": [
+        "The $t$-test cannot handle groups of different sizes",
+        "ANOVA does not need any assumptions",
+        "Running many tests inflates the overall probability of at least one type I error",
+        "Pairwise $t$-tests always have lower power than ANOVA"
+      ],
+      "answer": 2,
+      "explanation": "Four groups give 6 pairwise tests, and the chance of at least one false rejection is far above 5% (roughly $1 - 0.95^6 \\approx 26\\%$ if independent). ANOVA tests $H_0: \\mu_1 = \\dots = \\mu_4$ in a single test at level $\\alpha$. ANOVA still assumes normality and equal variances.",
+      "difficulty": 2
+    },
+    {
+      "id": "t6-13",
+      "type": "SINGLE",
+      "prompt": "For a fixed significance level, which change **increases** the power of a test?",
+      "options": [
+        "Decreasing the sample size",
+        "Increasing the sample size",
+        "Increasing the population standard deviation",
+        "Moving the true mean closer to $\\mu_0$"
+      ],
+      "answer": 1,
+      "explanation": "A larger $n$ reduces the standard error $\\sigma/\\sqrt n$, so a given true difference produces a larger test statistic and is rejected more often. Smaller $n$, larger $\\sigma$ or a smaller true effect all reduce power.",
+      "difficulty": 1
+    },
+    {
+      "id": "t6-14",
+      "type": "SINGLE",
+      "prompt": "In the large-sample $z$-test for a proportion, $H_0: p = p_0$, which standard error is used in the test statistic?",
+      "options": [
+        "$\\sqrt{p_0(1 - p_0)/n}$",
+        "$\\sqrt{\\hat p(1 - \\hat p)/n}$",
+        "$p_0(1 - p_0)/n$",
+        "$\\sqrt{p_0(1 - p_0)}$"
+      ],
+      "answer": 0,
+      "explanation": "The statistic is computed as if $H_0$ were true, so the standard error uses $p_0$: $Z = (\\hat p - p_0)/\\sqrt{p_0(1-p_0)/n}$. The version with $\\hat p$ is used for confidence intervals; the other options forget the square root or the division by $n$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t6-15",
+      "type": "SINGLE",
+      "prompt": "For a two-sided $F$-test of $H_0: \\sigma_1^2 = \\sigma_2^2$ at level $\\alpha$, using the convention that the **larger** sample variance goes in the numerator, $H_0$ is rejected when:",
+      "options": [
+        "$F < F_{\\alpha,\\,(d_1, d_2)}$",
+        "$F > F_{1-\\alpha,\\,(d_1, d_2)}$",
+        "$F > F_{1-\\alpha/2,\\,(d_1, d_2)}$",
+        "$F > 1$"
+      ],
+      "answer": 2,
+      "explanation": "With the larger variance on top, $F \\ge 1$ automatically, so only the upper tail can be reached. The two-sided level $\\alpha$ is split, so we compare with the $1 - \\alpha/2$ quantile, with numerator df $d_1$ first. Using $1 - \\alpha$ would make the real level $2\\alpha$.",
+      "difficulty": 3
+    },
+    {
+      "id": "t6-16",
+      "type": "SINGLE",
+      "prompt": "In the small-sample Wilcoxon signed-rank test, with $T = \\min(T^+, T^-)$ and a table critical value $c$, when is $H_0$ rejected?",
+      "options": [
+        "When $T \\ge c$",
+        "When $T \\le c$",
+        "When $T^+ + T^- > c$",
+        "When $T = n(n+1)/4$"
+      ],
+      "answer": 1,
+      "explanation": "A small $T$ means almost all the large differences have the same sign, which is evidence against $H_0$. So we reject when $T$ is at or below the critical value. $T^+ + T^-$ is always $n(n+1)/2$, and $n(n+1)/4$ is the expected value under $H_0$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t6-17",
+      "type": "SINGLE",
+      "prompt": "In the sign test, how are observations equal to the hypothesised median (zero differences) handled?",
+      "options": [
+        "They are counted as plus signs",
+        "They are counted as half a plus and half a minus",
+        "They are given the average rank",
+        "They are discarded and $n$ is reduced"
+      ],
+      "answer": 3,
+      "explanation": "Zero differences carry no information about direction, so they are dropped and $n$ becomes the number of non-zero differences. Under $H_0$ the number of plus signs is then $B(n, 0.5)$.",
+      "difficulty": 1
+    },
+    {
+      "id": "t6-18",
+      "type": "SINGLE",
+      "prompt": "A test gives $p = 0.03$. What is the decision at $\\alpha = 0.01$ and at $\\alpha = 0.05$?",
+      "options": [
+        "Reject at both levels",
+        "Do not reject at either level",
+        "Reject at $\\alpha = 0.01$ only",
+        "Reject at $\\alpha = 0.05$ only"
+      ],
+      "answer": 3,
+      "explanation": "Reject $H_0$ when $p \\le \\alpha$. $0.03 \\le 0.05$, so reject at 5%; $0.03 > 0.01$, so do not reject at 1%. This shows why $\\alpha$ must be fixed before looking at the data.",
+      "difficulty": 1
+    },
+    {
+      "id": "t6-19",
+      "type": "MULTI",
+      "prompt": "Which of the following are **non-parametric** tests? Select all that apply.",
+      "options": [
+        "Mann–Whitney $U$ test",
+        "Welch $t$-test",
+        "Wilcoxon signed-rank test",
+        "Kruskal–Wallis test",
+        "$F$-test for two variances"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Mann–Whitney, Wilcoxon signed-rank and Kruskal–Wallis work with ranks and do not assume normal populations. The Welch $t$-test and the $F$-test are parametric: they assume normal populations and test means or variances.",
+      "difficulty": 1
+    },
+    {
+      "id": "t6-20",
+      "type": "MULTI",
+      "prompt": "Which changes increase the power $1 - \\beta$ of a $z$-test (everything else fixed)? Select all that apply.",
+      "options": [
+        "A larger sample size $n$",
+        "A larger significance level $\\alpha$",
+        "A larger true difference between $\\mu$ and $\\mu_0$",
+        "A larger population standard deviation $\\sigma$",
+        "Using a two-sided instead of a correctly chosen one-sided alternative"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Power grows when the standard error $\\sigma/\\sqrt n$ shrinks (larger $n$), when the critical region grows (larger $\\alpha$) and when the effect is larger. A larger $\\sigma$ increases the standard error, and a two-sided test splits $\\alpha$ so its critical value is further out in the direction of the true effect, both reducing power.",
+      "difficulty": 2
+    },
+    {
+      "id": "t6-21",
+      "type": "MULTI",
+      "prompt": "Which are assumptions of the classical one-way ANOVA $F$-test? Select all that apply.",
+      "options": [
+        "The samples are independent",
+        "Each population is normally distributed",
+        "The population variances are equal",
+        "All groups have the same sample size",
+        "The observations are paired across groups"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "One-way ANOVA assumes independent random samples from normal populations with a common variance $\\sigma^2$. Equal group sizes are convenient but not required (SSB weights by $n_i$), and the groups must not be paired.",
+      "difficulty": 2
+    },
+    {
+      "id": "t6-22",
+      "type": "MULTI",
+      "prompt": "Which statements about the Mann–Whitney test with sample sizes $n_1, n_2$ and $N = n_1 + n_2$ are correct? Select all that apply.",
+      "options": [
+        "$R_1 + R_2 = N(N+1)/2$",
+        "$U_1 + U_2 = n_1 n_2$",
+        "Each sample is ranked separately",
+        "Under $H_0$, $U$ has mean $n_1 n_2 / 2$",
+        "It requires both populations to be normal"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "All $N$ values are ranked together, so the rank sums add to $1 + 2 + \\dots + N = N(N+1)/2$, and $U_i = R_i - n_i(n_i+1)/2$ gives $U_1 + U_2 = n_1n_2$. Under $H_0$, $\\mu_U = n_1n_2/2$. Ranking separately is wrong, and no normality is required.",
+      "difficulty": 2
+    },
+    {
+      "id": "t6-23",
+      "type": "MULTI",
+      "prompt": "Which statements about $\\chi^2$ tests on contingency tables are correct? Select all that apply.",
+      "options": [
+        "Expected counts are $E_{ij} = (\\text{row } i \\text{ total})(\\text{column } j \\text{ total})/n$",
+        "The test is right-tailed",
+        "Percentages can be used instead of counts",
+        "All expected counts should be at least about 5",
+        "A large $\\chi^2$ tells us the direction of the association"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Under independence $E_{ij} = R_iC_j/n$; large deviations make $\\chi^2 = \\sum (O-E)^2/E$ large, so only the right tail rejects; the approximation needs $E \\ge 5$. The test must use counts (percentages change the scale of $\\chi^2$), and it shows only that an association exists, not its direction.",
+      "difficulty": 2
+    },
+    {
+      "id": "t6-24",
+      "type": "TRUE_FALSE",
+      "prompt": "If a test does not reject $H_0$, we have proved that $H_0$ is true.",
+      "answer": false,
+      "explanation": "Not rejecting only means the data did not give enough evidence against $H_0$. With a small sample the power may be low, so a false $H_0$ is often not rejected (a type II error). That is why we say \"do not reject\" rather than \"accept\".",
+      "difficulty": 1
+    },
+    {
+      "id": "t6-25",
+      "type": "TRUE_FALSE",
+      "prompt": "For a fixed sample size, decreasing the significance level $\\alpha$ increases the probability $\\beta$ of a type II error.",
+      "answer": true,
+      "explanation": "A smaller $\\alpha$ shrinks the critical region, so it becomes harder to reject $H_0$, including when $H_0$ is false. Only a larger sample can reduce $\\alpha$ and $\\beta$ at the same time.",
+      "difficulty": 1
+    },
+    {
+      "id": "t6-26",
+      "type": "TRUE_FALSE",
+      "prompt": "For any finite degrees of freedom, the two-sided 5% critical value of the $t$-distribution is larger than 1.96.",
+      "answer": true,
+      "explanation": "The $t$-distribution has heavier tails than $N(0,1)$ because $\\sigma$ is estimated by $s$. For example $t_{0.975,\\,7} = 2.365$ and $t_{0.975,\\,20} = 2.086$; the value approaches 1.96 only as $df \\to \\infty$.",
+      "difficulty": 1
+    },
+    {
+      "id": "t6-27",
+      "type": "TRUE_FALSE",
+      "prompt": "A $\\chi^2$ goodness-of-fit test may be applied directly to percentages instead of counts.",
+      "answer": false,
+      "explanation": "The statistic $\\sum (O - E)^2/E$ depends on the scale of the numbers. Using percentages (as if $n = 100$) gives a wrong value of $\\chi^2$ unless $n$ happens to be 100. Always use the observed counts.",
+      "difficulty": 1
+    },
+    {
+      "id": "t6-28",
+      "type": "TRUE_FALSE",
+      "prompt": "With exactly two groups, the one-way ANOVA $F$ statistic equals the square of the pooled two-sample $t$ statistic.",
+      "answer": true,
+      "explanation": "For $k = 2$, $MSW$ equals the pooled variance $s_p^2$ and $MSB/MSW$ simplifies to $t^2$, with $F_{(1,\\,n_1+n_2-2)}$ corresponding to $t_{n_1+n_2-2}$. The two tests give the same two-sided p-value.",
+      "difficulty": 2
+    },
+    {
+      "id": "t6-29",
+      "type": "TRUE_FALSE",
+      "prompt": "The probabilities of a type I and a type II error always add up to 1.",
+      "answer": false,
+      "explanation": "$\\alpha$ is computed assuming $H_0$ is true and $\\beta$ assuming a specific alternative is true, so they refer to different situations and need not sum to 1. For example $\\alpha = 0.05$ with $\\beta = 0.2$ is common.",
+      "difficulty": 1
+    },
+    {
+      "id": "t6-30",
+      "type": "TRUE_FALSE",
+      "prompt": "The paired $t$-test is the one-sample $t$-test applied to the differences $d_i = x_i - y_i$.",
+      "answer": true,
+      "explanation": "We compute $\\bar d$ and $s_d$ from the $n$ differences and use $T = \\bar d/(s_d/\\sqrt n)$ with $df = n - 1$, exactly the one-sample $t$-test of $H_0: \\mu_d = 0$.",
+      "difficulty": 1
+    },
+    {
+      "id": "t6-31",
+      "type": "NUMERIC",
+      "prompt": "A population has known $\\sigma = 10$. A sample of $n = 25$ has mean $\\bar x = 83.5$. Compute the $z$ statistic for $H_0: \\mu = 80$. Round to 2 decimals.",
+      "answer": 1.75,
+      "tolerance": 0.01,
+      "explanation": "$z = \\dfrac{\\bar x - \\mu_0}{\\sigma/\\sqrt n} = \\dfrac{83.5 - 80}{10/5} = \\dfrac{3.5}{2} = 1.75$. Two-sided at 5% this is not significant since $1.75 < 1.960$; one-sided it is ($1.75 > 1.645$).",
+      "difficulty": 1
+    },
+    {
+      "id": "t6-32",
+      "type": "NUMERIC",
+      "prompt": "A normal sample of $n = 9$ has $\\bar x = 10.6$ and $s = 1.2$. Compute the $t$ statistic for $H_0: \\mu = 10$. Round to 2 decimals.",
+      "answer": 1.5,
+      "tolerance": 0.01,
+      "explanation": "$t = \\dfrac{10.6 - 10}{1.2/\\sqrt 9} = \\dfrac{0.6}{0.4} = 1.5$, with $df = 8$. Since $1.5 < t_{0.975,\\,8} = 2.306$, $H_0$ is not rejected two-sided at 5%.",
+      "difficulty": 1
+    },
+    {
+      "id": "t6-33",
+      "type": "NUMERIC",
+      "prompt": "In a sample of $n = 200$, there are 120 successes. Compute the $z$ statistic for $H_0: p = 0.5$. Round to 2 decimals.",
+      "answer": 2.83,
+      "tolerance": 0.01,
+      "explanation": "$\\hat p = 120/200 = 0.6$. Standard error under $H_0$: $\\sqrt{0.5 \\cdot 0.5/200} = 0.03536$. $z = (0.6 - 0.5)/0.03536 = 2.83$, which exceeds 1.960, so $H_0$ is rejected two-sided at 5%.",
+      "difficulty": 2
+    },
+    {
+      "id": "t6-34",
+      "type": "NUMERIC",
+      "prompt": "A normal sample of $n = 11$ has sample variance $s^2 = 18$. Compute the $\\chi^2$ statistic for $H_0: \\sigma^2 = 10$.",
+      "answer": 18.0,
+      "explanation": "$\\chi^2 = \\dfrac{(n-1)s^2}{\\sigma_0^2} = \\dfrac{10 \\cdot 18}{10} = 18$, with $df = 10$. The right-tailed 5% critical value is $\\chi^2_{0.95,\\,10} = 18.307$, so $H_0$ is (just) not rejected.",
+      "difficulty": 2
+    },
+    {
+      "id": "t6-35",
+      "type": "NUMERIC",
+      "prompt": "Two independent samples: $n_1 = 8$, $s_1^2 = 10$; $n_2 = 12$, $s_2^2 = 15$. Compute the pooled variance $s_p^2$. Round to 2 decimals.",
+      "answer": 13.06,
+      "tolerance": 0.01,
+      "explanation": "$s_p^2 = \\dfrac{(n_1-1)s_1^2 + (n_2-1)s_2^2}{n_1+n_2-2} = \\dfrac{7 \\cdot 10 + 11 \\cdot 15}{18} = \\dfrac{70 + 165}{18} = \\dfrac{235}{18} \\approx 13.06$. It lies between 10 and 15, closer to 15 because the second sample is larger.",
+      "difficulty": 2
+    },
+    {
+      "id": "t6-36",
+      "type": "NUMERIC",
+      "prompt": "Two large independent samples: $n_1 = 50$, $\\bar x_1 = 50$, $s_1 = 6$; $n_2 = 50$, $\\bar x_2 = 47$, $s_2 = 8$. Compute the two-sample $z$ statistic for $H_0: \\mu_1 = \\mu_2$. Round to 2 decimals.",
+      "answer": 2.12,
+      "tolerance": 0.01,
+      "explanation": "$SE = \\sqrt{36/50 + 64/50} = \\sqrt{0.72 + 1.28} = \\sqrt 2 = 1.414$. $z = (50 - 47)/1.414 = 2.12 > 1.960$, so the means differ at the 5% level (two-sided).",
+      "difficulty": 2
+    },
+    {
+      "id": "t6-37",
+      "type": "NUMERIC",
+      "prompt": "Five paired differences are $2, 3, -1, 4, 2$. Compute the paired $t$ statistic for $H_0: \\mu_d = 0$. Round to 2 decimals.",
+      "answer": 2.39,
+      "tolerance": 0.01,
+      "explanation": "$\\bar d = 10/5 = 2$. Deviations $0, 1, -3, 2, 0$, sum of squares 14, so $s_d^2 = 14/4 = 3.5$ and $s_d = 1.871$. $t = 2/(1.871/\\sqrt 5) = 2/0.8367 = 2.39$, with $df = 4$.",
+      "difficulty": 3
+    },
+    {
+      "id": "t6-38",
+      "type": "NUMERIC",
+      "prompt": "In a one-way ANOVA with $k = 3$ groups and $N = 21$ observations, $SSB = 30$ and $SSW = 54$. Compute the $F$ statistic.",
+      "answer": 5.0,
+      "explanation": "$MSB = SSB/(k-1) = 30/2 = 15$ and $MSW = SSW/(N-k) = 54/18 = 3$. $F = 15/3 = 5$, compared with $F_{0.95,\\,(2,18)} = 3.555$, so $H_0$ is rejected.",
+      "difficulty": 2
+    },
+    {
+      "id": "t6-39",
+      "type": "NUMERIC",
+      "prompt": "A one-way ANOVA compares $k = 4$ groups with 6 observations each. How many degrees of freedom does the within-groups (error) sum of squares have?",
+      "answer": 20,
+      "explanation": "$N = 4 \\cdot 6 = 24$, so the within-groups df is $N - k = 24 - 4 = 20$. The between-groups df is $k - 1 = 3$, and they add up to $N - 1 = 23$.",
+      "difficulty": 1
+    },
+    {
+      "id": "t6-40",
+      "type": "NUMERIC",
+      "prompt": "In a Mann–Whitney test, $n_1 = 4$, $n_2 = 5$, and the rank sum of sample 1 in the pooled ranking is $R_1 = 12$. Compute $U = \\min(U_1, U_2)$.",
+      "answer": 2,
+      "explanation": "$U_1 = R_1 - n_1(n_1+1)/2 = 12 - 10 = 2$ and $U_2 = n_1n_2 - U_1 = 20 - 2 = 18$. So $U = 2$. For $n_1 = 4$, $n_2 = 5$ the two-sided 5% table value is 1, so $H_0$ is not rejected.",
+      "difficulty": 2
+    },
+    {
+      "id": "t6-41",
+      "type": "NUMERIC",
+      "prompt": "For the large-sample Wilcoxon signed-rank test with $n = 20$ non-zero differences, compute the standard deviation $\\sigma_T$ of $T$ under $H_0$. Round to 2 decimals.",
+      "answer": 26.79,
+      "tolerance": 0.01,
+      "explanation": "$\\sigma_T = \\sqrt{\\dfrac{n(n+1)(2n+1)}{24}} = \\sqrt{\\dfrac{20 \\cdot 21 \\cdot 41}{24}} = \\sqrt{717.5} \\approx 26.79$. The mean is $\\mu_T = n(n+1)/4 = 105$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t6-42",
+      "type": "NUMERIC",
+      "prompt": "Kruskal–Wallis test: three groups of 3 observations each ($N = 9$) have rank sums $R_1 = 6$, $R_2 = 15$, $R_3 = 24$. Compute $H$. Round to 2 decimals.",
+      "answer": 7.2,
+      "tolerance": 0.01,
+      "explanation": "$H = \\dfrac{12}{9 \\cdot 10}\\left(\\dfrac{6^2 + 15^2 + 24^2}{3}\\right) - 3 \\cdot 10 = \\dfrac{12}{90} \\cdot \\dfrac{837}{3} - 30 = 0.1333 \\cdot 279 - 30 = 7.2$. This is the maximum possible separation (each group holds consecutive ranks).",
+      "difficulty": 3
+    },
+    {
+      "id": "t6-43",
+      "type": "NUMERIC",
+      "prompt": "In a contingency table with $n = 120$ observations, row 2 has total 40 and column 3 has total 30. What is the expected count $E_{23}$ under independence?",
+      "answer": 10.0,
+      "explanation": "$E_{23} = \\dfrac{(\\text{row total})(\\text{column total})}{n} = \\dfrac{40 \\cdot 30}{120} = 10$.",
+      "difficulty": 1
+    },
+    {
+      "id": "t6-44",
+      "type": "NUMERIC",
+      "prompt": "A sign test has $n = 8$ non-zero differences, of which 7 are positive. Compute the exact one-sided p-value $P(X \\ge 7)$ for $X \\sim B(8, 0.5)$. Round to 4 decimals.",
+      "answer": 0.0352,
+      "tolerance": 0.0005,
+      "explanation": "$P(X \\ge 7) = \\dfrac{\\binom{8}{7} + \\binom{8}{8}}{2^8} = \\dfrac{8 + 1}{256} = 0.0352$. This is below 0.05, so $H_0$ is rejected one-sided at 5%; the two-sided p-value would be 0.0703.",
+      "difficulty": 2
+    },
+    {
+      "id": "t6-45",
+      "type": "NUMERIC",
+      "prompt": "$H_0: \\mu = 50$ against $H_1: \\mu > 50$, $\\sigma = 8$ known, $n = 16$, $\\alpha = 0.05$. Above which value of $\\bar x$ is $H_0$ rejected? Use $z_{0.95} = 1.645$ and round to 2 decimals.",
+      "answer": 53.29,
+      "tolerance": 0.01,
+      "explanation": "The standard error is $8/\\sqrt{16} = 2$. Reject when $(\\bar x - 50)/2 > 1.645$, i.e. $\\bar x > 50 + 1.645 \\cdot 2 = 53.29$.",
+      "difficulty": 2
+    }
+  ]
+}

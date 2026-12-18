@@ -1,0 +1,531 @@
+{
+  "topic": 9,
+  "questions": [
+    {
+      "id": "t9-01",
+      "type": "SINGLE",
+      "prompt": "What does **Kerckhoffs's principle** state?",
+      "options": [
+        "The key must be at least as long as the message",
+        "A cryptosystem should stay secure even if everything except the key is public",
+        "The encryption algorithm must be kept secret to be secure",
+        "Every key must be used only once"
+      ],
+      "answer": 1,
+      "explanation": "Kerckhoffs's principle says the algorithm may be known to the attacker; only the key must be secret. Hiding the algorithm (security through obscurity) is the opposite idea. Key length equal to the message and single use are one-time pad conditions.",
+      "difficulty": 1
+    },
+    {
+      "id": "t9-02",
+      "type": "SINGLE",
+      "prompt": "Which property does a digital signature provide that an HMAC **cannot** provide?",
+      "options": [
+        "Non-repudiation",
+        "Confidentiality",
+        "Integrity",
+        "Authentication of origin between two parties"
+      ],
+      "answer": 0,
+      "explanation": "An HMAC uses a shared key, so the receiver could have produced the same tag and a third party cannot tell who made it. A signature is made with a private key only the signer has, giving non-repudiation. Both give integrity and authentication; neither gives confidentiality.",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-03",
+      "type": "SINGLE",
+      "prompt": "Alice wants to send Bob a message that **only Bob** can read, using RSA. Which key does Alice use to encrypt?",
+      "options": [
+        "Alice's private key",
+        "Alice's public key",
+        "Bob's private key",
+        "Bob's public key"
+      ],
+      "answer": 3,
+      "explanation": "For confidentiality you encrypt to the receiver with the receiver's public key; only Bob's private key can decrypt. Alice's private key would create a signature, which anyone can check with her public key, and Alice never has Bob's private key.",
+      "difficulty": 1
+    },
+    {
+      "id": "t9-04",
+      "type": "SINGLE",
+      "prompt": "How many rounds does **AES-256** use?",
+      "options": [
+        "10",
+        "12",
+        "14",
+        "16"
+      ],
+      "answer": 2,
+      "explanation": "AES uses 10 rounds for a 128-bit key, 12 for a 192-bit key and 14 for a 256-bit key. 16 rounds is the number used by DES.",
+      "difficulty": 1
+    },
+    {
+      "id": "t9-05",
+      "type": "SINGLE",
+      "prompt": "Which AES step is the only **non-linear** operation, giving confusion?",
+      "options": [
+        "SubBytes",
+        "ShiftRows",
+        "MixColumns",
+        "AddRoundKey"
+      ],
+      "answer": 0,
+      "explanation": "SubBytes replaces each byte through the S-box (inverse in GF(2^8) plus an affine map), which is non-linear. ShiftRows and MixColumns are linear diffusion steps, and AddRoundKey is an XOR with the round key.",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-06",
+      "type": "SINGLE",
+      "prompt": "Which step is **omitted** in the final round of AES?",
+      "options": [
+        "SubBytes",
+        "ShiftRows",
+        "MixColumns",
+        "AddRoundKey"
+      ],
+      "answer": 2,
+      "explanation": "The last AES round consists of SubBytes, ShiftRows and AddRoundKey only. MixColumns is left out because it would add no security at the end and it keeps encryption and decryption structurally similar.",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-07",
+      "type": "SINGLE",
+      "prompt": "What is the block size of AES?",
+      "options": [
+        "64 bits",
+        "128 bits",
+        "192 bits",
+        "256 bits, the same as the key"
+      ],
+      "answer": 1,
+      "explanation": "AES always encrypts 128-bit (16-byte) blocks. The values 128, 192 and 256 are possible key lengths. 64 bits is the block size of DES and 3DES.",
+      "difficulty": 1
+    },
+    {
+      "id": "t9-08",
+      "type": "SINGLE",
+      "prompt": "In **CBC** mode, how is ciphertext block $C_i$ computed?",
+      "options": [
+        "$C_i = E_K(P_i)$",
+        "$C_i = P_i \\oplus E_K(\\text{nonce} \\parallel i)$",
+        "$C_i = E_K(P_i \\oplus C_{i-1})$ with $C_0 = IV$",
+        "$C_i = E_K(P_i) \\oplus K$"
+      ],
+      "answer": 2,
+      "explanation": "CBC XORs each plaintext block with the previous ciphertext block (the IV for the first block) before encrypting. $E_K(P_i)$ alone is ECB and the keystream XOR with an encrypted counter is CTR mode.",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-09",
+      "type": "SINGLE",
+      "prompt": "What is the effective security level of three-key **3DES** (168-bit key)?",
+      "options": [
+        "56 bits",
+        "84 bits",
+        "112 bits",
+        "168 bits"
+      ],
+      "answer": 2,
+      "explanation": "Because of the meet-in-the-middle attack, three-key 3DES offers about 112 bits of security, not 168. The same attack reduces double DES to about 57 bits, which is why double DES was never used.",
+      "difficulty": 3
+    },
+    {
+      "id": "t9-10",
+      "type": "SINGLE",
+      "prompt": "The security of RSA is based on the difficulty of which problem?",
+      "options": [
+        "Finding collisions of a hash function",
+        "Computing discrete logarithms modulo a prime",
+        "Inverting the AES S-box",
+        "Factoring the product of two large primes"
+      ],
+      "answer": 3,
+      "explanation": "Whoever factors $n = pq$ can compute $\\varphi(n)$ and then the private exponent $d$. The discrete logarithm problem is the basis of Diffie–Hellman and DSA, not RSA.",
+      "difficulty": 1
+    },
+    {
+      "id": "t9-11",
+      "type": "SINGLE",
+      "prompt": "In RSA key generation, the private exponent $d$ is chosen such that:",
+      "options": [
+        "$e \\cdot d \\equiv 1 \\pmod{n}$",
+        "$e \\cdot d \\equiv 1 \\pmod{\\varphi(n)}$",
+        "$d = e + \\varphi(n)$",
+        "$e + d \\equiv 0 \\pmod{\\varphi(n)}$"
+      ],
+      "answer": 1,
+      "explanation": "$d$ is the multiplicative inverse of $e$ modulo $\\varphi(n) = (p-1)(q-1)$ (or modulo the Carmichael $\\lambda(n)$). Taking the inverse modulo $n$ is a classic mistake: decryption would then not return the original message.",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-12",
+      "type": "SINGLE",
+      "prompt": "Which padding scheme should be used for **RSA encryption** in new systems?",
+      "options": [
+        "OAEP",
+        "No padding (textbook RSA)",
+        "PKCS#7",
+        "ECB"
+      ],
+      "answer": 0,
+      "explanation": "OAEP (PKCS#1 v2) adds randomness and structure, so the same message encrypts differently each time and malleability attacks fail. Textbook RSA is deterministic and malleable. PKCS#7 is block-cipher padding and ECB is a block-cipher mode.",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-13",
+      "type": "SINGLE",
+      "prompt": "What does a hash function's **collision resistance** mean?",
+      "options": [
+        "Given a hash value $h$, it is hard to find any message with that hash",
+        "Given a message $m_1$, it is hard to find a different $m_2$ with the same hash",
+        "Two different messages can never have the same hash",
+        "It is hard to find any two different messages with the same hash"
+      ],
+      "answer": 3,
+      "explanation": "Collision resistance means nobody can find any pair $m_1 \\ne m_2$ with $H(m_1) = H(m_2)$. 'given a hash, find a message' is preimage resistance and 'given a message, find another' is second-preimage resistance. Collisions always exist, because there are infinitely many inputs and only finitely many outputs. They just must be infeasible to find.",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-14",
+      "type": "SINGLE",
+      "prompt": "Which of these hash functions is still considered **secure** for digital signatures?",
+      "options": [
+        "MD5",
+        "SHA-1",
+        "SHA-256",
+        "CRC-32"
+      ],
+      "answer": 2,
+      "explanation": "SHA-256 (SHA-2 family) is secure. MD5 collisions take seconds and SHA-1 had a practical collision in 2017 (SHAttered). CRC-32 is an error-detecting checksum with no cryptographic security at all.",
+      "difficulty": 1
+    },
+    {
+      "id": "t9-15",
+      "type": "SINGLE",
+      "prompt": "How are passwords best stored on a server?",
+      "options": [
+        "Hashed with a unique random salt using a slow function such as Argon2 or bcrypt",
+        "As an unsalted SHA-256 hash",
+        "Encrypted with AES using a key stored on the same server",
+        "In plain text in a table only administrators can read"
+      ],
+      "answer": 0,
+      "explanation": "A per-user salt defeats rainbow tables and makes identical passwords hash differently, and a deliberately slow, memory-hard function makes guessing expensive. Reversible encryption exposes all passwords when the key leaks, and an unsalted fast hash is cracked quickly.",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-16",
+      "type": "SINGLE",
+      "prompt": "In a PKI, which entity verifies the identity of a certificate applicant but does **not** sign certificates?",
+      "options": [
+        "Root CA",
+        "OCSP responder",
+        "Relying party",
+        "Registration authority (RA)"
+      ],
+      "answer": 3,
+      "explanation": "The registration authority checks the applicant's identity and passes approved requests to the CA, which signs the certificate. The relying party checks certificates and the OCSP responder answers revocation status queries.",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-17",
+      "type": "SINGLE",
+      "prompt": "A browser receives a valid certificate for `shop.example.com`, but the user visited `pay.example.com`, which is not in the certificate. Which check fails?",
+      "options": [
+        "Host name matching against the subject alternative names",
+        "Validity period",
+        "Signature verification of the chain",
+        "Revocation status"
+      ],
+      "answer": 0,
+      "explanation": "The chain may be correctly signed, unexpired and unrevoked, but the certificate does not name the host being visited, so the host name check fails and the browser warns of a name mismatch.",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-18",
+      "type": "MULTI",
+      "prompt": "Which of the following are **symmetric** ciphers? Select all that apply.",
+      "options": [
+        "AES",
+        "RSA",
+        "3DES",
+        "ChaCha20",
+        "Diffie–Hellman"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "AES, 3DES and ChaCha20 use one shared secret key. RSA is a public-key cryptosystem and Diffie–Hellman is a public-key key-agreement method.",
+      "difficulty": 1
+    },
+    {
+      "id": "t9-19",
+      "type": "MULTI",
+      "prompt": "Which steps are part of a **normal** (non-final) AES round? Select all that apply.",
+      "options": [
+        "SubBytes",
+        "ShiftRows",
+        "MixColumns",
+        "AddRoundKey",
+        "Feistel swap of left and right halves"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "A middle AES round runs SubBytes, ShiftRows, MixColumns and AddRoundKey. The Feistel structure with left and right halves belongs to DES; AES is a substitution–permutation network.",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-20",
+      "type": "MULTI",
+      "prompt": "Which fields are found in an **X.509 v3** certificate? Select all that apply.",
+      "options": [
+        "Subject",
+        "Issuer",
+        "Validity period",
+        "Subject's private key",
+        "Serial number"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "A certificate contains the subject, issuer, validity, serial number, the subject's public key, extensions and the CA's signature. It never contains the private key, which stays with the subject.",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-21",
+      "type": "MULTI",
+      "prompt": "Which properties are required of a cryptographic hash function? Select all that apply.",
+      "options": [
+        "Preimage resistance",
+        "Collision resistance",
+        "Reversibility with a secret key",
+        "Fixed-length output",
+        "Second-preimage resistance"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "Hash functions produce a fixed-length digest and must be preimage, second-preimage and collision resistant. They are one-way and keyless, so there is no reversal with a key. That would be encryption.",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-22",
+      "type": "MULTI",
+      "prompt": "Which of these must a browser check when validating a server certificate chain? Select all that apply.",
+      "options": [
+        "Each signature verifies with the issuer's public key",
+        "The current date is within each validity period",
+        "The chain ends at a root in the trust store",
+        "The server's private key is included",
+        "The certificate is not revoked"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "Validation checks signatures up the chain, validity periods, revocation, CA constraints, a trusted root and the host name. The private key is never sent; the server proves possession with a signature (CertificateVerify in TLS 1.3).",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-23",
+      "type": "TRUE_FALSE",
+      "prompt": "In ECB mode, encrypting the same plaintext block twice with the same key gives the same ciphertext block.",
+      "answer": true,
+      "explanation": "ECB encrypts every block independently with no IV, so equal plaintext blocks always produce equal ciphertext blocks. This is exactly why ECB leaks patterns.",
+      "difficulty": 1
+    },
+    {
+      "id": "t9-24",
+      "type": "TRUE_FALSE",
+      "prompt": "A digital signature also keeps the signed message confidential.",
+      "answer": false,
+      "explanation": "A signature gives integrity, authentication and non-repudiation, but the message is usually sent in clear and anyone with the public key can verify it. Confidentiality needs encryption in addition.",
+      "difficulty": 1
+    },
+    {
+      "id": "t9-25",
+      "type": "TRUE_FALSE",
+      "prompt": "The one-time pad remains perfectly secure if the same key is reused for two messages.",
+      "answer": false,
+      "explanation": "Reusing the pad gives $C_1 \\oplus C_2 = P_1 \\oplus P_2$: the key cancels out and the two plaintexts can be recovered with frequency analysis. Perfect secrecy requires a fresh, truly random key for every message.",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-26",
+      "type": "TRUE_FALSE",
+      "prompt": "Plain (unauthenticated) Diffie–Hellman key exchange is vulnerable to a man-in-the-middle attack.",
+      "answer": true,
+      "explanation": "Without authentication, an attacker can run one exchange with Alice and another with Bob and relay messages. TLS prevents this by having the server sign its key share with the key from its certificate.",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-27",
+      "type": "TRUE_FALSE",
+      "prompt": "A certificate authority needs the subject's private key in order to issue a certificate.",
+      "answer": false,
+      "explanation": "The subject sends only its public key in a certificate signing request. The CA signs the certificate with the CA's own private key and never sees the subject's private key.",
+      "difficulty": 1
+    },
+    {
+      "id": "t9-28",
+      "type": "TRUE_FALSE",
+      "prompt": "For an $n$-bit hash function, a collision can generically be found with about $2^{n/2}$ hash evaluations.",
+      "answer": true,
+      "explanation": "By the birthday paradox, after about the square root of $2^n$ random outputs a repeat is likely. That is why a 256-bit hash gives only 128-bit collision resistance.",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-29",
+      "type": "NUMERIC",
+      "prompt": "RSA toy example: $p = 5$, $q = 11$. Compute $\\varphi(n)$.",
+      "answer": 40,
+      "tolerance": 0,
+      "explanation": "$\\varphi(n) = (p-1)(q-1) = 4 \\cdot 10 = 40$. Note that $n = 55$ itself is not the totient. $\\varphi$ counts the numbers below 55 that are coprime to 55.",
+      "difficulty": 1
+    },
+    {
+      "id": "t9-30",
+      "type": "NUMERIC",
+      "prompt": "RSA toy example: $\\varphi(n) = 40$ and $e = 3$. Find the private exponent $d$ with $0 < d < 40$.",
+      "answer": 27,
+      "tolerance": 0,
+      "explanation": "We need $3d \\equiv 1 \\pmod{40}$. Extended Euclid: $40 = 13 \\cdot 3 + 1$, so $1 = 40 - 13 \\cdot 3$ and $d \\equiv -13 \\equiv 27$. Check: $3 \\cdot 27 = 81 = 2 \\cdot 40 + 1$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-31",
+      "type": "NUMERIC",
+      "prompt": "RSA public key $(n, e) = (55, 3)$. Encrypt the message $m = 7$: compute $c = m^e \\bmod n$.",
+      "answer": 13,
+      "tolerance": 0,
+      "explanation": "$7^3 = 343$ and $343 - 6 \\cdot 55 = 343 - 330 = 13$, so $c = 13$. Decrypting with $d = 27$ gives $13^{27} \\bmod 55 = 7$ again.",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-32",
+      "type": "NUMERIC",
+      "prompt": "RSA with $p = 3$, $q = 11$, $e = 3$, so $d = 7$. Decrypt the ciphertext $c = 31$: compute $m = 31^{7} \\bmod 33$.",
+      "answer": 4,
+      "tolerance": 0,
+      "explanation": "$31 \\equiv -2 \\pmod{33}$, so $31^7 \\equiv (-2)^7 = -128 \\equiv -128 + 4 \\cdot 33 = 4$. Check by encrypting: $4^3 = 64 = 33 + 31$, so $c = 31$.",
+      "difficulty": 3
+    },
+    {
+      "id": "t9-33",
+      "type": "NUMERIC",
+      "prompt": "RSA with $p = 61$, $q = 53$ and $e = 17$. Compute the private exponent $d$ with $0 < d < \\varphi(n)$.",
+      "answer": 2753,
+      "tolerance": 0,
+      "explanation": "$\\varphi(n) = 60 \\cdot 52 = 3120$. Extended Euclid: $3120 = 183 \\cdot 17 + 9$, $17 = 9 + 8$, $9 = 8 + 1$, giving $1 = 2 \\cdot 3120 - 367 \\cdot 17$. So $d = -367 + 3120 = 2753$; check $17 \\cdot 2753 = 46801 = 15 \\cdot 3120 + 1$.",
+      "difficulty": 3
+    },
+    {
+      "id": "t9-34",
+      "type": "NUMERIC",
+      "prompt": "A company with 100 employees wants every pair of employees to share its own secret symmetric key. How many keys are needed in total?",
+      "answer": 4950,
+      "tolerance": 0,
+      "explanation": "Each unordered pair needs one key: $\\binom{100}{2} = \\frac{100 \\cdot 99}{2} = 4950$. With public-key cryptography, 100 key pairs would be enough.",
+      "difficulty": 1
+    },
+    {
+      "id": "t9-35",
+      "type": "NUMERIC",
+      "prompt": "Diffie–Hellman with public $p = 23$ and $g = 5$. Alice's secret is $a = 6$. What value $A = g^a \\bmod p$ does she send?",
+      "answer": 8,
+      "tolerance": 0,
+      "explanation": "$5^6 = 15625$ and $15625 = 679 \\cdot 23 + 8$, so $A = 8$. Step by step: $5^2 = 25 \\equiv 2$, $5^4 \\equiv 4$, $5^6 = 5^4 \\cdot 5^2 \\equiv 8$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-36",
+      "type": "NUMERIC",
+      "prompt": "Diffie–Hellman with $p = 11$ and $g = 2$. Alice's secret is $a = 3$ and Bob's is $b = 4$. What is the shared secret $K$?",
+      "answer": 4,
+      "tolerance": 0,
+      "explanation": "$A = 2^3 = 8$, $B = 2^4 = 16 \\equiv 5 \\pmod{11}$. Alice: $B^a = 5^3 = 125 \\equiv 4$. Bob: $A^b = 8^4 = 4096 \\equiv 4$. Both get $K = g^{ab} = 2^{12} \\bmod 11 = 4$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-37",
+      "type": "NUMERIC",
+      "prompt": "A hash function has a 160-bit output. By the birthday bound, a collision is expected after about $2^k$ evaluations. What is $k$?",
+      "answer": 80,
+      "tolerance": 0,
+      "explanation": "The birthday bound is about $2^{n/2}$, so for $n = 160$ (the size of SHA-1) $k = 80$. Practical attacks on SHA-1 were even faster (about $2^{63}$), which is why SHA-1 is considered broken.",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-38",
+      "type": "NUMERIC",
+      "prompt": "How many round keys (including the initial AddRoundKey) are derived by the key expansion of **AES-128**?",
+      "answer": 11,
+      "tolerance": 0,
+      "explanation": "AES-128 has 10 rounds, each ending with AddRoundKey, plus one AddRoundKey before the first round: 11 round keys of 128 bits (44 words of 32 bits).",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-39",
+      "type": "NUMERIC",
+      "prompt": "Toy RSA signature: Alice's public key is $(n, e) = (3233, 17)$. She sends a message whose hash is 123 together with the signature $s = 2746$. Bob computes $s^e \\bmod n$. What value does he get if the signature is valid?",
+      "answer": 123,
+      "tolerance": 0,
+      "explanation": "Verification recovers the hash: $2746^{17} \\bmod 3233 = 123$, because $s = 123^{d} \\bmod 3233$ with $d = 2753$ and $(h^d)^e \\equiv h$. Bob compares this with his own hash of the message. If they are equal, the signature is valid.",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-40",
+      "type": "SINGLE",
+      "prompt": "What is the main reason **hybrid encryption** is used instead of encrypting everything with RSA?",
+      "options": [
+        "RSA cannot be used to encrypt keys",
+        "AES requires a certificate to work",
+        "Symmetric ciphers provide non-repudiation",
+        "Public-key operations are slow and limited to small inputs, so they only transport a symmetric session key"
+      ],
+      "answer": 3,
+      "explanation": "RSA is hundreds of times slower than AES and can only encrypt a value smaller than $n$. Hybrid encryption uses RSA or (EC)DH once to establish a random session key and AES for the bulk data.",
+      "difficulty": 2
+    },
+    {
+      "id": "t9-41",
+      "type": "SINGLE",
+      "prompt": "In the TLS 1.3 handshake, what does the server's **CertificateVerify** message prove?",
+      "options": [
+        "That the server holds the private key matching the public key in its certificate",
+        "That the certificate has not expired",
+        "That the client's password is correct",
+        "That the CA is still online"
+      ],
+      "answer": 0,
+      "explanation": "CertificateVerify is a signature over the handshake transcript, made with the server's private key. Anyone could copy the public certificate, but only the real owner can produce this signature. Expiry is checked from the certificate's validity field.",
+      "difficulty": 3
+    },
+    {
+      "id": "t9-42",
+      "type": "SINGLE",
+      "prompt": "Which property does **ephemeral** Diffie–Hellman (ECDHE) give TLS that RSA key transport does not?",
+      "options": [
+        "Non-repudiation",
+        "Forward secrecy",
+        "Collision resistance",
+        "Smaller certificates"
+      ],
+      "answer": 1,
+      "explanation": "With ephemeral keys, each session's secret is discarded after use, so stealing the server's long-term private key later does not reveal recorded sessions. With RSA key transport the long-term key decrypts every past session key.",
+      "difficulty": 2
+    }
+  ]
+}

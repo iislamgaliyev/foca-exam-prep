@@ -1,0 +1,468 @@
+{
+  "topic": 7,
+  "questions": [
+    {
+      "id": "t7-01",
+      "type": "SINGLE",
+      "prompt": "In the simple linear regression model $y = \\beta_0 + \\beta_1 x + \\varepsilon$, what does $\\beta_1$ mean?",
+      "options": [
+        "The value of $y$ when $x = 0$",
+        "The expected change in $y$ when $x$ increases by one unit",
+        "The correlation between $x$ and $y$",
+        "The share of the variation of $y$ explained by $x$"
+      ],
+      "answer": 1,
+      "explanation": "$\\beta_1$ is the slope: the change in the expected value $E(y \\mid x)$ per one-unit increase of $x$. The value at $x = 0$ is the intercept $\\beta_0$; the correlation is $r$ and the explained share is $R^2$.",
+      "difficulty": 1
+    },
+    {
+      "id": "t7-02",
+      "type": "SINGLE",
+      "prompt": "What does the method of least squares minimise in simple linear regression?",
+      "options": [
+        "The sum of the residuals $\\sum e_i$",
+        "The largest absolute residual",
+        "The sum of squared residuals $\\sum (y_i - b_0 - b_1x_i)^2$",
+        "The sum of squared horizontal distances from the points to the line"
+      ],
+      "answer": 2,
+      "explanation": "OLS minimises $\\sum e_i^2$, the squared **vertical** distances between observed $y_i$ and fitted $\\hat y_i$. The plain sum of residuals is always 0 for an OLS line with intercept, so it cannot be the criterion; minimising the maximum residual is a different (minimax) method.",
+      "difficulty": 1
+    },
+    {
+      "id": "t7-03",
+      "type": "SINGLE",
+      "prompt": "Which point does the least squares regression line $\\hat y = b_0 + b_1x$ always pass through?",
+      "options": [
+        "$(\\bar x, \\bar y)$, the means of the data",
+        "The origin $(0, 0)$",
+        "The first data point $(x_1, y_1)$",
+        "$(0, \\bar y)$"
+      ],
+      "answer": 0,
+      "explanation": "Because $b_0 = \\bar y - b_1\\bar x$, substituting $x = \\bar x$ gives $\\hat y = \\bar y$. The line passes through the origin only if $b_0 = 0$, and it need not pass through any data point.",
+      "difficulty": 1
+    },
+    {
+      "id": "t7-04",
+      "type": "SINGLE",
+      "prompt": "A regression of sales on price has $R^2 = 0.64$. Which statement is correct?",
+      "options": [
+        "64% of the data points lie on the regression line",
+        "The slope of the line is 0.64",
+        "Price causes 64% of the sales",
+        "64% of the variation of sales is explained by the linear relationship with price"
+      ],
+      "answer": 3,
+      "explanation": "$R^2 = SSR/SST$ is the share of the total variation of $y$ (around $\\bar y$) explained by the model. It says nothing about how many points lie exactly on the line, it is not the slope, and regression alone does not establish causation.",
+      "difficulty": 1
+    },
+    {
+      "id": "t7-05",
+      "type": "SINGLE",
+      "prompt": "In simple linear regression with $n$ observations, how many degrees of freedom does the $t$-test for $H_0: \\beta_1 = 0$ have?",
+      "options": [
+        "$n$",
+        "$n - 1$",
+        "$n - 2$",
+        "$1$"
+      ],
+      "answer": 2,
+      "explanation": "Two parameters ($\\beta_0$ and $\\beta_1$) are estimated, so the residual variance $s^2 = SSE/(n-2)$ has $n - 2$ degrees of freedom, and $t = b_1/SE(b_1)$ follows $t_{n-2}$ under $H_0$.",
+      "difficulty": 1
+    },
+    {
+      "id": "t7-06",
+      "type": "SINGLE",
+      "prompt": "At the same $x_0$, how does the prediction interval for a single new observation compare to the confidence interval for the mean response?",
+      "options": [
+        "They are identical",
+        "The prediction interval is narrower",
+        "The prediction interval is wider only when $x_0 = \\bar x$",
+        "The prediction interval is always wider"
+      ],
+      "answer": 3,
+      "explanation": "The prediction interval contains an extra $1$ under the square root, $s\\sqrt{1 + 1/n + (x_0-\\bar x)^2/S_{xx}}$, because a single observation also scatters around the line with variance $\\sigma^2$. So it is wider at every $x_0$, not only at $\\bar x$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t7-07",
+      "type": "SINGLE",
+      "prompt": "How do you estimate the power model $y = a\\,x^b$ with ordinary least squares?",
+      "options": [
+        "Regress $y$ on $x$ and take $a = b_0$, $b = b_1$",
+        "Regress $\\ln y$ on $\\ln x$; then $a = e^{b_0}$ and $b = b_1$",
+        "Regress $\\ln y$ on $x$; then $a = e^{b_0}$ and $b = e^{b_1}$",
+        "Regress $y$ on $1/x$"
+      ],
+      "answer": 1,
+      "explanation": "Taking logs gives $\\ln y = \\ln a + b\\ln x$, a straight line in $\\ln x$. The intercept estimates $\\ln a$, so $a = e^{b_0}$, and the slope is $b$ directly. Regressing $\\ln y$ on $x$ fits the exponential model $y = ab^x$ instead.",
+      "difficulty": 2
+    },
+    {
+      "id": "t7-08",
+      "type": "SINGLE",
+      "prompt": "In the fitted power model $\\hat y = 3x^{0.8}$, what does the exponent $0.8$ represent?",
+      "options": [
+        "The growth factor per unit of $x$",
+        "The value of $y$ at $x = 1$",
+        "The elasticity: a 1% increase in $x$ gives about a 0.8% increase in $y$",
+        "The coefficient of determination"
+      ],
+      "answer": 2,
+      "explanation": "In a power model $\\frac{d\\ln y}{d\\ln x} = b$, so $b$ is the (constant) elasticity of $y$ with respect to $x$. The value at $x = 1$ is $a = 3$; a constant growth factor per unit belongs to the exponential model.",
+      "difficulty": 2
+    },
+    {
+      "id": "t7-09",
+      "type": "SINGLE",
+      "prompt": "In the multiple regression $\\widehat{\\text{price}} = 20 + 1.5\\cdot\\text{area} - 0.8\\cdot\\text{age}$, how should the coefficient $-0.8$ be interpreted?",
+      "options": [
+        "Holding area constant, one more year of age goes with a price lower by 0.8 units on average",
+        "Age and price have correlation $-0.8$",
+        "Age explains 80% of the variation of price",
+        "Every house loses 0.8 units of value per year regardless of other factors"
+      ],
+      "answer": 0,
+      "explanation": "A coefficient in multiple regression is a partial (ceteris paribus) effect: the estimated change in $y$ per unit change of that variable **while the other regressors are held constant**. It is not a correlation or an $R^2$, and it is an average association, not a guaranteed effect for every house.",
+      "difficulty": 2
+    },
+    {
+      "id": "t7-10",
+      "type": "SINGLE",
+      "prompt": "Why is the adjusted $R^2$ used in multiple regression?",
+      "options": [
+        "Because $R^2$ can exceed 1 when there are many variables",
+        "Because $R^2$ cannot be computed when $k > 1$",
+        "Because adjusted $R^2$ is always larger than $R^2$",
+        "Because $R^2$ never decreases when a variable is added, so it cannot fairly compare models of different size"
+      ],
+      "answer": 3,
+      "explanation": "Adding any regressor (even noise) cannot increase $SSE$, so $R^2$ never falls. $\\bar R^2 = 1 - (1-R^2)\\frac{n-1}{n-k-1}$ penalises extra variables and rises only if a variable improves the fit enough. $\\bar R^2 \\le R^2$ and $R^2$ stays between 0 and 1.",
+      "difficulty": 2
+    },
+    {
+      "id": "t7-11",
+      "type": "SINGLE",
+      "prompt": "What is the main consequence of strong multicollinearity among the explanatory variables?",
+      "options": [
+        "The OLS coefficient estimates become biased",
+        "The standard errors of the coefficients become large, so individual $t$-tests often fail to reject",
+        "$R^2$ drops to zero",
+        "The residuals no longer sum to zero"
+      ],
+      "answer": 1,
+      "explanation": "Multicollinearity does not bias OLS, but the data cannot separate the effects of correlated regressors, so the variances (standard errors) of the coefficients are inflated (measured by the VIF). Typical symptom: a significant overall $F$-test with insignificant individual $t$-tests. $R^2$ can remain high.",
+      "difficulty": 2
+    },
+    {
+      "id": "t7-12",
+      "type": "SINGLE",
+      "prompt": "A regression with an intercept uses quarterly data and should capture seasonal effects with dummy variables. How many seasonal dummies should be included?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "A qualitative variable with $m$ categories needs $m - 1$ dummies when the model has an intercept; the omitted quarter is the reference. Using all 4 dummies plus the intercept makes the columns of $X$ linearly dependent (dummy variable trap), so $X^TX$ is singular.",
+      "difficulty": 2
+    },
+    {
+      "id": "t7-13",
+      "type": "SINGLE",
+      "prompt": "When is a multiplicative time series model $y = T \\cdot S \\cdot C \\cdot I$ preferred over an additive one?",
+      "options": [
+        "When the seasonal swings grow in proportion to the level of the trend",
+        "When the seasonal swings have constant size in units",
+        "When there is no trend",
+        "When the data are annual"
+      ],
+      "answer": 0,
+      "explanation": "In the multiplicative model the seasonal effect is a constant **percentage** of the trend, so the swings widen as the level rises. Constant-size swings point to the additive model. Annual data have no seasonal component at all.",
+      "difficulty": 1
+    },
+    {
+      "id": "t7-14",
+      "type": "SINGLE",
+      "prompt": "Why is a centred moving average used for quarterly data instead of a simple 4-term moving average?",
+      "options": [
+        "Because a 4-term average removes the trend",
+        "Because it is easier to compute",
+        "Because it uses only odd-numbered quarters",
+        "Because a 4-term average falls between two quarters, and averaging two neighbouring 4-term averages centres it on a quarter"
+      ],
+      "answer": 3,
+      "explanation": "With an even period the average of quarters $t-1, \\dots, t+2$ belongs to time $t + 0.5$. Averaging two consecutive 4-term averages gives weights $\\tfrac18, \\tfrac14, \\tfrac14, \\tfrac14, \\tfrac18$ centred exactly on quarter $t$, while still covering one full year so the seasonality cancels.",
+      "difficulty": 2
+    },
+    {
+      "id": "t7-15",
+      "type": "SINGLE",
+      "prompt": "In a multiplicative model, how do you deseasonalise an observation $y_t$ that falls in season $j$ with seasonal index $S_j$?",
+      "options": [
+        "$y_t \\cdot S_j$",
+        "$y_t / S_j$",
+        "$y_t - S_j$",
+        "$y_t + S_j$"
+      ],
+      "answer": 1,
+      "explanation": "Seasonal indices are factors around 1, so the seasonal effect is removed by **dividing**: a Q3 value with index 1.35 is divided by 1.35. Subtracting is used for seasonal **differences** in the additive model; multiplying would double the seasonal effect.",
+      "difficulty": 1
+    },
+    {
+      "id": "t7-16",
+      "type": "SINGLE",
+      "prompt": "Which statement best distinguishes the seasonal component from the cyclical component of a time series?",
+      "options": [
+        "Seasonal variation repeats with a fixed period (e.g. every year); cyclical swings last several years and have varying length",
+        "Seasonal variation is random; cyclical variation is deterministic",
+        "Seasonal variation only occurs in additive models",
+        "Cyclical variation always has a period of exactly 12 months"
+      ],
+      "answer": 0,
+      "explanation": "The seasonal pattern is tied to the calendar (quarters, months, weekdays) and has a fixed period. Cyclical movements, such as the business cycle, span several years and their length and amplitude vary. Both components can appear in additive and multiplicative models.",
+      "difficulty": 1
+    },
+    {
+      "id": "t7-17",
+      "type": "MULTI",
+      "prompt": "Which of the following are assumptions of the classical simple linear regression model? Select all that apply.",
+      "options": [
+        "The errors have mean zero",
+        "The errors have constant variance (homoscedasticity)",
+        "The errors are independent of each other",
+        "The explanatory variable $x$ is normally distributed",
+        "The coefficient of determination is above 0.5"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The classical assumptions are $E(\\varepsilon) = 0$, constant variance $\\sigma^2$, independent (uncorrelated) errors, and for exact tests normally distributed **errors**. Nothing requires $x$ to be normal (it is usually treated as fixed), and there is no requirement on the size of $R^2$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t7-18",
+      "type": "MULTI",
+      "prompt": "Which properties always hold for an OLS simple regression line fitted with an intercept? Select all that apply.",
+      "options": [
+        "$\\sum e_i = 0$",
+        "$\\sum x_i e_i = 0$",
+        "$SST = SSR + SSE$",
+        "Every residual is smaller than $s$ in absolute value",
+        "$R^2 = 1$"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The normal equations give $\\sum e_i = 0$ and $\\sum x_ie_i = 0$, and these imply the decomposition $SST = SSR + SSE$. Individual residuals can be much larger than $s$ (which is only a typical size), and $R^2 = 1$ only when all points lie exactly on the line.",
+      "difficulty": 2
+    },
+    {
+      "id": "t7-19",
+      "type": "MULTI",
+      "prompt": "Which of the following are typical symptoms of multicollinearity in a multiple regression? Select all that apply.",
+      "options": [
+        "A significant overall $F$-test, but no individually significant $t$-tests",
+        "Coefficients with unexpected signs or that change a lot when a variable is dropped",
+        "High variance inflation factors (VIF)",
+        "Residuals that fan out as $\\hat y$ increases"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Correlated regressors inflate standard errors (high VIF), making individual $t$-tests weak while the model as a whole is significant, and they make coefficient estimates unstable. A funnel-shaped residual plot is a sign of heteroscedasticity, not multicollinearity.",
+      "difficulty": 2
+    },
+    {
+      "id": "t7-20",
+      "type": "TRUE_FALSE",
+      "prompt": "The $R^2$ of a model for $\\ln y$ can be compared directly with the $R^2$ of a linear model for $y$ to decide which fits better.",
+      "answer": false,
+      "explanation": "False. $R^2$ measures the explained share of the variation of the dependent variable. For $\\ln y$ it refers to the variation of $\\ln y$, for $y$ to the variation of $y$, so the two numbers measure different things and are not directly comparable.",
+      "difficulty": 2
+    },
+    {
+      "id": "t7-21",
+      "type": "TRUE_FALSE",
+      "prompt": "In simple linear regression, the coefficient of determination equals the square of the Pearson correlation coefficient: $R^2 = r^2$.",
+      "answer": true,
+      "explanation": "True. With one explanatory variable $R^2 = SSR/SST = b_1S_{xy}/S_{yy} = S_{xy}^2/(S_{xx}S_{yy}) = r^2$. The sign of $r$ is the sign of the slope $b_1$.",
+      "difficulty": 1
+    },
+    {
+      "id": "t7-22",
+      "type": "TRUE_FALSE",
+      "prompt": "Adding an extra explanatory variable to a multiple regression model can decrease the (unadjusted) $R^2$.",
+      "answer": false,
+      "explanation": "False. OLS with the extra variable could always set its coefficient to 0 and reproduce the old fit, so $SSE$ cannot increase and $R^2$ cannot decrease. That is exactly why the adjusted $R^2$, which can decrease, is used to compare models.",
+      "difficulty": 2
+    },
+    {
+      "id": "t7-23",
+      "type": "TRUE_FALSE",
+      "prompt": "For quarterly data in a multiplicative model, the four normalised seasonal indices sum to 4 (their mean is 1).",
+      "answer": true,
+      "explanation": "True. Normalising makes the seasonal effects cancel over a full year: indices are rescaled with $S_j = \\text{raw}_j \\cdot 4/\\sum\\text{raw}$ so that they average 1. In the additive model the seasonal differences are instead normalised to sum to 0.",
+      "difficulty": 1
+    },
+    {
+      "id": "t7-24",
+      "type": "NUMERIC",
+      "prompt": "For $n = 10$ observations: $\\sum x = 50$, $\\sum y = 120$, $\\sum xy = 700$, $\\sum x^2 = 290$. What is the least squares slope $b_1$? Round to 2 decimals.",
+      "answer": 2.5,
+      "explanation": "$S_{xy} = 700 - \\frac{50 \\cdot 120}{10} = 700 - 600 = 100$ and $S_{xx} = 290 - \\frac{50^2}{10} = 290 - 250 = 40$. So $b_1 = S_{xy}/S_{xx} = 100/40 = 2.5$.",
+      "difficulty": 2,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t7-25",
+      "type": "NUMERIC",
+      "prompt": "For the same data ($n = 10$, $\\sum x = 50$, $\\sum y = 120$, $\\sum xy = 700$, $\\sum x^2 = 290$) the slope is $b_1 = 2.5$. What is the intercept $b_0$? Round to 2 decimals.",
+      "answer": -0.5,
+      "explanation": "$\\bar x = 50/10 = 5$, $\\bar y = 120/10 = 12$, so $b_0 = \\bar y - b_1\\bar x = 12 - 2.5 \\cdot 5 = -0.5$.",
+      "difficulty": 2,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t7-26",
+      "type": "NUMERIC",
+      "prompt": "Fit the least squares line to the points $(2,3), (4,7), (6,8), (8,12)$. What is the slope $b_1$? Round to 2 decimals.",
+      "answer": 1.4,
+      "explanation": "$\\bar x = 5$, $\\bar y = 7.5$. Deviations of $x$: $-3, -1, 1, 3$; of $y$: $-4.5, -0.5, 0.5, 4.5$. $S_{xx} = 9 + 1 + 1 + 9 = 20$, $S_{xy} = 13.5 + 0.5 + 0.5 + 13.5 = 28$. $b_1 = 28/20 = 1.4$ (and $b_0 = 7.5 - 1.4 \\cdot 5 = 0.5$).",
+      "difficulty": 2,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t7-27",
+      "type": "NUMERIC",
+      "prompt": "For the points $(2,3), (4,7), (6,8), (8,12)$ the least squares line is $\\hat y = 0.5 + 1.4x$. What is $R^2$? Round to 3 decimals.",
+      "answer": 0.956,
+      "explanation": "$SST = S_{yy} = 20.25 + 0.25 + 0.25 + 20.25 = 41$. $SSR = b_1S_{xy} = 1.4 \\cdot 28 = 39.2$, so $SSE = 1.8$ (residuals $-0.3, 0.9, -0.9, 0.3$). $R^2 = 39.2/41 = 0.956$.",
+      "difficulty": 3,
+      "tolerance": 0.001
+    },
+    {
+      "id": "t7-28",
+      "type": "NUMERIC",
+      "prompt": "A simple regression has $SST = 50$ and $SSE = 8$. What is $R^2$? Round to 2 decimals.",
+      "answer": 0.84,
+      "explanation": "$R^2 = 1 - SSE/SST = 1 - 8/50 = 1 - 0.16 = 0.84$. Equivalently $SSR = 42$ and $R^2 = 42/50$.",
+      "difficulty": 1,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t7-29",
+      "type": "NUMERIC",
+      "prompt": "A simple regression of fuel consumption on car age has $R^2 = 0.81$ and a negative slope. What is the correlation coefficient $r$? Round to 2 decimals.",
+      "answer": -0.9,
+      "explanation": "In simple regression $R^2 = r^2$, so $\\lvert r\\rvert = \\sqrt{0.81} = 0.9$. The sign of $r$ is the sign of the slope, which is negative, so $r = -0.9$.",
+      "difficulty": 2,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t7-30",
+      "type": "NUMERIC",
+      "prompt": "A simple linear regression on $n = 14$ observations has $SSE = 48$. What is the standard error of estimate $s$? Round to 2 decimals.",
+      "answer": 2,
+      "explanation": "$s = \\sqrt{SSE/(n-2)} = \\sqrt{48/12} = \\sqrt{4} = 2$. Two parameters are estimated, so we divide by $n - 2 = 12$, not by 14 or 13.",
+      "difficulty": 2,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t7-31",
+      "type": "NUMERIC",
+      "prompt": "In a simple regression with $n = 12$, $SSR = 90$ and $SSE = 30$. What is the $F$ statistic of the ANOVA test of $H_0: \\beta_1 = 0$? Round to 2 decimals.",
+      "answer": 30,
+      "explanation": "$MSR = SSR/1 = 90$, $MSE = SSE/(n-2) = 30/10 = 3$, so $F = MSR/MSE = 90/3 = 30$, with $(1, 10)$ degrees of freedom. The corresponding $t$ statistic is $\\sqrt{30} \\approx 5.48$.",
+      "difficulty": 2,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t7-32",
+      "type": "NUMERIC",
+      "prompt": "The slope estimate is $b_1 = 1.5$ with $SE(b_1) = 0.1$ and $t_{0.025,\\,3} = 3.182$. What is the upper limit of the 95% confidence interval for $\\beta_1$? Round to 2 decimals.",
+      "answer": 1.82,
+      "explanation": "The interval is $b_1 \\pm t_{0.025,3}\\,SE(b_1) = 1.5 \\pm 3.182 \\cdot 0.1 = 1.5 \\pm 0.318$, i.e. $[1.18,\\ 1.82]$. The upper limit is $1.818 \\approx 1.82$.",
+      "difficulty": 2,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t7-33",
+      "type": "NUMERIC",
+      "prompt": "A multiple regression with $k = 4$ explanatory variables and $n = 25$ observations has $R^2 = 0.80$. What is the adjusted $R^2$? Round to 2 decimals.",
+      "answer": 0.76,
+      "explanation": "$\\bar R^2 = 1 - (1 - R^2)\\frac{n-1}{n-k-1} = 1 - 0.20 \\cdot \\frac{24}{20} = 1 - 0.24 = 0.76$.",
+      "difficulty": 2,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t7-34",
+      "type": "NUMERIC",
+      "prompt": "The estimated model is $\\hat y = 10 + 2x_1 - 3x_2$. What is the prediction for $x_1 = 5$, $x_2 = 2$?",
+      "answer": 14,
+      "explanation": "Substitute: $\\hat y = 10 + 2 \\cdot 5 - 3 \\cdot 2 = 10 + 10 - 6 = 14$.",
+      "difficulty": 1
+    },
+    {
+      "id": "t7-35",
+      "type": "NUMERIC",
+      "prompt": "An exponential model was fitted as $\\widehat{\\ln y} = 1.2 + 0.1x$. What is the predicted $y$ at $x = 5$ (back-transformed with $e^{\\widehat{\\ln y}}$)? Round to 2 decimals.",
+      "answer": 5.47,
+      "explanation": "$\\widehat{\\ln y} = 1.2 + 0.1 \\cdot 5 = 1.7$, so $\\hat y = e^{1.7} = 5.47$. (Strictly, this back-transformed value estimates the median of $y$.)",
+      "difficulty": 2,
+      "tolerance": 0.01
+    },
+    {
+      "id": "t7-36",
+      "type": "NUMERIC",
+      "prompt": "An exponential trend fitted to monthly data gives $\\widehat{\\ln y_t} = 3.5 + 0.077t$. By what percentage does the trend grow per month? Round to 1 decimal (answer in %).",
+      "answer": 8.0,
+      "explanation": "The growth factor per period is $e^{0.077} = 1.0800$, so the trend grows by $(1.0800 - 1)\\cdot 100\\% = 8.0\\%$ per month. Using just $0.077 \\to 7.7\\%$ is only the approximation $e^c \\approx 1 + c$.",
+      "difficulty": 3,
+      "tolerance": 0.1
+    },
+    {
+      "id": "t7-37",
+      "type": "NUMERIC",
+      "prompt": "A linear trend fitted to 12 quarters with $t = 1, \\dots, 12$ is $\\hat T_t = 120 + 4.5t$. What is the trend value for the next quarter? Round to 1 decimal.",
+      "answer": 178.5,
+      "explanation": "The next quarter is $t = 13$ (the coding continues), so $\\hat T_{13} = 120 + 4.5 \\cdot 13 = 120 + 58.5 = 178.5$.",
+      "difficulty": 1,
+      "tolerance": 0.05
+    },
+    {
+      "id": "t7-38",
+      "type": "NUMERIC",
+      "prompt": "The raw seasonal indices of a quarterly series are $0.80, 1.10, 1.30, 0.84$. What is the normalised index for Q1 (indices normalised to average 1)? Round to 3 decimals.",
+      "answer": 0.792,
+      "explanation": "The raw indices sum to $4.04$, not 4. Multiply each by $4/4.04$: $S_1 = 0.80 \\cdot 4/4.04 = 0.792$. The normalised indices then sum exactly to 4.",
+      "difficulty": 2,
+      "tolerance": 0.001
+    },
+    {
+      "id": "t7-39",
+      "type": "NUMERIC",
+      "prompt": "Raw seasonal differences of an additive quarterly model are $-5, 8, 12, -11$. What is the normalised seasonal difference for Q1 (differences normalised to sum to 0)?",
+      "answer": -6,
+      "explanation": "The raw differences sum to $-5 + 8 + 12 - 11 = 4$, so their mean is $1$. Subtract 1 from each: $-6, 7, 11, -12$, which sum to 0. The Q1 value is $-6$.",
+      "difficulty": 2
+    },
+    {
+      "id": "t7-40",
+      "type": "NUMERIC",
+      "prompt": "Five consecutive quarterly values are $12, 18, 25, 15, 14$. What is the centred 4-quarter moving average at the middle quarter (the value 25)? Round to 2 decimals.",
+      "answer": 17.75,
+      "explanation": "$\\text{CMA} = \\frac{\\tfrac12 \\cdot 12 + 18 + 25 + 15 + \\tfrac12 \\cdot 14}{4} = \\frac{6 + 18 + 25 + 15 + 7}{4} = \\frac{71}{4} = 17.75$. Equivalently, the average of $(12+18+25+15)/4 = 17.5$ and $(18+25+15+14)/4 = 18$.",
+      "difficulty": 2,
+      "tolerance": 0.01
+    }
+  ]
+}

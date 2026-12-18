@@ -1,0 +1,529 @@
+{
+  "topic": 11,
+  "questions": [
+    {
+      "id": "t11-01",
+      "type": "SINGLE",
+      "prompt": "Which statement best describes the main difference between procedural and object-oriented programming?",
+      "options": [
+        "Procedural programs cannot use loops or conditions, OOP programs can",
+        "OOP bundles data and the operations on it into objects; procedural code keeps data and functions separate",
+        "OOP programs are always faster because methods are compiled ahead of time",
+        "Procedural programming uses classes, OOP uses only functions"
+      ],
+      "answer": 1,
+      "explanation": "In procedural programming, functions operate on data structures that are passed around. OOP packs the data and the methods that work on it into objects that cooperate by calling each other's methods. Both styles use loops and conditions inside their functions/methods.",
+      "difficulty": 1
+    },
+    {
+      "id": "t11-02",
+      "type": "MULTI",
+      "prompt": "Which of the following are usually listed as the four pillars of object-oriented programming?",
+      "options": [
+        "Abstraction",
+        "Encapsulation",
+        "Compilation",
+        "Inheritance",
+        "Polymorphism",
+        "Recursion"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "The four pillars are abstraction, encapsulation, inheritance and polymorphism. Compilation and recursion are general programming concepts, not OOP principles.",
+      "difficulty": 1
+    },
+    {
+      "id": "t11-03",
+      "type": "SINGLE",
+      "prompt": "What is the relationship between a class and an object?",
+      "options": [
+        "An object is a blueprint; a class is a concrete instance created at run time",
+        "A class and an object are two names for the same thing",
+        "A class is a blueprint (type); an object is an instance of a class with its own state",
+        "A class exists only at run time, an object only at compile time"
+      ],
+      "answer": 2,
+      "explanation": "A class describes the fields and methods of a kind of object. An object (instance) is created from the class at run time (with `new`) and has its own values for the instance fields. One class can have many objects.",
+      "difficulty": 1
+    },
+    {
+      "id": "t11-04",
+      "type": "SINGLE",
+      "prompt": "Two `BankAccount` objects both have owner \"Anna\" and balance 100. Which characteristic of an object still distinguishes them?",
+      "options": [
+        "Their identity",
+        "Their state",
+        "Their behaviour",
+        "Their class"
+      ],
+      "answer": 0,
+      "explanation": "Objects have state (field values), behaviour (methods) and identity. Here state, behaviour and class are the same, but they are still two different objects in memory: they have different identities (`a == b` is false).",
+      "difficulty": 1
+    },
+    {
+      "id": "t11-05",
+      "type": "TRUE_FALSE",
+      "prompt": "In Java, for two object references `a` and `b`, the expression `a == b` is true whenever the two objects have equal field values.",
+      "answer": false,
+      "explanation": "For references, `==` compares identity: it is true only if both variables refer to the same object. To compare content, call `equals()`, which a class must override (together with `hashCode()`) to compare its fields.",
+      "difficulty": 1
+    },
+    {
+      "id": "t11-06",
+      "type": "SINGLE",
+      "prompt": "Assume `Point` has public `int` fields `x` and `y` and a constructor that sets them. What does this code print?\n\n```java\nPoint a = new Point(1, 2);\nPoint b = a;\nb.x = 10;\nPoint c = new Point(10, 2);\nSystem.out.println(a.x + \" \" + (a == b) + \" \" + (a == c));\n```",
+      "options": [
+        "1 true false",
+        "10 false false",
+        "10 true true",
+        "10 true false"
+      ],
+      "answer": 3,
+      "explanation": "`b = a` copies the reference, so `a` and `b` are aliases of one object; `b.x = 10` changes that object, so `a.x` is 10. `a == b` is true (same object), while `c` is a different object with equal state, so `a == c` is false.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-07",
+      "type": "SINGLE",
+      "prompt": "What does this Java program print?\n\n```java\nclass Box { int value; Box(int v) { value = v; } }\n\nstatic void change(int n, Box b) {\n    n = n + 1;\n    b.value = b.value + 1;\n    b = new Box(100);\n    b.value = 200;\n}\n\nint n = 5;\nBox box = new Box(5);\nchange(n, box);\nSystem.out.println(n + \" \" + box.value);\n```",
+      "options": [
+        "6 6",
+        "5 6",
+        "5 200",
+        "6 200"
+      ],
+      "answer": 1,
+      "explanation": "Java passes arguments by value. `n` is a copy, so the caller's `n` stays 5. `b` is a copy of the reference, so `b.value + 1` changes the caller's box to 6; then `b = new Box(100)` only re-points the local copy, so 200 is written into the new object, not into the caller's box.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-08",
+      "type": "NUMERIC",
+      "prompt": "What number does this Java program print?\n\n```java\nclass Ticket {\n    static int issued = 0;\n    int number;\n    Ticket() { issued++; number = issued; }\n}\n\nTicket[] t = new Ticket[5];\nfor (int i = 0; i < 3; i++) t[i] = new Ticket();\nt[3] = t[0];\nt[4] = new Ticket();\nSystem.out.println(Ticket.issued + t[3].number + t[4].number);\n```",
+      "answer": 9,
+      "explanation": "Only four `new Ticket()` expressions run (three in the loop and one for t[4]); `t[3] = t[0]` copies a reference. So `issued` = 4, `t[3].number` = `t[0].number` = 1 and `t[4].number` = 4. The sum is 4 + 1 + 4 = 9.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-09",
+      "type": "NUMERIC",
+      "prompt": "What number does this Java program print?\n\n```java\nclass Item {\n    static int total = 0;\n    int qty = 0;\n    void add(int n) { qty += n; total += n; }\n}\n\nItem a = new Item();\nItem b = new Item();\nItem c = b;\na.add(2);\nb.add(3);\nc.add(4);\nSystem.out.println(b.qty * 100 + Item.total);\n```",
+      "answer": 709,
+      "explanation": "`c` is an alias of `b`, so `b.qty` = 3 + 4 = 7. The static `total` is shared by all objects and collects every call: 2 + 3 + 4 = 9. The result is 7 × 100 + 9 = 709.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-10",
+      "type": "SINGLE",
+      "prompt": "Inside a `static` method of class `Student`, the code uses the instance field `name` directly (without an object reference). What happens?",
+      "options": [
+        "It compiles and reads the name of the most recently created student",
+        "It compiles and reads `null`",
+        "It throws a NullPointerException at run time",
+        "It does not compile: a static method has no `this`, so it cannot use instance fields directly"
+      ],
+      "answer": 3,
+      "explanation": "A static method belongs to the class, not to an object, so there is no `this` and no particular student whose `name` could be read. The compiler reports \"non-static variable name cannot be referenced from a static context\".",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-11",
+      "type": "TRUE_FALSE",
+      "prompt": "If a Java class declares only the constructor `Student(String name)`, the compiler still adds a no-argument default constructor, so `new Student()` compiles.",
+      "answer": false,
+      "explanation": "Java generates a default (no-argument) constructor only when the class declares no constructor at all. Once any constructor is written, `new Student()` needs an explicitly declared no-arg constructor.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-12",
+      "type": "TRUE_FALSE",
+      "prompt": "In Java, the garbage collector frees an object immediately when the last reference to it disappears, so `finalize()` is a reliable place to close files.",
+      "answer": false,
+      "explanation": "Garbage collection is not deterministic: an unreachable object is freed at some unpredictable later time, or never before the program ends. `finalize()` is deprecated; resources should be released explicitly, typically with try-with-resources on `AutoCloseable` objects.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-13",
+      "type": "SINGLE",
+      "prompt": "Each `T` object prints its letter when constructed and the upper-case letter when destroyed. What does this C++ program print?\n\n```cpp\nstruct T {\n    char c;\n    T(char x) : c(x) { cout << c; }\n    ~T() { cout << (char)(c - 32); }\n};\nint main() {\n    T a('a');\n    { T b('b'); }\n    T c('c');\n}\n```",
+      "options": [
+        "abcCBA",
+        "abBcAC",
+        "abBcCA",
+        "abcABC"
+      ],
+      "answer": 2,
+      "explanation": "`a` is built, then `b` is built and destroyed at the end of its inner block (`bB`). Then `c` is built. At the end of `main`, local objects are destroyed in reverse order of construction: `c` first, then `a`. Output: a b B c C A.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-14",
+      "type": "SINGLE",
+      "prompt": "In Java, which classes can access a `protected` member of class `Animal` (in package `zoo`)?",
+      "options": [
+        "Only `Animal` itself",
+        "Only subclasses of `Animal`, wherever they are",
+        "Every class in every package",
+        "`Animal`, every class in package `zoo`, and subclasses of `Animal` in other packages"
+      ],
+      "answer": 3,
+      "explanation": "Java's `protected` is wider than in C++: it includes package access plus access from subclasses in other packages. Only `private` restricts access to the class itself, and `public` opens it to everyone.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-15",
+      "type": "MULTI",
+      "prompt": "Class `A` in package `p` has members with different access modifiers. Which members can be accessed from class `B`, which is in the same package `p` but is **not** a subclass of `A`?",
+      "options": [
+        "a `private` member",
+        "a package-private member (no modifier)",
+        "a `protected` member",
+        "a `public` member"
+      ],
+      "answer": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Package-private, protected and public members are all visible within the same package. Only private members are restricted to the declaring class itself.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-16",
+      "type": "SINGLE",
+      "prompt": "A class has `private double balance;` and a method `public void setBalance(double b) { balance = b; }`. Why is this weak encapsulation?",
+      "options": [
+        "Because private fields cannot be changed by any method",
+        "Because the setter lets any caller set any value, so the class cannot protect its invariant (for example balance >= 0)",
+        "Because a setter must always be static",
+        "Because encapsulation forbids methods that change state"
+      ],
+      "answer": 1,
+      "explanation": "Encapsulation means the class controls how its state changes. A setter that copies any value hides only the field's name; anyone can still set a negative balance. Better: `deposit` and `withdraw` methods that check the rule.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-17",
+      "type": "SINGLE",
+      "prompt": "A `Car` has an `Engine`. Which design is correct?",
+      "options": [
+        "`class Car extends Engine`",
+        "`class Engine extends Car`",
+        "`Car` has a field of type `Engine` (composition)",
+        "`Car` and `Engine` must implement the same interface"
+      ],
+      "answer": 2,
+      "explanation": "Inheritance models is-a; a car is not an engine. A has-a relationship is modelled with composition: the car holds a (private) `Engine` field and uses its public methods. \"Favour composition over inheritance.\"",
+      "difficulty": 1
+    },
+    {
+      "id": "t11-18",
+      "type": "SINGLE",
+      "prompt": "What does this Java program print?\n\n```java\nclass Animal {\n    Animal() { System.out.print(\"A\"); }\n    void speak() { System.out.print(\"a\"); }\n}\nclass Dog extends Animal {\n    Dog() { System.out.print(\"D\"); }\n    @Override void speak() { System.out.print(\"d\"); }\n}\nclass Puppy extends Dog {\n    Puppy() { System.out.print(\"P\"); }\n    @Override void speak() { super.speak(); System.out.print(\"p\"); }\n}\n\nAnimal x = new Puppy();\nx.speak();\n```",
+      "options": [
+        "PDAdp",
+        "ADPdp",
+        "ADPp",
+        "ADPap"
+      ],
+      "answer": 1,
+      "explanation": "Each constructor implicitly starts with `super()`, so constructors complete from the top down: A, D, P. `x.speak()` runs `Puppy.speak()` (dynamic type), which calls `super.speak()` = `Dog.speak()` printing d, then prints p.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-19",
+      "type": "NUMERIC",
+      "prompt": "How many times is `calls++` executed in total?\n\n```java\nclass Q {\n    static int calls = 0;\n    static class A { A() { calls++; } }\n    static class B extends A {\n        B() { calls++; }\n        B(int x) { this(); calls++; }\n    }\n    static class C extends B { C() { super(1); calls++; } }\n\n    public static void main(String[] args) {\n        new C();\n        new B();\n        System.out.println(calls);\n    }\n}\n```",
+      "answer": 6,
+      "explanation": "`new C()` runs C() → B(int) → B() (via `this()`) → A() (implicit `super()`): four constructors, 4 increments. `new B()` runs B() → A(): 2 more. Total 4 + 2 = 6.",
+      "difficulty": 3
+    },
+    {
+      "id": "t11-20",
+      "type": "SINGLE",
+      "prompt": "What does this Java program print?\n\n```java\nclass Base {\n    Base() { show(); }\n    void show() { System.out.println(\"Base\"); }\n}\nclass Derived extends Base {\n    int x = 7;\n    @Override void show() { System.out.println(x); }\n}\n\nDerived d = new Derived();\nd.show();\n```",
+      "options": [
+        "Base, then 7",
+        "7, then 7",
+        "0, then 7",
+        "Base, then Base"
+      ],
+      "answer": 2,
+      "explanation": "The `Base` constructor calls `show()`, which is dynamically bound to `Derived.show()`. But at that moment the `Derived` field initialiser (`x = 7`) has not run yet, so `x` still has its default value 0. After construction, `d.show()` prints 7. This is why calling overridable methods from constructors is dangerous.",
+      "difficulty": 3
+    },
+    {
+      "id": "t11-21",
+      "type": "MULTI",
+      "prompt": "Class `A` declares `public Number get() throws IOException`. Which declarations in subclass `B` correctly **override** it?",
+      "options": [
+        "`public Integer get()`",
+        "`Number get() throws IOException` (package-private)",
+        "`public Number get() throws Exception`",
+        "`public Number get(int x)`",
+        "`public Number get() throws java.io.FileNotFoundException`"
+      ],
+      "answer": [
+        0,
+        4
+      ],
+      "explanation": "An override may use a covariant (sub) return type (`Integer` is a `Number`) and may throw fewer or narrower checked exceptions (`FileNotFoundException` is a subclass of `IOException`). It may not reduce access (package-private < public) or throw broader checked exceptions (`Exception`). A different parameter list is an overload, not an override.",
+      "difficulty": 3
+    },
+    {
+      "id": "t11-22",
+      "type": "TRUE_FALSE",
+      "prompt": "In Java, a method declared `final` cannot be overridden in a subclass, and a class declared `final` cannot be extended.",
+      "answer": true,
+      "explanation": "`final` on a method prevents overriding (compile error in the subclass), and `final` on a class prevents subclassing (for example `java.lang.String`). On a variable it prevents reassignment.",
+      "difficulty": 1
+    },
+    {
+      "id": "t11-23",
+      "type": "TRUE_FALSE",
+      "prompt": "An abstract class in Java can have a constructor, even though `new` cannot be used on it directly.",
+      "answer": true,
+      "explanation": "Abstract classes may have fields, concrete methods and constructors. The constructor runs when a concrete subclass is created and calls `super(...)` to initialise the inherited part.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-24",
+      "type": "SINGLE",
+      "prompt": "Which statement about Java interfaces (Java 8 and later) is correct?",
+      "options": [
+        "An interface can declare instance fields that each implementing object gets a copy of",
+        "A class can implement only one interface",
+        "An interface can have constructors that run when an implementing object is created",
+        "An interface can contain `default` methods with a body, and a class can implement several interfaces"
+      ],
+      "answer": 3,
+      "explanation": "Since Java 8 interfaces may have `default` and `static` methods with bodies. Interfaces have no instance state (fields are implicitly `public static final` constants) and no constructors, and a class can implement any number of interfaces while extending only one class.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-25",
+      "type": "SINGLE",
+      "prompt": "What is the \"diamond problem\" in multiple inheritance?",
+      "options": [
+        "A class inherits from two classes that share a common base class, so it is unclear whether it gets one or two copies of the base and which inherited version of a method to use",
+        "A class inherits from itself through a cycle of superclasses",
+        "A subclass cannot call the constructor of its superclass",
+        "Two unrelated classes have methods with the same name"
+      ],
+      "answer": 0,
+      "explanation": "In the diamond Device → Scanner, Printer → Copier, the most-derived class reaches Device along two paths. Questions: duplicate base sub-objects (state) and ambiguous method versions. C++ solves the first with virtual inheritance; Java avoids it by allowing only interfaces (no state) as multiple parents.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-26",
+      "type": "NUMERIC",
+      "prompt": "How many times does the `Person` constructor run when the `TA t;` object is created?\n\n```cpp\nint built = 0;\nstruct Person   { Person() { built++; } };\nstruct Student  : Person {};\nstruct Employee : Person {};\nstruct TA : Student, Employee {};\n\nint main() {\n    TA t;\n    cout << built;\n}\n```",
+      "answer": 2,
+      "explanation": "Without `virtual` inheritance, each path of the diamond gets its own base sub-object: the `Student` part and the `Employee` part each contain a `Person`. So `Person()` runs twice and prints 2. With `struct Student : virtual Person` and `struct Employee : virtual Person`, it would run only once.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-27",
+      "type": "SINGLE",
+      "prompt": "In C++, `Scanner` and `Printer` both inherit `virtual Device`, and `Copier : Scanner, Printer`. When a `Copier` is created, which constructor initialises the shared `Device` sub-object?",
+      "options": [
+        "`Scanner`'s constructor, because it is listed first",
+        "`Printer`'s constructor, because it is listed last",
+        "Both, one after the other",
+        "The most-derived class, `Copier` (calls to `Device` in the `Scanner` and `Printer` constructors are ignored)"
+      ],
+      "answer": 3,
+      "explanation": "A virtual base class is constructed exactly once, before the non-virtual bases, and by the most-derived class. The initialisers that the intermediate classes give for the virtual base are skipped when building the more derived object.",
+      "difficulty": 3
+    },
+    {
+      "id": "t11-28",
+      "type": "SINGLE",
+      "prompt": "What happens when this Java code is compiled?\n\n```java\ninterface Flyer   { default String move() { return \"fly\"; } }\ninterface Swimmer { default String move() { return \"swim\"; } }\nclass Duck implements Flyer, Swimmer { }\n```",
+      "options": [
+        "It compiles; `new Duck().move()` returns \"fly\" because `Flyer` is listed first",
+        "It does not compile: `Duck` inherits two unrelated defaults for `move()` and must override it",
+        "It compiles; calling `move()` throws an exception at run time",
+        "It compiles; `move()` returns \"fly swim\""
+      ],
+      "answer": 1,
+      "explanation": "Java resolves default-method conflicts by: class wins, then the more specific interface wins. Here neither rule applies, so `Duck` must override `move()` itself (it may call `Flyer.super.move()` or `Swimmer.super.move()`). Otherwise the compiler reports that the types are incompatible.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-29",
+      "type": "SINGLE",
+      "prompt": "In Python, `class Copier(Scanner, Printer)` where `Scanner(Device)` and `Printer(Device)`. What is `Copier`'s method resolution order (MRO)?",
+      "options": [
+        "Copier, Scanner, Device, Printer, object",
+        "Copier, Printer, Scanner, Device, object",
+        "Copier, Scanner, Printer, Device, object",
+        "Copier, Device, Scanner, Printer, object"
+      ],
+      "answer": 2,
+      "explanation": "Python's C3 linearisation keeps each class before its parents and respects the left-to-right order of the bases. So Scanner comes before Printer, and the shared base Device comes only after both of its subclasses, followed by object.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-30",
+      "type": "SINGLE",
+      "prompt": "Which kind of polymorphism is method overloading, and when is the method chosen?",
+      "options": [
+        "Subtype polymorphism, chosen at run time",
+        "Parametric polymorphism, chosen at run time",
+        "Ad-hoc polymorphism, chosen at compile time from the static types of the arguments",
+        "Ad-hoc polymorphism, chosen at run time from the dynamic types of the arguments"
+      ],
+      "answer": 2,
+      "explanation": "Overloading (same name, different parameter lists) is ad-hoc polymorphism. The compiler picks the overload from the number and declared (static) types of the arguments. Overriding, by contrast, is subtype polymorphism resolved at run time.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-31",
+      "type": "SINGLE",
+      "prompt": "What does this Java program print?\n\n```java\nstatic void f(Object o) { System.out.println(\"Object\"); }\nstatic void f(String s) { System.out.println(\"String\"); }\n\nObject o = \"hi\";\nf(o);\nf(\"hi\");\n```",
+      "options": [
+        "String, then String",
+        "Object, then Object",
+        "String, then Object",
+        "Object, then String"
+      ],
+      "answer": 3,
+      "explanation": "Overloads are chosen at compile time from the static type. `o` is declared as `Object`, so `f(Object)` is chosen even though it refers to a `String`. The literal `\"hi\"` has static type `String`, so `f(String)` is chosen.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-32",
+      "type": "NUMERIC",
+      "prompt": "What number does this Java program print?\n\n```java\nclass P { int v = 1; int get() { return v; } }\nclass Q extends P { int v = 2; @Override int get() { return v; } }\n\nP p = new Q();\nSystem.out.println(p.v * 10 + p.get());\n```",
+      "answer": 12,
+      "explanation": "Fields are not polymorphic: `p.v` uses the static type `P`, so it is 1. Methods are: `p.get()` runs `Q.get()` (dynamic type), which returns `Q`'s field `v` = 2. Result: 1 × 10 + 2 = 12.",
+      "difficulty": 3
+    },
+    {
+      "id": "t11-33",
+      "type": "NUMERIC",
+      "prompt": "What number does this Java program print?\n\n```java\nclass Shape { int area() { return 0; } }\nclass Rect extends Shape {\n    int w, h;\n    Rect(int w, int h) { this.w = w; this.h = h; }\n    @Override int area() { return w * h; }\n}\nclass Square extends Rect { Square(int s) { super(s, s); } }\nclass Tri extends Shape {\n    int b, h;\n    Tri(int b, int h) { this.b = b; this.h = h; }\n    @Override int area() { return b * h / 2; }\n}\n\nShape[] shapes = { new Rect(2, 5), new Square(3), new Tri(4, 3), new Shape() };\nint sum = 0;\nfor (Shape s : shapes) sum += s.area();\nSystem.out.println(sum);\n```",
+      "answer": 25,
+      "explanation": "Dynamic binding picks each object's `area()`: Rect 2 × 5 = 10; Square inherits Rect's `area()` with w = h = 3, giving 9; Tri 4 × 3 / 2 = 6; plain Shape returns 0. Sum: 10 + 9 + 6 + 0 = 25.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-34",
+      "type": "NUMERIC",
+      "prompt": "What number does this C++ program print?\n\n```cpp\nstruct A {\n    int f() { return 1; }\n    virtual int g() { return 10; }\n};\nstruct B : A {\n    int f() { return 2; }\n    int g() override { return 20; }\n};\nint main() {\n    B b;\n    A* p = &b;\n    cout << p->f() + p->g();\n}\n```",
+      "answer": 21,
+      "explanation": "`f` is not virtual, so it is bound statically by the pointer type `A*`: `A::f()` returns 1. `g` is virtual, so it is bound dynamically to the object's type: `B::g()` returns 20. 1 + 20 = 21.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-35",
+      "type": "NUMERIC",
+      "prompt": "What number does this Java program print?\n\n```java\nstatic void swap(int[] arr, int i, int j) { int t = arr[i]; arr[i] = arr[j]; arr[j] = t; }\nstatic void reset(int[] arr) { arr = new int[]{0, 0, 0}; }\n\nint[] a = {1, 2, 3};\nswap(a, 0, 2);\nreset(a);\nSystem.out.println(a[0] * 100 + a[1] * 10 + a[2]);\n```",
+      "answer": 321,
+      "explanation": "Arrays are objects, and the method receives a copy of the reference. `swap` changes the shared array to {3, 2, 1}. `reset` only re-points its local parameter to a new array, so the caller's array is unchanged. 3 × 100 + 2 × 10 + 1 = 321.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-36",
+      "type": "SINGLE",
+      "prompt": "Given `class Animal {}`, `class Dog extends Animal {}`, `class Cat extends Animal {}` and `Animal x = new Cat();`, which statement **compiles but throws a `ClassCastException` at run time**?",
+      "options": [
+        "`Dog d = (Dog) x;`",
+        "`Dog d = x;`",
+        "`Animal y = new Dog();`",
+        "`Cat c = (Cat) x;`"
+      ],
+      "answer": 0,
+      "explanation": "`(Dog) x` is a legal downcast for the compiler (an `Animal` might be a `Dog`), but at run time the object is a `Cat`, so a ClassCastException is thrown. `Dog d = x;` does not compile (missing cast); the upcast and the cast to `Cat` are fine.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-37",
+      "type": "TRUE_FALSE",
+      "prompt": "Upcasting (for example `Animal a = new Dog();`) requires an explicit cast in Java, and after it `a.speak()` calls `Animal`'s version of `speak()`.",
+      "answer": false,
+      "explanation": "Upcasting is implicit and always safe. It only changes the static type, not the object: an overridden `speak()` still runs `Dog`'s version because of dynamic binding. What you lose is access to Dog-only methods through `a`.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-38",
+      "type": "MULTI",
+      "prompt": "Which of these are resolved (bound) at **compile time** in Java?",
+      "options": [
+        "Choosing among overloaded methods",
+        "Choosing which overriding instance method runs",
+        "Calls to static methods",
+        "Reading a field through a reference",
+        "Checking whether a downcast succeeds"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Overload selection, static method calls and field access all use the static (declared) type at compile time. Choosing an overridden instance method uses dynamic binding, and checking a downcast happens at run time (possibly throwing ClassCastException).",
+      "difficulty": 3
+    },
+    {
+      "id": "t11-39",
+      "type": "SINGLE",
+      "prompt": "How is dynamic (late) binding usually implemented for virtual methods in C++ (and for instance methods in the JVM)?",
+      "options": [
+        "The compiler copies the method body into every call site",
+        "Each object stores a hidden pointer to its class's virtual method table, and a call looks up the method's slot in that table at run time",
+        "The program searches all classes by method name each time a method is called",
+        "The method is chosen from the declared type of the pointer"
+      ],
+      "answer": 1,
+      "explanation": "With a vtable, each class with virtual methods has a table of function pointers, and each object has a vptr to its class's table. An overriding subclass puts its own function into the same slot, so `p->speak()` jumps to the right version for the object's real class.",
+      "difficulty": 2
+    },
+    {
+      "id": "t11-40",
+      "type": "SINGLE",
+      "prompt": "In a UML class diagram, how is **composition** (a strong whole/part relationship) drawn?",
+      "options": [
+        "A dashed line with a hollow triangle",
+        "A solid line with a hollow triangle at the superclass",
+        "A solid line with a hollow diamond at the whole",
+        "A solid line with a filled diamond at the whole"
+      ],
+      "answer": 3,
+      "explanation": "Composition uses a filled (black) diamond at the whole: the part belongs to one whole and is destroyed with it. A hollow diamond is aggregation, a solid line with a hollow triangle is generalisation (inheritance), and a dashed line with a hollow triangle is realisation (implementing an interface).",
+      "difficulty": 1
+    },
+    {
+      "id": "t11-41",
+      "type": "SINGLE",
+      "prompt": "In a UML class diagram, what does the attribute `# name : String` mean?",
+      "options": [
+        "A public attribute",
+        "A protected attribute",
+        "A static attribute",
+        "A private attribute"
+      ],
+      "answer": 1,
+      "explanation": "UML visibility markers: `+` public, `-` private, `#` protected, `~` package. Static members are shown underlined, not with a symbol.",
+      "difficulty": 1
+    },
+    {
+      "id": "t11-42",
+      "type": "SINGLE",
+      "prompt": "`Square extends Rectangle`, and `Square` overrides `setWidth` and `setHeight` so that both sides stay equal. A method does `r.setWidth(5); r.setHeight(4); return r.area();`. Which design principle does `Square` violate?",
+      "options": [
+        "The Liskov substitution principle: code written for `Rectangle` returns 16 instead of 20 when given a `Square`",
+        "The single responsibility principle: `Square` has two setters",
+        "The interface segregation principle: `Square` has too many interfaces",
+        "None: a square is a rectangle in mathematics, so the design is correct"
+      ],
+      "answer": 0,
+      "explanation": "LSP requires that a subclass object can replace a superclass object without breaking callers. Callers of a mutable `Rectangle` expect width and height to be independent; with a `Square`, `setHeight(4)` also changes the width, so the area is 16 instead of 20.",
+      "difficulty": 2
+    }
+  ]
+}
