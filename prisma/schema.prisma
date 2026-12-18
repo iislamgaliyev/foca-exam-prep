@@ -1,0 +1,245 @@
+// FOCA Exam Prep data model. See agent-docs/plan.md ("Data model").
+//
+// Shared content (Topic, LessonSection, Question) is written by `prisma/seed.ts`
+// and is the same for every user. Everything else is per user and carries a
+// `userId`; the seed script never touches those tables.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Enums
+// ---------------------------------------------------------------------------
+
+enum Category {
+  INFORMATICS // topics 1–12: Informatics and Natural Science
+  ECONOMICS // topics 13–22: Human and Economic Knowledge
+}
+
+enum QuestionType {
+  SINGLE
+  MULTI
+  TRUE_FALSE
+  NUMERIC
+}
+
+enum Role {
+  ADMIN
+  STUDENT
+}
+
+enum TopicStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  LEARNT
+  MASTERED
+}
+
+enum QuizKind {
+  LEARN
+  REVIEW
+}
+
+// ---------------------------------------------------------------------------
+// Shared content
+// ---------------------------------------------------------------------------
+
+model Topic {
+  id               String       @id @default(cuid())
+  number           Int          @unique
+  slug             String       @unique
+  title            String
+  category         Category
+  summary          String
+  estimatedMinutes Int
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  sections     LessonSection[]
+  questions    Question[]
+  progress     TopicProgress[]
+  quizAttempts QuizAttempt[]
+  notes        Note[]
+  reviews      Review[]
+}
+
+model LessonSection {
+  id       String @id @default(cuid())
+  topicId  String
+  // Stable key within the topic (derived from the "## " heading). The seed
+  // upserts by (topicId, slug) so read progress survives content edits.
+  slug     String
+  order    Int
+  title    String
+  markdown String
+
+  topic Topic         @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  reads SectionRead[]
+
+  @@unique([topicId, slug])
+  @@index([topicId, order])
+}
+
+model Question {
+  id          String       @id @default(cuid())
+  topicId     String
+  // Stable key within the topic (the `id` field in the quiz JSON).
+  key         String
+  type        QuestionType
+  prompt      String
+  // SINGLE / MULTI: string[] of choices; TRUE_FALSE / NUMERIC: null.
+  options     Json?
+  // SINGLE: index; MULTI: index[]; TRUE_FALSE: boolean; NUMERIC: number.
+  // Never sent to the client before the answer is submitted.
+  answer      Json
+  // NUMERIC only: accepted absolute deviation from `answer`.
+  tolerance   Float?
+  explanation String
+  difficulty  Int          @default(2)
+
+  topic Topic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@unique([topicId, key])
+}
+
+// ---------------------------------------------------------------------------
+// Accounts (Auth.js v5 with the Prisma adapter, database sessions)
+// ---------------------------------------------------------------------------
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String
+  passwordHash  String
+  role          Role      @default(STUDENT)
+  active        Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  lastLoginAt   DateTime?
+  // Fields the Auth.js adapter expects on a user; unused by the credentials flow.
+  emailVerified DateTime?
+  image         String?
+
+  sessions     Session[]
+  sectionReads SectionRead[]
+  progress     TopicProgress[]
+  quizAttempts QuizAttempt[]
+  notes        Note[]
+  reviews      Review[]
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  email     String
+  ip        String
+  success   Boolean
+  createdAt DateTime @default(now())
+
+  @@index([email, createdAt])
+  @@index([ip, createdAt])
+}
+
+// ---------------------------------------------------------------------------
+// Per-user progress
+// ---------------------------------------------------------------------------
+
+model SectionRead {
+  id        String   @id @default(cuid())
+  userId    String
+  sectionId String
+  readAt    DateTime @default(now())
+
+  user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  section LessonSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, sectionId])
+  @@index([sectionId])
+}
+
+model TopicProgress {
+  id                String      @id @default(cuid())
+  userId            String
+  topicId           String
+  status            TopicStatus @default(NOT_STARTED)
+  startedAt         DateTime?
+  completedAt       DateTime?
+  // Learning time accumulated while the timer was running (excludes the
+  // current run, which is now - timerRunningSince).
+  activeSeconds     Int         @default(0)
+  timerRunningSince DateTime?
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic Topic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, topicId])
+  @@index([topicId])
+}
+
+model QuizAttempt {
+  id          String   @id @default(cuid())
+  userId      String
+  topicId     String
+  kind        QuizKind
+  score       Int
+  total       Int
+  passed      Boolean
+  // Per-question record: question id, the answer given, correct or not.
+  answers     Json
+  durationSec Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic Topic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@index([userId, topicId, createdAt])
+  @@index([topicId])
+}
+
+model Note {
+  id        String   @id @default(cuid())
+  userId    String
+  topicId   String
+  // Markdown fields: "What I learnt", "Notes for future", "My mistakes".
+  learned   String   @default("")
+  future    String   @default("")
+  mistakes  String   @default("")
+  updatedAt DateTime @updatedAt
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic Topic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, topicId])
+  @@index([topicId])
+}
+
+model Review {
+  id          String    @id @default(cuid())
+  userId      String
+  topicId     String
+  stage       Int // 1–3: due 3, 5, then 7 days after the previous step
+  dueAt       DateTime
+  completedAt DateTime?
+  passed      Boolean?
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic Topic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@index([userId, dueAt])
+  @@index([topicId])
+}

@@ -1,0 +1,184 @@
+# FOCA Exam Prep — Study Tracker App (plan)
+
+## Context
+Final exam (Business Informatics BSc, University of Debrecen) on **January 7, 2027**; today is Dec 18, 2026 → **20 days** for **22 topics** ([topics.md](../topics.md)). The app should: teach each topic with well-organized, example-rich lessons; quiz to check understanding; schedule spaced reviews; track time and progress. Only authorized users can use it. Project folder is empty except `topics.md`.
+
+Decisions made: Next.js + **PostgreSQL everywhere** (Docker locally, Railway managed Postgres in production; chosen over SQLite because Railway's container disk is wiped on every deploy); **deployed to Railway**; **multiple users, each with their own progress**; **email + password login, accounts created by an admin only (no public signup)**; lessons & quizzes written once by Claude, stored in the DB and shared by all users (no runtime AI); review schedule 3 → 5 → 7 days.
+
+## Core rules
+- **Access**: every page and server action requires a logged-in user, except `/login`. Users can't register themselves; an admin creates their accounts.
+- **Topic is "Learnt"** (per user) only when all 3 steps are done: ① every lesson section read, ② quiz passed, ③ notes written (all three fields non-empty: *What I learnt*, *Notes for future*, *My mistakes*).
+- **Timer**: starts on "Start learning"; stored server-side as timestamps (survives reload/close); auto-pauses when tab hidden or idle 5 min, resumes on return; manual pause available; **stops permanently when the topic becomes Learnt**. Review time tracked separately.
+- **Quiz**: 20 random questions from a bank of ~35 per topic (minimum 30); pass ≥ 80% (16 of 20 correct). Explanation shown after each answer. Wrong answers are auto-prefilled into the "My mistakes" note draft.
+- **Spaced review**: after Learnt → review in 3 days; pass → 5 days; pass → 7 days; then "mastered". Failed review → back in 1 day, same stage. Any review that would land after Jan 6 is pulled to Jan 6 (final review day).
+- **Suggested pace**: finish all new topics by ~Dec 31 (~2/day), leaving the last week for reviews. Dashboard shows "on track / behind".
+
+## Tech stack
+Next.js 15 (App Router, Server Actions) · TypeScript · Prisma + PostgreSQL 16 (`docker-compose.yml` locally, Railway Postgres in production; native enums and `Json` columns) · **Auth.js v5 (credentials provider, database sessions via Prisma adapter) + bcrypt + zod** · Tailwind CSS + shadcn/ui · `react-markdown` + `remark-gfm` + `remark-math`/`rehype-katex` (formulas) + Mermaid (diagrams) + Shiki (code) · Recharts (stats) · Vitest (unit tests).
+
+## Data model (`prisma/schema.prisma`)
+Shared content:
+- `Topic` — number, slug, title, category (INFORMATICS | ECONOMICS), summary, estimatedMinutes
+- `LessonSection` — topicId, order, title, markdown
+- `Question` — topicId, type (SINGLE | MULTI | TRUE_FALSE | NUMERIC), prompt, options (JSON), answer (JSON), tolerance (numeric), explanation, difficulty
+
+Accounts:
+- `User` — email (unique), name, passwordHash, role (ADMIN | STUDENT), active, createdAt, lastLoginAt
+- `Session` — Auth.js session table (sessionToken, userId, expires)
+- `LoginAttempt` — email, ip, success, createdAt (used for rate limiting)
+
+Per-user progress (every one has `userId`, unique on `(userId, topicId)` / `(userId, sectionId)` where relevant):
+- `SectionRead` — userId, sectionId, readAt
+- `TopicProgress` — userId, topicId, status (NOT_STARTED | IN_PROGRESS | LEARNT | MASTERED), startedAt, completedAt, activeSeconds, timerRunningSince
+- `QuizAttempt` — userId, topicId, kind (LEARN | REVIEW), score, total, passed, answers (JSON), durationSec, createdAt
+- `Note` — userId, topicId, learned, future, mistakes (Markdown), updatedAt
+- `Review` — userId, topicId, stage (1–3), dueAt, completedAt, passed
+
+## Content (the biggest part)
+- Authored as files, seeded into the DB by `prisma/seed.ts` (re-runnable without wiping progress or users):
+  - `content/lessons/NN-slug.md` — split into sections by `## ` headings
+  - `content/quizzes/NN-slug.json` — question bank
+- Each lesson has the same structure: **Overview & key terms → concept sections, each with definition, intuition, worked example(s), common pitfalls → formula/cheat sheet → "How it's asked in the exam" → summary**. Callout boxes for *Example*, *Exam tip*, *Watch out*.
+- Calculation-heavy topics (4, 5, 6, 7, 13, 14, 22) get step-by-step numerical examples and NUMERIC quiz questions. Topics 1–2 get SQL and relational-algebra examples, ER and normalization walkthroughs. Topics 9–12 get diagrams and code snippets.
+- Written in batches (milestones M9–M12) so you can start studying early.
+
+## Pages / UX
+Cream theme: background `#FBF7EF`, cards `#FFFDF8`, ink `#3A332B`, terracotta accent `#C9714A`, sage success `#7A9A6E`, soft amber for "due". Serif headings (Fraunces), body text in Inter, generous spacing, rounded cards, subtle shadows.
+- `/login` — centred cream card: email, password, "show password", clear error messages; no signup link.
+- `/` **Dashboard** — countdown to Jan 7, overall progress ring (x/22), "Today" panel (reviews due + suggested next topics), pace indicator, total study time, streak, progress by category.
+- `/topics` — grid of 22 topic cards grouped by category, each with a status chip, 3-step checklist dots, time spent, next review date; filter and search.
+- `/topics/[slug]` **Learn view** — sticky top bar with timer and step checklist; left sidebar with section TOC and read checkmarks; reading pane (a section is marked read when scrolled to its end, or with a "Mark read" button); tabs: **Lesson · Quiz · Notes**.
+- Quiz screen: one question at a time, instant feedback and explanation, results summary, retry.
+- Notes tab: three Markdown fields with autosave and preview.
+- `/reviews` — review queue (due today / overdue / upcoming) that launches a review quiz.
+- `/stats` — time per topic, quiz score history, daily study-time chart.
+- `/account` — change password.
+- `/admin/users` (ADMIN only) — list users and their overall progress; create user (email, name, temporary password); deactivate/reactivate; reset password.
+- User menu in the sidebar: name, Account, Admin (if admin), Log out.
+
+## Code layout
+```
+app/login                                 login page
+app/(app)/(dashboard, topics, reviews, stats, account)   protected pages
+app/(app)/admin/users                     admin-only pages
+app/actions/*.ts                          server actions (timer, quiz, notes, progress, users), each checks the session
+auth.ts, middleware.ts                    Auth.js config + route protection
+lib/auth-guard.ts                         requireUser() / requireAdmin() helpers
+lib/scheduler.ts                          review-interval logic (pure, tested)
+lib/progress.ts                           "is learnt" evaluation, timer math (pure, tested)
+lib/quiz.ts                               question sampling + grading (pure, tested)
+components/ui/*                           shadcn components, themed
+components/lesson/*                       Markdown renderer, callouts, Mermaid, TOC
+content/lessons, content/quizzes          authored material
+prisma/schema.prisma, prisma/migrations, prisma/seed.ts
+scripts/create-user.ts                    CLI: npm run user:create -- --email … --name … [--admin]
+docker-compose.yml                        local Postgres
+railway.json (or Dockerfile)              build/start config; start runs `prisma migrate deploy` then `next start`
+app/api/health/route.ts                   health check (DB ping)
+agent-docs/deployment.md                  Railway setup guide
+```
+
+## Milestones
+**First step after approval:** create `agent-docs/` in the project root and save this plan there as `agent-docs/plan.md`. That file becomes the progress tracker.
+
+**Rules for agents:** start at the first unchecked milestone. Check off a task (`[x]`) only once it works. Check off a milestone only after every task in it is done and its "Done when" check passes. Don't skip ahead, except that content milestones (M9–M12) may run in parallel with M4–M8 once M3 is done. Every server action and page that touches progress must use `requireUser()` and filter by `userId`.
+
+- [x] **M0 — Project setup**
+  - [x] Create `agent-docs/plan.md` (this file)
+  - [x] Scaffold Next.js 15 + TypeScript, ESLint, Vitest; `git init` and add `.gitignore` (excluding `.env*` but not `.env.example`)
+  - [x] `docker-compose.yml` with Postgres 16 and a named volume; `npm run db:up` script
+  - [x] Install Tailwind and shadcn/ui; apply the cream theme tokens and fonts (Fraunces, Inter)
+  - [x] App shell: sidebar navigation (Dashboard, Topics, Reviews, Stats) and a layout with the exam countdown in the header
+  - *Done when:* `npm run dev` shows the themed, empty shell, and `npm run build` passes
+  - Notes: the Docker Postgres is published on host port **5433** (override with `DB_PORT`) so it never clashes with a locally installed Postgres on 5432; user/password/db are `foca`/`foca`/`foca_exam`, so M1's `.env.example` should use `postgresql://foca:foca@localhost:5433/foca_exam`. The countdown (`lib/exam.ts`) counts calendar days in the Europe/Budapest time zone and takes `now`. `npm run build` uses webpack (`next build`); Turbopack is used for `npm run dev` only.
+
+- [x] **M1 — Database and seed pipeline**
+  - [x] Prisma schema (provider `postgresql`) with all models (see Data model), including users, sessions and `userId` on all progress tables; first migration created with `prisma migrate dev`
+  - [x] `prisma/seed.ts`: parse `content/lessons/*.md` into sections and `content/quizzes/*.json` into questions; upsert by slug without touching users or progress
+  - [x] Seed all 22 topics (title, category, summary) from topics.md, using a placeholder lesson where content isn't written yet
+  - [x] `.env.example` with `DATABASE_URL` and `AUTH_SECRET`
+  - [x] `npm run db:seed` script (wraps `prisma db seed`)
+  - *Done when:* with Docker Postgres running, `npm run db:seed` runs twice without errors, and the database has 22 topics
+  - Notes:
+    - **Prisma 6.19** (pinned `^6`; npm's `latest` tag points at an 8.0 RC). CLI config lives in `prisma.config.ts`, which loads `.env` through `dotenv` and sets the seed command (`tsx prisma/seed.ts`). `postinstall` runs `prisma generate`. Client singleton: `lib/db.ts`.
+    - **Topic metadata**: number, category and summary (the official exam question text) are parsed from `topics.md`; slug, short title and `estimatedMinutes` come from `content/topics.json`. Both must list topics 1–22. Content files are named `NN-slug.md` / `NN-slug.json` with the slug from that manifest; a file that matches no topic fails the seed.
+    - **Stable keys so progress survives re-seeding**: `LessonSection` has a `slug` (from its `## ` heading, unique per topic) and `Question` has a `key` (the `id` in the quiz JSON, unique per topic). The seed upserts by these and deletes only sections/questions that were removed from the files. Renaming a heading therefore resets that section's read state; reordering or editing the text doesn't. The placeholder section's slug is `coming-soon` and it is removed once a real lesson exists.
+    - **Lesson splitting** (`lib/content.ts`): a leading `# ` title is dropped, text before the first `## ` becomes an "Introduction" section, `###` and deeper stay inside their section, and `## ` lines inside fenced code blocks don't split.
+    - **Quiz JSON format**: `{ "topic": N, "questions": [{ "id", "type", "prompt", "options"?, "answer", "tolerance"?, "explanation", "difficulty"? }] }`. `answer` is an option index (SINGLE), an array of indexes (MULTI), a boolean (TRUE_FALSE) or a number (NUMERIC, with `tolerance`, default 0). `difficulty` is 1–3 (default 2). Validated with zod; a bank under 30 questions only prints a warning so partial content can be seeded.
+    - `User` also has `emailVerified` and `image` (unused) because the Auth.js Prisma adapter expects them; M2 may add the adapter's `Account`/`VerificationToken` tables if the adapter needs them.
+
+- [ ] **M2 — Authentication and user management**
+  - [ ] Auth.js v5: credentials provider (email + bcrypt password check, inactive users rejected), Prisma adapter, database sessions (30-day expiry), `lastLoginAt` updated on login
+  - [ ] `middleware.ts` redirects every route except `/login` and static assets to `/login`; `requireUser()` and `requireAdmin()` helpers used in all server actions
+  - [ ] `/login` page in the cream style, with zod validation and a generic "invalid email or password" error; logout from the user menu
+  - [ ] Rate limiting: 5 failed attempts per email/IP in 15 minutes → locked out for 15 minutes (`LoginAttempt` table)
+  - [ ] `scripts/create-user.ts` (`npm run user:create`) to make the first admin from the terminal
+  - [ ] `/admin/users`: create user, deactivate/reactivate, reset password; non-admins get 404
+  - [ ] `/account`: change own password (current password required)
+  - [ ] Unit tests: password hashing/verification, rate-limit logic, role guards
+  - *Done when:* signed out, every page redirects to `/login`; the CLI-created admin can log in and create a student; the student can log in but can't open `/admin`; a deactivated user can't log in; tests pass
+
+- [ ] **M3 — Topics list and lesson reader**
+  - [ ] `/topics` grid grouped by category, with status chip, step dots, search and filter (per logged-in user)
+  - [ ] Markdown renderer: GFM tables, KaTeX formulas, Mermaid diagrams, Shiki code highlighting, and Example / Exam tip / Watch out callouts
+  - [ ] Learn view `/topics/[slug]` with TOC sidebar and Lesson · Quiz · Notes tabs
+  - [ ] Read tracking per user: a section counts as read when scrolled to its end or marked read with a button; show read progress
+  - *Done when:* a sample lesson renders tables, formulas, diagrams and callouts correctly; read state survives a reload and differs between two users
+
+- [ ] **M4 — Study timer**
+  - [ ] "Start learning" button starts the timer; status changes to IN_PROGRESS
+  - [ ] Server-side timestamps (`timerRunningSince`, `activeSeconds`) per user; manual pause and resume
+  - [ ] Auto-pause when the tab is hidden or after 5 minutes idle, and resume on return; pause the running timer on logout
+  - [ ] Unit tests for timer maths in `lib/progress.ts`
+  - *Done when:* time keeps counting correctly across reloads and pauses, and tests pass
+
+- [ ] **M5 — Quiz engine**
+  - [ ] `lib/quiz.ts`: draw 20 random questions (or the whole bank if it has fewer); grade SINGLE, MULTI, TRUE_FALSE and NUMERIC (with tolerance) on the server only (answers are never sent to the client before submission); unit tests
+  - [ ] Quiz screen: one question at a time, instant feedback with explanation, results summary, retry
+  - [ ] Save each `QuizAttempt` for the user; pass mark 80%
+  - *Done when:* you can complete a quiz, the attempt is saved, and tests pass
+
+- [ ] **M6 — Notes and the "Learnt" rule**
+  - [ ] Notes tab with three Markdown fields (What I learnt / Notes for future / My mistakes), autosave and preview
+  - [ ] Copy wrong quiz answers into the "My mistakes" draft
+  - [ ] Learnt check: all sections read, quiz passed, and all three notes non-empty → status LEARNT, timer stops for good, first review created; unit tests
+  - [ ] Step checklist in the Learn view's top bar updates live
+  - *Done when:* finishing all three steps marks the topic Learnt, stops the timer and creates a review due in 3 days
+
+- [ ] **M7 — Spaced reviews**
+  - [ ] `lib/scheduler.ts`: 3 → 5 → 7 days, then MASTERED; a failed review returns the next day at the same stage; reviews after Jan 6 move to Jan 6; unit tests
+  - [ ] `/reviews` page: due today, overdue and upcoming; launch a review quiz (time tracked separately)
+  - [ ] Dev-only "now" override so the schedule can be tested
+  - *Done when:* the full review cycle works through the "now" override, and tests pass
+
+- [ ] **M8 — Dashboard and stats**
+  - [ ] Dashboard: countdown, progress ring, Today panel (reviews due and suggested next topics), on-track / behind indicator, total time, streak, progress by category
+  - [ ] `/stats`: time per topic, quiz score history, daily study-time chart
+  - [ ] Admin user list shows each user's progress (x/22 learnt, total time)
+  - [ ] UI polish pass: empty states, loading states, responsive layout, keyboard-friendly quiz
+  - *Done when:* the dashboard shows real data after studying one topic
+
+- [ ] **M9 — Content batch 1 (topics 1–5)**: lessons and quiz banks (~35 questions each, minimum 30) for Databases ×3, Least squares/interpolation, Non-linear equations
+- [ ] **M10 — Content batch 2 (topics 6–11)**: Hypothesis testing, Regression and time series, Security concepts, Cryptography, Procedural programming, OOP
+- [ ] **M11 — Content batch 3 (topics 12–17)**: Operating systems, Present value and bonds, Stocks and ratios, IFRS, Product and pricing, Promotion and distribution
+- [ ] **M12 — Content batch 4 (topics 18–22)**: Leadership, Organizational structure, EU, Management control, Responsibility centers
+  - Every content batch must: follow the lesson template, include worked examples in every concept section, have at least 30 questions per topic (about 35 is the target) each with an explanation, re-seed cleanly, and render without errors
+
+- [ ] **M13 — Railway deployment**
+  - [ ] Production config: start command runs `prisma migrate deploy && next start`, using Railway's `PORT`; Node version pinned
+  - [ ] `/api/health` endpoint (checks the DB connection) set as Railway's health check
+  - [ ] Production env vars: `DATABASE_URL` (from the Railway Postgres service), `AUTH_SECRET`, `AUTH_URL`, `AUTH_TRUST_HOST=true`; secure cookies in production
+  - [ ] Seeding content in production: a one-off `npm run db:seed` (via `railway run` or a deploy step), safe to re-run whenever content changes
+  - [ ] Creating the first admin in production with `railway run npm run user:create -- --admin`
+  - [ ] `agent-docs/deployment.md`: step-by-step Railway setup (create project, add Postgres, link the GitHub repo, set variables, first deploy, seed, create admin), plus how to back up and restore with `pg_dump`
+  - *Done when:* the deployed URL redirects to `/login`, the admin can log in and create a student, the student's progress survives a redeploy, and `/api/health` returns 200
+
+- [ ] **M14 — Final verification**: run the full end-to-end walkthrough below locally and as a smoke test on the deployed app, then `npm run build`, `npm run lint` and `npm run test` must all pass
+
+## Verification
+- `npm run test` — Vitest for scheduler (3/5/7 progression, fail → +1 day, clamp to Jan 6), learnt rules, timer math (pause/resume, idle), quiz grading (incl. numeric tolerance, multi-select), password hashing, rate limiting, role guards.
+- `npx prisma db seed` → check all 22 topics, their sections and ≥ 30 questions each load.
+- Auth walkthrough: signed out → redirected to `/login`; `npm run user:create -- --admin` → admin logs in → creates a student → student logs in, can't reach `/admin/users`, can't call admin actions; 6 wrong passwords → locked out; deactivated user is rejected.
+- Study walkthrough (as the student, in the browser): start a topic → timer runs → read every section → pass the quiz → write notes → status becomes Learnt, timer stops, review appears 3 days later (tested by shifting a dev-only "now" override). Log in as a second user and confirm their progress is separate. Check that Markdown, formulas and Mermaid render, and take screenshots of the cream UI.
+- Deployment: after a redeploy on Railway, users and progress are still there; `/api/health` returns 200; logins use secure cookies over HTTPS.
+- `npm run build` and `npm run lint` pass cleanly.

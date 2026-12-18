@@ -1,0 +1,134 @@
+[
+  {
+    "number": 1,
+    "slug": "relational-model",
+    "title": "Database systems and the relational model",
+    "estimatedMinutes": 90
+  },
+  {
+    "number": 2,
+    "slug": "er-model-normalization",
+    "title": "ER modelling, normalization and SQL",
+    "estimatedMinutes": 120
+  },
+  {
+    "number": 3,
+    "slug": "data-management-sdlc",
+    "title": "Data management in the SDLC and database administration",
+    "estimatedMinutes": 75
+  },
+  {
+    "number": 4,
+    "slug": "least-squares-interpolation",
+    "title": "Least squares and interpolation",
+    "estimatedMinutes": 120
+  },
+  {
+    "number": 5,
+    "slug": "nonlinear-equations",
+    "title": "Numerical solution of non-linear equations",
+    "estimatedMinutes": 120
+  },
+  {
+    "number": 6,
+    "slug": "hypothesis-testing",
+    "title": "Hypothesis testing",
+    "estimatedMinutes": 120
+  },
+  {
+    "number": 7,
+    "slug": "regression-time-series",
+    "title": "Regression and time series analysis",
+    "estimatedMinutes": 120
+  },
+  {
+    "number": 8,
+    "slug": "computer-security",
+    "title": "Computer security: objectives, threats and controls",
+    "estimatedMinutes": 75
+  },
+  {
+    "number": 9,
+    "slug": "cryptography-pki",
+    "title": "Cryptography, digital signatures and PKI",
+    "estimatedMinutes": 90
+  },
+  {
+    "number": 10,
+    "slug": "procedural-programming",
+    "title": "Procedural programming",
+    "estimatedMinutes": 90
+  },
+  {
+    "number": 11,
+    "slug": "object-oriented-programming",
+    "title": "Object-oriented programming",
+    "estimatedMinutes": 75
+  },
+  {
+    "number": 12,
+    "slug": "operating-systems",
+    "title": "Operating systems",
+    "estimatedMinutes": 105
+  },
+  {
+    "number": 13,
+    "slug": "present-value-bonds",
+    "title": "Present value, annuities and bonds",
+    "estimatedMinutes": 120
+  },
+  {
+    "number": 14,
+    "slug": "stocks-financial-ratios",
+    "title": "Stock pricing and financial ratios",
+    "estimatedMinutes": 120
+  },
+  {
+    "number": 15,
+    "slug": "ifrs-reporting",
+    "title": "Financial reporting under IFRS",
+    "estimatedMinutes": 105
+  },
+  {
+    "number": 16,
+    "slug": "product-pricing",
+    "title": "Product policy and pricing",
+    "estimatedMinutes": 75
+  },
+  {
+    "number": 17,
+    "slug": "promotion-distribution",
+    "title": "Promotion and distribution",
+    "estimatedMinutes": 75
+  },
+  {
+    "number": 18,
+    "slug": "leadership",
+    "title": "Leadership and leadership theories",
+    "estimatedMinutes": 75
+  },
+  {
+    "number": 19,
+    "slug": "organizational-structure",
+    "title": "Organizational structure and design",
+    "estimatedMinutes": 75
+  },
+  {
+    "number": 20,
+    "slug": "european-union",
+    "title": "European integration and EU institutions",
+    "estimatedMinutes": 75
+  },
+  {
+    "number": 21,
+    "slug": "management-control",
+    "title": "Management control systems",
+    "estimatedMinutes": 75
+  },
+  {
+    "number": 22,
+    "slug": "responsibility-centers",
+    "title": "Responsibility centers",
+    "estimatedMinutes": 105
+  }
+]

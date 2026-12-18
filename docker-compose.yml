@@ -1,0 +1,24 @@
+# Local development database. Production uses Railway's managed Postgres.
+# Start with `npm run db:up`, stop with `npm run db:down` (data is kept in the named volume).
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: foca-exam-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: foca
+      POSTGRES_PASSWORD: foca
+      POSTGRES_DB: foca_exam
+    ports:
+      # Host port 5433 by default so it never clashes with a locally installed Postgres on 5432.
+      - "${DB_PORT:-5433}:5432"
+    volumes:
+      - foca-exam-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U foca -d foca_exam"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  foca-exam-pgdata:
