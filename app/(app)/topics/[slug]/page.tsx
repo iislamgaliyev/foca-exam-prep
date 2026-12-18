@@ -1,0 +1,125 @@
+import "katex/dist/katex.min.css";
+
+import { BookOpen, ClipboardCheck, NotebookPen } from "lucide-react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+
+import { EmptyState } from "@/components/app-shell/empty-state";
+import { LearnTabs } from "@/components/lesson/learn-tabs";
+import { LearnTopBar } from "@/components/lesson/learn-top-bar";
+import { LessonMarkdown } from "@/components/lesson/lesson-markdown";
+import { LessonSection } from "@/components/lesson/lesson-section";
+import { ReadProgressProvider } from "@/components/lesson/read-progress";
+import { SectionToc } from "@/components/lesson/section-toc";
+import { Skeleton } from "@/components/ui/skeleton";
+import { requireUser } from "@/lib/auth-guard";
+import { getLearnView, getTopicBySlug } from "@/lib/topic-queries";
+import { parseLearnTab, sectionAnchor, type LearnTab } from "@/lib/topics";
+
+type Props = {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  await requireUser();
+  const topic = await getTopicBySlug((await params).slug);
+  return { title: topic ? `${topic.number}. ${topic.title}` : "Topic not found" };
+}
+
+export default async function LearnPage({ params, searchParams }: Props) {
+  await requireUser();
+  const { slug } = await params;
+  // Check the slug before streaming starts so unknown topics get a real 404.
+  if (!(await getTopicBySlug(slug))) notFound();
+  const tab = parseLearnTab((await searchParams).tab);
+
+  return (
+    <Suspense fallback={<LearnSkeleton />}>
+      <LearnView slug={slug} tab={tab} />
+    </Suspense>
+  );
+}
+
+async function LearnView({ slug, tab }: { slug: string; tab: LearnTab }) {
+  const user = await requireUser();
+  const data = await getLearnView(user.id, slug);
+  if (!data) notFound();
+  const { topic, sections } = data;
+  const toc = sections.map((s) => ({ id: s.id, anchor: sectionAnchor(s.slug), title: s.title }));
+
+  return (
+    <ReadProgressProvider sectionIds={sections.map((s) => s.id)} initialReadIds={data.readSectionIds}>
+      <LearnTopBar
+        number={topic.number}
+        title={topic.title}
+        status={data.status}
+        quizPassed={data.quizPassed}
+        notesComplete={data.notesComplete}
+      />
+      <LearnTabs slug={topic.slug} active={tab} />
+
+      {tab === "lesson" ? (
+        sections.length === 0 ? (
+          <EmptyState
+            icon={BookOpen}
+            title="No lesson yet"
+            description="This topic's lesson hasn't been loaded. Run the content seed and reload."
+          />
+        ) : (
+          <div className="grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
+            <SectionToc sections={toc} />
+            <div className="min-w-0 space-y-6">
+              <p className="rounded-2xl bg-accent/50 px-5 py-4 text-sm leading-relaxed text-foreground/85">
+                <span className="font-semibold text-foreground">What the exam asks: </span>
+                {topic.summary}
+              </p>
+              {sections.map((section) => (
+                <LessonSection key={section.id} id={section.id} anchor={sectionAnchor(section.slug)} title={section.title}>
+                  <LessonMarkdown source={section.markdown} />
+                </LessonSection>
+              ))}
+            </div>
+          </div>
+        )
+      ) : null}
+
+      {tab === "quiz" ? (
+        <EmptyState
+          icon={ClipboardCheck}
+          title="Quiz coming soon"
+          description="A 20-question practice quiz for this topic will appear here. You need 16 correct answers to pass."
+        />
+      ) : null}
+
+      {tab === "notes" ? (
+        <EmptyState
+          icon={NotebookPen}
+          title="Notes coming soon"
+          description="Here you'll write what you learnt, notes for the future and your mistakes."
+        />
+      ) : null}
+    </ReadProgressProvider>
+  );
+}
+
+function LearnSkeleton() {
+  return (
+    <div aria-busy aria-label="Loading lesson" className="space-y-6">
+      <Skeleton className="h-16 rounded-2xl" />
+      <Skeleton className="h-11 w-64 rounded-xl" />
+      <div className="grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
+        <div className="hidden space-y-2 lg:block">
+          {Array.from({ length: 6 }, (_, i) => (
+            <Skeleton key={i} className="h-8" />
+          ))}
+        </div>
+        <div className="space-y-6">
+          <Skeleton className="h-20 rounded-2xl" />
+          <Skeleton className="h-96 rounded-2xl" />
+        </div>
+      </div>
+    </div>
+  );
+}

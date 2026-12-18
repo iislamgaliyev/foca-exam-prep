@@ -1,0 +1,38 @@
+"use server";
+
+import { Prisma } from "@prisma/client";
+import { z } from "zod";
+
+import { requireUser } from "@/lib/auth-guard";
+import { prisma } from "@/lib/db";
+
+const markSectionReadSchema = z.object({ sectionId: z.string().min(1).max(64) });
+
+export type MarkSectionReadResult = { ok: true } | { ok: false; error: string };
+
+/**
+ * Records that the signed-in user has read a lesson section (idempotent).
+ * Called when the end of a section scrolls into view, or from its "Mark read"
+ * button.
+ */
+export async function markSectionRead(input: { sectionId: string }): Promise<MarkSectionReadResult> {
+  const user = await requireUser();
+  const parsed = markSectionReadSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "Invalid section." };
+  const { sectionId } = parsed.data;
+
+  const section = await prisma.lessonSection.findUnique({ where: { id: sectionId }, select: { id: true } });
+  if (!section) return { ok: false, error: "This section no longer exists. Reload the page." };
+
+  try {
+    await prisma.sectionRead.upsert({
+      where: { userId_sectionId: { userId: user.id, sectionId } },
+      create: { userId: user.id, sectionId },
+      update: {},
+    });
+  } catch (error) {
+    // Two requests for the same section raced; the row exists either way.
+    if (!(error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002")) throw error;
+  }
+  return { ok: true };
+}

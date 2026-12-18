@@ -127,12 +127,19 @@ agent-docs/deployment.md                  Railway setup guide
     - **No route-level `loading.tsx` under `app/(app)`.** With Next 15.5.31, a `loading.tsx` above a page made server actions that call `revalidatePath` intermittently never commit in production builds (about half the time; dev was fine). The response arrived but the UI stayed pending (`useActionState` never settled). Removing `app/(app)/loading.tsx` fixed it (30/30 runs). Later milestones should show loading states with `<Suspense>` inside pages, and re-test any revalidating action against `npm run build && npm run start`.
     - `next.config.ts` sets `experimental.optimizePackageImports: ["radix-ui"]`: without it a page using the `radix-ui` barrel (e.g. `Badge`) loaded every primitive (+85 kB on `/admin/users`).
 
-- [ ] **M3 — Topics list and lesson reader**
-  - [ ] `/topics` grid grouped by category, with status chip, step dots, search and filter (per logged-in user)
-  - [ ] Markdown renderer: GFM tables, KaTeX formulas, Mermaid diagrams, Shiki code highlighting, and Example / Exam tip / Watch out callouts
-  - [ ] Learn view `/topics/[slug]` with TOC sidebar and Lesson · Quiz · Notes tabs
-  - [ ] Read tracking per user: a section counts as read when scrolled to its end or marked read with a button; show read progress
+- [x] **M3 — Topics list and lesson reader**
+  - [x] `/topics` grid grouped by category, with status chip, step dots, search and filter (per logged-in user)
+  - [x] Markdown renderer: GFM tables, KaTeX formulas, Mermaid diagrams, Shiki code highlighting, and Example / Exam tip / Watch out callouts
+  - [x] Learn view `/topics/[slug]` with TOC sidebar and Lesson · Quiz · Notes tabs
+  - [x] Read tracking per user: a section counts as read when scrolled to its end or marked read with a button; show read progress
   - *Done when:* a sample lesson renders tables, formulas, diagrams and callouts correctly; read state survives a reload and differs between two users
+  - Notes:
+    - **Callout syntax** (for M9–M12 authors): GitHub-style alert blockquotes, `> [!EXAMPLE] Optional title`, `> [!EXAM-TIP]`, `> [!WATCH-OUT]`, `> [!NOTE]` (aliases: `TIP`; `WARNING`/`CAUTION`/`PITFALL`; `INFO`). Text after the marker on the same line is the callout title. Parsed by `lib/markdown/remark-callouts.ts`. `content/samples/sample-lesson.md` shows every renderer feature. It is not seeded (the seed only reads `content/lessons/`) and the renderer test uses it.
+    - **Renderer** (`components/lesson/lesson-markdown.tsx`) is an async Server Component using react-markdown's `MarkdownAsync`: remark-gfm, remark-math + rehype-katex (`throwOnError: false`; CSS imported by the Learn page), and Shiki through `@shikijs/rehype/core`. Shiki uses the JavaScript regex engine (no WASM) with a fixed language list in `lib/markdown/highlighter.ts` (sql, python, java, c, cpp, csharp, javascript, typescript, bash, json, pascal, php, html, xml, yaml). Other languages render as plain text, so add new ones there. ```` ```mermaid ```` blocks become a client `MermaidDiagram` (Mermaid is loaded lazily in the browser, uses the cream `base` theme and `securityLevel: "strict"`, and shows the source if drawing fails). Lesson typography is `@tailwindcss/typography` plus `.lesson-prose` overrides in `globals.css`. Those overrides are deliberately unlayered, because `prose` sits in the utilities layer.
+    - **Read tracking**: `markSectionRead` (`app/actions/progress.ts`) upserts `SectionRead` for the session user and is idempotent. A section is auto-marked when its end is on screen *and* the user has scrolled since the page loaded, so short sections visible on load aren't marked without being looked at; the "Mark read" button always works. The UI updates optimistically and rolls back with an alert if saving fails (no automatic retry after a failure). There is no "mark unread". Reading alone doesn't start the topic; M4's "Start learning" sets IN_PROGRESS.
+    - **Pure logic**: `lib/progress.ts` has `readProgress`, `notesComplete`, `topicSteps` and `elapsedSeconds` (stored seconds plus the running timer); M4/M6 extend it. `lib/topics.ts` has `buildTopicOverviews`, `filterTopics` (all query words must match title or summary; a bare number matches the topic number), `groupByCategory` and `parseLearnTab`. DB reads are in `lib/topic-queries.ts`.
+    - **Learn view**: tabs are links (`?tab=quiz|notes`; anything else means the lesson). Quiz and Notes show "coming soon" empty states until M5/M6. The page checks the slug before its `<Suspense>` boundary so unknown topics return a real 404. Section anchors are `section-<slug>`.
+    - ESLint now ignores unused bindings prefixed with `_` (used to drop react-markdown's `node` prop).
 
 - [ ] **M4 — Study timer**
   - [ ] "Start learning" button starts the timer; status changes to IN_PROGRESS

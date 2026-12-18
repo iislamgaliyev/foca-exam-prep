@@ -22,3 +22,18 @@ export function formatDateTime(date: Date | null | undefined, fallback = "Never"
     minute: "2-digit",
   }).format(date);
 }
+
+/** Study time for display: "—" for none, "< 1 min", "45 min", "1 h 05 min". */
+export function formatDuration(totalSeconds: number): string {
+  if (!Number.isFinite(totalSeconds) || totalSeconds <= 0) return "—";
+  if (totalSeconds < 60) return "< 1 min";
+  const minutes = Math.floor(totalSeconds / 60);
+  if (minutes < 60) return `${minutes} min`;
+  const hours = Math.floor(minutes / 60);
+  return `${hours} h ${String(minutes % 60).padStart(2, "0")} min`;
+}
+
+/** "21 Dec" in the exam's time zone (the study window never spans a full year). */
+export function formatShortDate(date: Date): string {
+  return new Intl.DateTimeFormat("en-GB", { timeZone: EXAM_TIME_ZONE, day: "numeric", month: "short" }).format(date);
+}

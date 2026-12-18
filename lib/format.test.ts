@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatDateTime, initials } from "./format";
+import { formatDateTime, formatDuration, formatShortDate, initials } from "./format";
 
 describe("initials", () => {
   it("uses the first and last name", () => {
@@ -23,5 +23,30 @@ describe("formatDateTime", () => {
   it("shows a fallback for null", () => {
     expect(formatDateTime(null)).toBe("Never");
     expect(formatDateTime(undefined, "—")).toBe("—");
+  });
+});
+
+describe("formatDuration", () => {
+  it("shows a dash when nothing has been tracked", () => {
+    expect(formatDuration(0)).toBe("—");
+    expect(formatDuration(-5)).toBe("—");
+    expect(formatDuration(Number.NaN)).toBe("—");
+  });
+
+  it("formats seconds, minutes and hours", () => {
+    expect(formatDuration(30)).toBe("< 1 min");
+    expect(formatDuration(60)).toBe("1 min");
+    expect(formatDuration(45 * 60 + 59)).toBe("45 min");
+    expect(formatDuration(3600)).toBe("1 h 00 min");
+    expect(formatDuration(3600 + 5 * 60)).toBe("1 h 05 min");
+    expect(formatDuration(26 * 3600 + 30 * 60)).toBe("26 h 30 min");
+  });
+});
+
+describe("formatShortDate", () => {
+  it("uses the Budapest calendar date", () => {
+    expect(formatShortDate(new Date("2026-12-21T10:00:00Z"))).toBe("21 Dec");
+    // 23:30 UTC on 31 Dec is already 1 Jan in Budapest.
+    expect(formatShortDate(new Date("2026-12-31T23:30:00Z"))).toBe("1 Jan");
   });
 });
