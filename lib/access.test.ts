@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { canChangeOwnAccess, checkAccess, isAdmin, type SessionUser } from "./access";
+import { canChangeOwnAccess, checkAccess, isAdmin, isStudent, type SessionUser } from "./access";
 
 const student: SessionUser = { id: "s", email: "s@x.io", name: "Sam", role: "STUDENT" };
 const admin: SessionUser = { id: "a", email: "a@x.io", name: "Ada", role: "ADMIN" };
@@ -19,6 +19,20 @@ describe("checkAccess", () => {
   it("lets only admins into admin pages", () => {
     expect(checkAccess(admin, "admin")).toBe("allow");
     expect(checkAccess(student, "admin")).toBe("forbidden");
+  });
+
+  it("lets only students into student pages (the guide)", () => {
+    expect(checkAccess(student, "student")).toBe("allow");
+    expect(checkAccess(admin, "student")).toBe("forbidden");
+    expect(checkAccess(null, "student")).toBe("unauthenticated");
+  });
+});
+
+describe("isStudent", () => {
+  it("identifies students", () => {
+    expect(isStudent(student)).toBe(true);
+    expect(isStudent(admin)).toBe(false);
+    expect(isStudent(null)).toBe(false);
   });
 });
 

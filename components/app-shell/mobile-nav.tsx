@@ -28,7 +28,7 @@ export function MobileNav({ user }: { user: SessionUser }) {
           <Brand />
         </div>
         <nav aria-label="Main" className="flex-1">
-          <NavLinks onNavigate={close} />
+          <NavLinks role={user.role} onNavigate={close} />
         </nav>
         <UserMenu user={user} onNavigate={close} />
       </SheetContent>

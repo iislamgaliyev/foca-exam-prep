@@ -20,7 +20,7 @@ vi.mock("next/headers", () => ({
   })),
 }));
 
-const { currentSessionToken, requireAdmin, requireUser } = await import("./auth-guard");
+const { currentSessionToken, requireAdmin, requireStudent, requireUser } = await import("./auth-guard");
 
 const studentSession = { user: { id: "s1", email: "s@x.io", name: "Sam", role: "STUDENT" }, expires: "" };
 const adminSession = { user: { id: "a1", email: "a@x.io", name: "Ada", role: "ADMIN" }, expires: "" };
@@ -59,6 +59,22 @@ describe("requireAdmin", () => {
   it("returns the admin", async () => {
     session.current = adminSession;
     await expect(requireAdmin()).resolves.toMatchObject({ id: "a1", role: "ADMIN" });
+  });
+});
+
+describe("requireStudent", () => {
+  it("redirects to /login when signed out", async () => {
+    await expect(requireStudent()).rejects.toThrow("REDIRECT:/login");
+  });
+
+  it("gives admins a 404", async () => {
+    session.current = adminSession;
+    await expect(requireStudent()).rejects.toThrow("NOT_FOUND");
+  });
+
+  it("returns the student", async () => {
+    session.current = studentSession;
+    await expect(requireStudent()).resolves.toMatchObject({ id: "s1", role: "STUDENT" });
   });
 });
 

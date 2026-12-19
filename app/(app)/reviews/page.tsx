@@ -5,23 +5,29 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 
 import { EmptyState } from "@/components/app-shell/empty-state";
+import { GuideLink } from "@/components/guide/guide-link";
 import { PageHeader } from "@/components/app-shell/page-header";
 import { ReviewQueue } from "@/components/reviews/review-queue";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { isStudent } from "@/lib/access";
 import { requireUser } from "@/lib/auth-guard";
+import { GUIDE_ANCHORS } from "@/lib/guide";
 import { getNow } from "@/lib/now";
 import { getReviewQueue } from "@/lib/review-store";
 
 export const metadata: Metadata = { title: "Reviews" };
 
-export default function ReviewsPage() {
+export default async function ReviewsPage() {
+  const user = await requireUser();
   return (
     <>
       <PageHeader
         title="Reviews"
         description="Spaced-repetition quizzes for the topics you have learnt: 3, then 5, then 7 days apart."
-      />
+      >
+        {isStudent(user) ? <GuideLink anchor={GUIDE_ANCHORS.reviews} /> : null}
+      </PageHeader>
       <Suspense fallback={<ReviewsSkeleton />}>
         <Reviews />
       </Suspense>

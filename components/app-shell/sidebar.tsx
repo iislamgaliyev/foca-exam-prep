@@ -12,7 +12,7 @@ export function Sidebar({ user }: { user: SessionUser }) {
         <Brand />
       </div>
       <nav aria-label="Main" className="flex-1">
-        <NavLinks />
+        <NavLinks role={user.role} />
       </nav>
       <UserMenu user={user} />
     </aside>

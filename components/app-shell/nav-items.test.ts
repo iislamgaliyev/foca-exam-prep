@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { NAV_ITEMS, isNavItemActive } from "./nav-items";
+import { GUIDE_NAV_ITEM, NAV_ITEMS, isNavItemActive, navItemsFor } from "./nav-items";
 
 describe("NAV_ITEMS", () => {
   it("lists Dashboard, Topics, Reviews and Stats in order", () => {
@@ -9,6 +9,18 @@ describe("NAV_ITEMS", () => {
       ["Reviews", "/reviews"],
       ["Stats", "/stats"],
     ]);
+  });
+});
+
+describe("navItemsFor", () => {
+  it("adds Guide after Stats for students", () => {
+    expect(navItemsFor("STUDENT").map((item) => item.label)).toEqual(["Dashboard", "Topics", "Reviews", "Stats", "Guide"]);
+    expect(GUIDE_NAV_ITEM.href).toBe("/guide");
+  });
+
+  it("gives admins no Guide", () => {
+    expect(navItemsFor("ADMIN")).toEqual(NAV_ITEMS);
+    expect(navItemsFor("ADMIN").map((item) => item.href)).not.toContain("/guide");
   });
 });
 

@@ -4,8 +4,10 @@ import { ArrowLeft, Check, PartyPopper, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect } from "react";
 
+import { GuideLink } from "@/components/guide/guide-link";
 import { StatusChip } from "@/components/topics/status-chip";
 import { formatShortDate } from "@/lib/format";
+import { GUIDE_ANCHORS } from "@/lib/guide";
 import { STEP_LABELS, STEP_ORDER, type StepKey, type TimerSnapshot } from "@/lib/progress";
 import { cn } from "@/lib/utils";
 
@@ -17,18 +19,22 @@ import { useStudyTimer } from "./use-study-timer";
 /**
  * Sticky bar of the Learn view: topic title, status, study timer and the
  * live 3-step checklist. When an action makes the topic Learnt, the timer
- * stops and a note says when the first review is due.
+ * stops and a note says when the first review is due. Students also get a
+ * "How does this work?" link to the guide (`showGuide`).
  */
 export function LearnTopBar({
   topicId,
   number,
   title,
   timer: initialTimer,
+  showGuide = false,
 }: {
   topicId: string;
   number: number;
   title: string;
   timer: TimerSnapshot;
+  /** Show the help link to the user guide (students only; admins have no guide). */
+  showGuide?: boolean;
 }) {
   const { progress, error: readError, dismissError: dismissReadError } = useReadProgress();
   const { quizPassed, notesComplete, learnt, dismissLearnt } = useLearnProgress();
@@ -93,6 +99,7 @@ export function LearnTopBar({
               </li>
             ))}
           </ol>
+          {showGuide ? <GuideLink anchor={GUIDE_ANCHORS.studying} className="text-xs" /> : null}
         </div>
       </div>
 

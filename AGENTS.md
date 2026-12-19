@@ -56,11 +56,12 @@ Copy `.env.example` to `.env` for local development. It needs `DATABASE_URL` and
 ```
 app/login                     public login page (the only public page)
 app/(app)/...                 protected pages: dashboard, topics, reviews, stats, account
+app/(app)/guide               the user guide (students only; admins get a 404), rendered from content/guide.md
 app/(app)/admin/users         admin-only user management
 app/actions/*.ts              server actions
 app/api/health/route.ts       health check for Railway
 auth.ts, middleware.ts        Auth.js config and route protection
-lib/auth-guard.ts             requireUser() / requireAdmin()
+lib/auth-guard.ts             requireUser() / requireAdmin() / requireStudent() (admins get a 404)
 lib/scheduler.ts              spaced-review logic (pure, unit-tested)
 lib/progress.ts               "learnt" rule and timer maths (pure, unit-tested)
 lib/quiz.ts                   question sampling and grading (pure, unit-tested)
@@ -73,10 +74,11 @@ lib/now.ts, lib/dev-clock.ts  getNow(): the app's "now", with the dev-only overr
 lib/health.ts                 the /api/health check (DB ping with a timeout; pure, unit-tested)
 lib/production-env.ts         production env rules and the secure-cookie choice (pure, unit-tested)
 lib/notes.ts                  note fields, validation and the "My mistakes" draft (pure, unit-tested)
-components/ui, components/lesson, components/quiz, components/notes, components/dashboard, components/stats
+components/ui, components/lesson, components/quiz, components/notes, components/dashboard, components/stats, components/guide
 content/lessons/NN-slug.md    lesson content (sections are split on "## " headings)
 content/quizzes/NN-slug.json  quiz question banks
 content/topics.json           topic slugs, short titles, time estimates (NN-slug uses these slugs)
+content/guide.md              the student user guide (not seeded; read from disk by lib/guide-file.ts, parsed by lib/guide.ts)
 lib/content.ts                lesson splitting, topics.md parsing, quiz-bank validation (pure, unit-tested)
 lib/db.ts                     Prisma client singleton
 prisma/schema.prisma, prisma/seed.ts, prisma/migrations, prisma.config.ts

@@ -58,13 +58,13 @@ async function flush() {
   });
 }
 
-function renderBar(state: TimerState) {
+function renderBar(state: TimerState, { showGuide = false }: { showGuide?: boolean } = {}) {
   server.state = state;
   const snapshot: TimerSnapshot = toTimerSnapshot(state, new Date());
   return render(
     <LearnProgressProvider topicId="t1" quizPassed={false} notes={{ learned: "", future: "", mistakes: "" }}>
       <ReadProgressProvider sectionIds={["s1"]} initialReadIds={[]}>
-        <LearnTopBar topicId="t1" number={1} title="Databases" timer={snapshot} />
+        <LearnTopBar topicId="t1" number={1} title="Databases" timer={snapshot} showGuide={showGuide} />
       </ReadProgressProvider>
     </LearnProgressProvider>,
   );
@@ -266,5 +266,19 @@ describe("study timer in the Learn view", () => {
     fireEvent.keyDown(window);
     await flush();
     expect(actions.resumeTimer).not.toHaveBeenCalled();
+  });
+});
+
+describe("help link in the Learn view's top bar", () => {
+  it("links students to the guide's 'Studying a topic' section", async () => {
+    renderBar(INITIAL_TIMER_STATE, { showGuide: true });
+    await flush();
+    expect(screen.getByRole("link", { name: "How does this work?" })).toHaveAttribute("href", "/guide#studying-a-topic");
+  });
+
+  it("is hidden for admins (no showGuide)", async () => {
+    renderBar(INITIAL_TIMER_STATE);
+    await flush();
+    expect(screen.queryByRole("link", { name: "How does this work?" })).not.toBeInTheDocument();
   });
 });

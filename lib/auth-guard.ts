@@ -36,6 +36,15 @@ export async function requireAdmin(): Promise<SessionUser> {
   return user;
 }
 
+/** The signed-in student; redirects to /login when signed out, 404 for admins (mirrors `requireAdmin()`). */
+export async function requireStudent(): Promise<SessionUser> {
+  const user = await currentUser();
+  const decision = checkAccess(user, "student");
+  if (!user || decision === "unauthenticated") redirect("/login");
+  if (decision === "forbidden") notFound();
+  return user;
+}
+
 /** The raw session token of the current request (to keep it when ending other sessions). */
 export async function currentSessionToken(): Promise<string | undefined> {
   const jar = await cookies();

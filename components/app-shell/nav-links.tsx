@@ -2,20 +2,23 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { RoleName } from "@/lib/auth-schemas";
 import { cn } from "@/lib/utils";
-import { NAV_ITEMS, isNavItemActive } from "./nav-items";
+import { isNavItemActive, navItemsFor } from "./nav-items";
 
 type NavLinksProps = {
+  /** The signed-in user's role: students also get "Guide". */
+  role: RoleName;
   /** Called after a link is clicked, e.g. to close the mobile menu. */
   onNavigate?: () => void;
 };
 
-export function NavLinks({ onNavigate }: NavLinksProps) {
+export function NavLinks({ role, onNavigate }: NavLinksProps) {
   const pathname = usePathname();
 
   return (
     <ul className="flex flex-col gap-1">
-      {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+      {navItemsFor(role).map(({ href, label, icon: Icon }) => {
         const active = isNavItemActive(href, pathname);
         return (
           <li key={href}>

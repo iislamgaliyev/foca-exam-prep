@@ -16,6 +16,7 @@ import { QuizPanel } from "@/components/quiz/quiz-panel";
 import { ReadProgressProvider } from "@/components/lesson/read-progress";
 import { SectionToc } from "@/components/lesson/section-toc";
 import { Skeleton } from "@/components/ui/skeleton";
+import { isStudent } from "@/lib/access";
 import { requireUser } from "@/lib/auth-guard";
 import { checkTopicLearntSafely } from "@/lib/learnt-store";
 import { getNow } from "@/lib/now";
@@ -64,7 +65,13 @@ async function LearnView({ slug, tab }: { slug: string; tab: LearnTab }) {
   return (
     <LearnProgressProvider topicId={topic.id} quizPassed={data.quizPassed} notes={data.notes}>
       <ReadProgressProvider sectionIds={sections.map((s) => s.id)} initialReadIds={data.readSectionIds}>
-        <LearnTopBar topicId={topic.id} number={topic.number} title={topic.title} timer={data.timer} />
+        <LearnTopBar
+          topicId={topic.id}
+          number={topic.number}
+          title={topic.title}
+          timer={data.timer}
+          showGuide={isStudent(user)}
+        />
         <LearnTabs slug={topic.slug} active={tab} />
 
         {tab === "lesson" ? (
