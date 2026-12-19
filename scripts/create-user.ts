@@ -3,7 +3,8 @@
  *
  *   npm run user:create -- --email a@b.c --name "Name" [--admin] [--password …]
  *
- * In production: railway run npm run user:create -- --email … --name … --admin
+ * In production (see agent-docs/deployment.md, step 6):
+ *   railway run -s Postgres -- sh -c 'DATABASE_URL="$DATABASE_PUBLIC_URL" npm run user:create -- --email … --name … --admin'
  */
 import "dotenv/config";
 

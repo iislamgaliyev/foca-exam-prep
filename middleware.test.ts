@@ -38,8 +38,8 @@ describe("middleware", () => {
     await expect(res.json()).resolves.toEqual({ error: "Unauthorized" });
   });
 
-  it("lets /login and the Auth.js endpoints through", () => {
-    for (const path of ["/login", "/api/auth/session", "/api/auth/signout"]) {
+  it("lets /login, the Auth.js endpoints and the health check through", () => {
+    for (const path of ["/login", "/api/auth/session", "/api/auth/signout", "/api/health"]) {
       expect(middleware(request(path)).headers.get("x-middleware-next")).toBe("1");
     }
   });
@@ -65,8 +65,11 @@ describe("middleware", () => {
 });
 
 describe("isPublicPath", () => {
-  it("only /login and /api/auth/* are public", () => {
+  it("only /login, /api/health and /api/auth/* are public", () => {
     expect(isPublicPath("/login")).toBe(true);
+    expect(isPublicPath("/api/health")).toBe(true);
+    expect(isPublicPath("/api/health/extra")).toBe(false);
+    expect(isPublicPath("/api/healthz")).toBe(false);
     expect(isPublicPath("/api/auth/callback/credentials")).toBe(true);
     expect(isPublicPath("/login/extra")).toBe(false);
     expect(isPublicPath("/api/authx")).toBe(false);

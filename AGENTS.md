@@ -46,6 +46,7 @@ npm run dev            # dev server
 npm run test           # Vitest
 npm run lint
 npm run build
+npm run start:prod     # production start (Railway): env check, migrate deploy, seed, next start on $PORT
 ```
 
 Copy `.env.example` to `.env` for local development. It needs `DATABASE_URL` and `AUTH_SECRET`.
@@ -69,6 +70,8 @@ lib/review-store.ts           open reviews, completing a review (next stage or M
 lib/stats.ts                  dashboard / stats maths: daily time, streak, pace, suggestions (pure, unit-tested)
 lib/stats-queries.ts          dashboard, /stats and admin progress loaders
 lib/now.ts, lib/dev-clock.ts  getNow(): the app's "now", with the dev-only override (cookie offset)
+lib/health.ts                 the /api/health check (DB ping with a timeout; pure, unit-tested)
+lib/production-env.ts         production env rules and the secure-cookie choice (pure, unit-tested)
 lib/notes.ts                  note fields, validation and the "My mistakes" draft (pure, unit-tested)
 components/ui, components/lesson, components/quiz, components/notes, components/dashboard, components/stats
 content/lessons/NN-slug.md    lesson content (sections are split on "## " headings)
@@ -78,6 +81,8 @@ lib/content.ts                lesson splitting, topics.md parsing, quiz-bank val
 lib/db.ts                     Prisma client singleton
 prisma/schema.prisma, prisma/seed.ts, prisma/migrations, prisma.config.ts
 scripts/create-user.ts
+scripts/start-production.sh   Railway start command (`npm run start:prod`); scripts/check-production-env.ts
+railway.json, .nvmrc          Railway build/deploy config (health check /api/health); Node 24 pin
 agent-docs/                   plan.md (tracker), deployment.md
 ```
 

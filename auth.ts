@@ -17,6 +17,7 @@ import Credentials from "next-auth/providers/credentials";
 import { loginSchema } from "@/lib/auth-schemas";
 import { prisma } from "@/lib/db";
 import { attemptLogin, type LoginStore } from "@/lib/login";
+import { secureCookies } from "@/lib/production-env";
 import { clientIp } from "@/lib/rate-limit";
 import {
   SESSION_MAX_AGE_SECONDS,
@@ -64,6 +65,8 @@ const prismaLoginStore: LoginStore = {
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   pages: { signIn: "/login", error: "/login" },
+  // HTTPS-only `__Secure-` cookies when AUTH_URL is https:// (always on Railway).
+  useSecureCookies: secureCookies(process.env),
   session: {
     strategy: "jwt",
     maxAge: SESSION_MAX_AGE_SECONDS,
