@@ -1,0 +1,594 @@
+{
+  "topic": 19,
+  "questions": [
+    {
+      "id": "t19-01",
+      "type": "SINGLE",
+      "prompt": "According to Robbins and Coulter, what is **organizational structure**?",
+      "options": [
+        "The formal arrangement of jobs within an organization",
+        "The process of creating or changing an organization's design",
+        "The visual drawing of boxes and reporting lines",
+        "The shared values and beliefs of employees"
+      ],
+      "answer": 0,
+      "explanation": "Structure is the formal arrangement of jobs. Organizational design is the process of creating or changing it, the organizational chart is its visual representation, and shared values describe culture, not structure.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-02",
+      "type": "SINGLE",
+      "prompt": "Which term means *dividing work activities into separate job tasks*?",
+      "options": [
+        "Departmentalization",
+        "Work specialization",
+        "Formalization",
+        "Delegation"
+      ],
+      "answer": 1,
+      "explanation": "Work specialization (division of labour) splits an activity into separate tasks done by different people. Departmentalization groups the resulting jobs, formalization is about rules, and delegation assigns authority.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-03",
+      "type": "SINGLE",
+      "prompt": "A vehicle registration office is organized into Reception, Document check, Payment and Plate issuing units. Which form of departmentalization is this?",
+      "options": [
+        "Functional",
+        "Customer",
+        "Process",
+        "Geographic"
+      ],
+      "answer": 2,
+      "explanation": "The units follow the stages of the customer flow, which is process departmentalization. Functional grouping would follow skills (finance, HR, IT), customer grouping types of client, and geographic grouping territories.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-04",
+      "type": "SINGLE",
+      "prompt": "A bank has Retail banking, Corporate banking and Private banking departments. Which departmentalization does it use?",
+      "options": [
+        "Product",
+        "Process",
+        "Functional",
+        "Customer"
+      ],
+      "answer": 3,
+      "explanation": "The departments serve different types of customers with common needs (individuals, companies, wealthy clients), so this is customer departmentalization.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-05",
+      "type": "SINGLE",
+      "prompt": "What is the main disadvantage shared by **product, geographic and customer** departmentalization?",
+      "options": [
+        "Duplication of functions",
+        "It can be used only with certain types of products",
+        "Inability to specialise in particular products",
+        "Too few managers at the top"
+      ],
+      "answer": 0,
+      "explanation": "Each product, regional or customer unit tends to have its own marketing, finance or support staff, so functions are duplicated. Being usable only with certain products is the weakness of process departmentalization.",
+      "difficulty": 2
+    },
+    {
+      "id": "t19-06",
+      "type": "SINGLE",
+      "prompt": "The principle that **each person should report to only one manager** is called:",
+      "options": [
+        "Chain of command",
+        "Unity of command",
+        "Span of control",
+        "Acceptance view of authority"
+      ],
+      "answer": 1,
+      "explanation": "Unity of command (Fayol) says each employee has only one boss, to avoid conflicting orders. The chain of command is the whole line of authority, span of control the number of subordinates, and the acceptance view (Barnard) explains where authority comes from.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-07",
+      "type": "SINGLE",
+      "prompt": "In Robbins and Coulter's terms, **authority** is best defined as:",
+      "options": [
+        "The obligation or expectation to perform assigned duties",
+        "The willingness of employees to follow a popular colleague",
+        "The rights inherent in a managerial position to tell people what to do and expect them to do it",
+        "The number of employees a manager can effectively supervise"
+      ],
+      "answer": 2,
+      "explanation": "Authority belongs to the position: the right to give orders and expect them to be obeyed. The obligation to perform is responsibility, and the number of subordinates is the span of control.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-08",
+      "type": "SINGLE",
+      "prompt": "A legal counsel in a company advises the CEO and the line managers on contracts but cannot give orders to the production workers. What kind of authority does the legal counsel have over production?",
+      "options": [
+        "Line authority",
+        "Unity of command",
+        "Centralized authority",
+        "Staff authority"
+      ],
+      "answer": 3,
+      "explanation": "Staff authority belongs to positions created to support, assist and advise line managers. Line authority, by contrast, entitles a manager to direct the work of subordinates along the chain of command.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-09",
+      "type": "SINGLE",
+      "prompt": "Which of the following tends to make a **wider** span of control appropriate?",
+      "options": [
+        "Employees are well trained and tasks are similar and standardized",
+        "Tasks are complex and highly varied",
+        "Subordinates are spread across many distant locations",
+        "The organization has a weak culture and poor information systems"
+      ],
+      "answer": 0,
+      "explanation": "Trained employees, similar and standardized tasks, close proximity, good information systems and a strong culture all reduce the need for supervision and allow wider spans. The other options call for narrower spans.",
+      "difficulty": 2
+    },
+    {
+      "id": "t19-10",
+      "type": "SINGLE",
+      "prompt": "**Centralization** refers to:",
+      "options": [
+        "The degree to which jobs are standardized by rules",
+        "The degree to which decision making takes place at upper levels of the organization",
+        "The physical concentration of offices in one building",
+        "The number of hierarchical levels in the organization"
+      ],
+      "answer": 1,
+      "explanation": "Centralization is about where decisions are made: at the top or lower down. Standardization by rules is formalization, and the number of levels follows from the span of control. Location of offices is irrelevant to the definition.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-11",
+      "type": "SINGLE",
+      "prompt": "Which situation favours **more decentralization**, according to Robbins and Coulter?",
+      "options": [
+        "The company is facing a crisis or risk of failure",
+        "Decisions are highly significant",
+        "The environment is complex and uncertain",
+        "Lower-level managers do not want a say in decisions"
+      ],
+      "answer": 2,
+      "explanation": "A complex, uncertain environment favours decentralization, because those close to the problem can react quickly. Crisis, significant decisions and reluctant lower-level managers all favour centralization.",
+      "difficulty": 2
+    },
+    {
+      "id": "t19-12",
+      "type": "SINGLE",
+      "prompt": "How standardized jobs are and how far employee behaviour is guided by rules and procedures is called:",
+      "options": [
+        "Specialization",
+        "Departmentalization",
+        "Centralization",
+        "Formalization"
+      ],
+      "answer": 3,
+      "explanation": "This is the definition of formalization. High formalization means explicit job descriptions, many rules and clearly defined procedures, leaving employees little discretion.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-13",
+      "type": "SINGLE",
+      "prompt": "Which set of features describes an **organic** organization?",
+      "options": [
+        "Cross-functional teams, free flow of information, wide spans, decentralization, low formalization",
+        "High specialization, clear chain of command, narrow spans, centralization, high formalization",
+        "Rigid departmentalization, wide spans, centralization, high formalization",
+        "Single owner-manager, no departments, high formalization"
+      ],
+      "answer": 0,
+      "explanation": "An organic organization is highly adaptive: teams across functions and levels, free information flow, wide spans, decentralization and few rules. The second option is the mechanistic organization.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-14",
+      "type": "SINGLE",
+      "prompt": "Who concluded that **structure follows strategy**, based on a study of large US companies such as DuPont and General Motors?",
+      "options": [
+        "Joan Woodward",
+        "Alfred Chandler",
+        "Tom Burns and G. M. Stalker",
+        "Henry Mintzberg"
+      ],
+      "answer": 1,
+      "explanation": "Alfred Chandler (Strategy and Structure, 1962) found that firms changed their structure, for example from functional to divisional, after changing their strategy. Woodward studied technology, Burns and Stalker the environment.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-15",
+      "type": "SINGLE",
+      "prompt": "According to Robbins and Coulter, which structure best fits a **cost-minimization** strategy?",
+      "options": [
+        "Organic, with low formalization",
+        "A mix of mechanistic and organic",
+        "Mechanistic, with tight controls, extensive specialization, high formalization and centralization",
+        "A virtual organization with no permanent employees"
+      ],
+      "answer": 2,
+      "explanation": "Cost minimization calls for efficiency and tight control, which a mechanistic structure provides. Innovation fits an organic structure, and imitation a mix of the two.",
+      "difficulty": 2
+    },
+    {
+      "id": "t19-16",
+      "type": "SINGLE",
+      "prompt": "In Joan Woodward's study, which type of technology was most effective with a **mechanistic** structure?",
+      "options": [
+        "Unit production",
+        "Process production",
+        "Small-batch production",
+        "Mass production"
+      ],
+      "answer": 3,
+      "explanation": "Woodward found mass (large-batch) production firms were most effective with mechanistic structures (high horizontal differentiation and high formalization), while unit and process production firms were most effective with organic structures.",
+      "difficulty": 2
+    },
+    {
+      "id": "t19-17",
+      "type": "SINGLE",
+      "prompt": "Burns and Stalker found that firms operating in **dynamic, uncertain environments** were most effective with:",
+      "options": [
+        "Organic structures",
+        "Mechanistic structures",
+        "Simple structures with one decision maker",
+        "Highly formalized functional structures"
+      ],
+      "answer": 0,
+      "explanation": "Burns and Stalker linked structure to environment: stable environments suit mechanistic structures, while dynamic, uncertain environments need flexible, organic structures that can respond quickly.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-18",
+      "type": "SINGLE",
+      "prompt": "Which design has *low departmentalization, wide spans of control, authority centralized in a single person and little formalization*?",
+      "options": [
+        "Functional structure",
+        "Simple structure",
+        "Divisional structure",
+        "Matrix structure"
+      ],
+      "answer": 1,
+      "explanation": "This is the simple structure, typical of small owner-managed firms. It is fast, flexible and cheap, but becomes inadequate as the organization grows and depends heavily on one person.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-19",
+      "type": "SINGLE",
+      "prompt": "What is the main **weakness** of the divisional structure?",
+      "options": [
+        "Functional specialists become insulated from other units",
+        "Employees have two bosses",
+        "Duplication of activities and resources increases costs and reduces efficiency",
+        "Reliance on a single person is risky"
+      ],
+      "answer": 2,
+      "explanation": "Each semiautonomous division has its own functions, which duplicates activities and resources. Insulated specialists is the weakness of the functional structure, two bosses that of the matrix, and reliance on one person that of the simple structure.",
+      "difficulty": 2
+    },
+    {
+      "id": "t19-20",
+      "type": "SINGLE",
+      "prompt": "In which design do employees **continuously** work on projects and, instead of returning to a functional department, move on to the next project?",
+      "options": [
+        "Matrix structure",
+        "Functional structure",
+        "Team structure",
+        "Project structure"
+      ],
+      "answer": 3,
+      "explanation": "The project structure has no formal departments to return to; employees carry their skills to the next project. In a matrix, specialists return to their functional departments when the project ends.",
+      "difficulty": 2
+    },
+    {
+      "id": "t19-21",
+      "type": "SINGLE",
+      "prompt": "A sportswear company designs and markets its shoes with its own staff, but contracts all manufacturing to independent factories in Asia. Which design is this?",
+      "options": [
+        "Network organization",
+        "Simple structure",
+        "Modular organization",
+        "Professional bureaucracy"
+      ],
+      "answer": 0,
+      "explanation": "A network organization uses its own employees for some work activities and networks of outside suppliers for other components or processes. A modular organization is a manufacturer that outsources components and assembles them itself; here the firm does no manufacturing at all.",
+      "difficulty": 2
+    },
+    {
+      "id": "t19-22",
+      "type": "SINGLE",
+      "prompt": "In Mintzberg's scheme, which configuration relies mainly on **standardization of skills** and is typical of universities and hospitals?",
+      "options": [
+        "Machine bureaucracy",
+        "Professional bureaucracy",
+        "Divisionalized form",
+        "Adhocracy"
+      ],
+      "answer": 1,
+      "explanation": "In a professional bureaucracy the operating core of trained professionals dominates, and coordination comes from their standardized skills. Machine bureaucracy relies on standardized work processes, the divisionalized form on outputs, adhocracy on mutual adjustment.",
+      "difficulty": 2
+    },
+    {
+      "id": "t19-23",
+      "type": "SINGLE",
+      "prompt": "Employees must work 40 hours a week but may choose when to start and finish, as long as they are present during core hours from 9:00 to 14:00. This arrangement is:",
+      "options": [
+        "Compressed workweek",
+        "Job sharing",
+        "Flextime",
+        "Telecommuting"
+      ],
+      "answer": 2,
+      "explanation": "Flextime fixes the number of hours but lets employees vary when they work, usually around core hours. A compressed workweek packs the hours into fewer days, job sharing splits one job between people, and telecommuting is about place, not time.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-24",
+      "type": "MULTI",
+      "prompt": "Which of the following are among Robbins and Coulter's **six key elements** of organizational design? Select all that apply.",
+      "options": [
+        "Span of control",
+        "Formalization",
+        "Market segmentation",
+        "Chain of command",
+        "Budgeting"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "The six elements are work specialization, departmentalization, chain of command, span of control, centralization vs decentralization and formalization. Market segmentation is a marketing concept and budgeting a planning tool.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-25",
+      "type": "MULTI",
+      "prompt": "Which are characteristics of a **mechanistic** organization? Select all that apply.",
+      "options": [
+        "Narrow spans of control",
+        "High formalization",
+        "Cross-hierarchical teams",
+        "Centralization",
+        "Free flow of information"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Mechanistic organizations have high specialization, rigid departmentalization, a clear chain of command, narrow spans, centralization and high formalization. Cross-hierarchical teams and free information flow are organic features.",
+      "difficulty": 2
+    },
+    {
+      "id": "t19-26",
+      "type": "MULTI",
+      "prompt": "Which are the **contingency factors** of organizational design listed by Robbins and Coulter? Select all that apply.",
+      "options": [
+        "Strategy",
+        "Organization size",
+        "Technology",
+        "Environmental uncertainty",
+        "The CEO's nationality"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "The four contingency factors are strategy, size, technology and environmental uncertainty. Each pushes the appropriate structure toward the mechanistic or the organic end.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-27",
+      "type": "MULTI",
+      "prompt": "According to Robbins and Coulter, which conditions favour **more centralization**? Select all that apply.",
+      "options": [
+        "The environment is stable",
+        "The company is geographically dispersed",
+        "Lower-level managers are not as capable or experienced at making decisions as upper-level managers",
+        "The organization is facing a crisis or the risk of company failure",
+        "The corporate culture is open to allowing managers a say"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Stability, less capable lower-level managers and crisis all favour keeping decisions at the top. Geographic dispersion and an open culture favour decentralization.",
+      "difficulty": 2
+    },
+    {
+      "id": "t19-28",
+      "type": "MULTI",
+      "prompt": "Which statements about the **matrix structure** are correct? Select all that apply.",
+      "options": [
+        "Specialists from functional departments work on projects led by project managers",
+        "Employees have two managers",
+        "It strictly preserves unity of command",
+        "Specialists return to their functional departments when a project ends",
+        "It has no functional departments at all"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "In a matrix, functional specialists are assigned to projects and report to both a functional and a project manager, so unity of command is broken. When the project ends they return to their departments. A design with no functional departments is the project structure.",
+      "difficulty": 2
+    },
+    {
+      "id": "t19-29",
+      "type": "MULTI",
+      "prompt": "Which are **forms of boundaryless organization** that reduce external boundaries, as described in the lesson? Select all that apply.",
+      "options": [
+        "Virtual organization",
+        "Network organization",
+        "Modular organization",
+        "Machine bureaucracy",
+        "Simple structure"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Virtual (small core plus temporarily hired specialists), network (own staff plus outside suppliers) and modular (outsourced components, own assembly) organizations all cross external boundaries. Machine bureaucracy and the simple structure are traditional designs.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-30",
+      "type": "MULTI",
+      "prompt": "Which characteristics belong to a **learning organization** in Robbins and Coulter's description? Select all that apply.",
+      "options": [
+        "Open information sharing",
+        "A shared vision created with the help of leaders",
+        "Strict rules that punish every mistake",
+        "Boundaryless design with teams and empowered employees",
+        "A culture of trust, caring and a sense of community"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "A learning organization combines a boundaryless, team-based, empowered design, open information sharing, leadership that creates a shared vision, and a culture of strong relationships, community, caring and trust. Punishing mistakes discourages experimentation and learning.",
+      "difficulty": 2
+    },
+    {
+      "id": "t19-31",
+      "type": "MULTI",
+      "prompt": "Which of these are **flexible work arrangements** discussed as organizing challenges? Select all that apply.",
+      "options": [
+        "Telecommuting",
+        "Compressed workweek",
+        "Job sharing",
+        "Unity of command",
+        "Flextime"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "Telecommuting, compressed workweeks, job sharing and flextime are flexible work arrangements. Unity of command is a classical principle of the chain of command, not a work arrangement.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-32",
+      "type": "TRUE_FALSE",
+      "prompt": "Robbins and Coulter conclude that work specialization is an important organizing mechanism, but not an unlimited source of increased productivity.",
+      "answer": true,
+      "explanation": "Beyond a certain point the human diseconomies of specialization (boredom, fatigue, stress, poor quality, absenteeism and turnover) can outweigh its economic advantages.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-33",
+      "type": "TRUE_FALSE",
+      "prompt": "Wider spans of control lead to more hierarchical levels and more managers for the same number of employees.",
+      "answer": false,
+      "explanation": "It is the opposite: wider spans mean fewer levels and fewer managers (a flatter structure). For 4,096 operatives, a span of 8 needs 585 managers, a span of 4 needs 1,365.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-34",
+      "type": "TRUE_FALSE",
+      "prompt": "In the matrix structure, the principle of unity of command is deliberately violated because employees have two bosses.",
+      "answer": true,
+      "explanation": "Each specialist reports both to the functional manager and to the project manager. This dual authority is the defining feature of the matrix and a source of conflict that must be managed.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-35",
+      "type": "TRUE_FALSE",
+      "prompt": "Joan Woodward found that firms using process (continuous) production were most effective with mechanistic structures.",
+      "answer": false,
+      "explanation": "Woodward found that unit and process production fitted organic structures; only mass production fitted a mechanistic structure.",
+      "difficulty": 2
+    },
+    {
+      "id": "t19-36",
+      "type": "TRUE_FALSE",
+      "prompt": "According to Robbins and Coulter, an **imitation** strategy fits best with a mix of mechanistic and organic properties.",
+      "answer": true,
+      "explanation": "Imitators use mechanistic elements for tight controls and low costs in their current activities and organic elements to move quickly into new directions copied from market leaders.",
+      "difficulty": 2
+    },
+    {
+      "id": "t19-37",
+      "type": "TRUE_FALSE",
+      "prompt": "The relationship between organization size and structure is linear: every additional employee has the same effect on structure, no matter how large the firm already is.",
+      "answer": false,
+      "explanation": "The size effect is not linear. Beyond a certain size (Robbins and Coulter use about 2,000 employees), adding people has less and less effect, because the organization is already fairly mechanistic.",
+      "difficulty": 2
+    },
+    {
+      "id": "t19-38",
+      "type": "TRUE_FALSE",
+      "prompt": "A manager who delegates authority for a task remains accountable for its result.",
+      "answer": true,
+      "explanation": "Authority can be delegated, but ultimate accountability stays with the delegating manager, who must answer to his or her own superior for the outcome.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-39",
+      "type": "TRUE_FALSE",
+      "prompt": "Staff authority entitles a manager to direct the work of production employees along the chain of command.",
+      "answer": false,
+      "explanation": "Directing subordinates is line authority. Staff authority belongs to positions that support, assist and advise line managers, such as legal, HR or controlling.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-40",
+      "type": "NUMERIC",
+      "prompt": "An organization has 4,096 operative employees and every manager has a span of control of 4. How many managers does it need in total?",
+      "answer": 1365,
+      "explanation": "Managers per level: $4{,}096 / 4 = 1{,}024$, then $256$, $64$, $16$, $4$ and $1$. Total $= 1{,}024 + 256 + 64 + 16 + 4 + 1 = 1{,}365$ managers in 6 managerial levels.",
+      "difficulty": 2
+    },
+    {
+      "id": "t19-41",
+      "type": "NUMERIC",
+      "prompt": "An organization has 4,096 operative employees and every manager has a span of control of 8. How many managers does it need in total?",
+      "answer": 585,
+      "explanation": "Managers per level: $4{,}096 / 8 = 512$, then $64$, $8$ and $1$. Total $= 512 + 64 + 8 + 1 = 585$ managers in 4 managerial levels.",
+      "difficulty": 2
+    },
+    {
+      "id": "t19-42",
+      "type": "NUMERIC",
+      "prompt": "For 4,096 operatives, widening the span of control from 4 to 8 removes 780 managerial positions. If each manager costs 50,000 EUR a year, what is the annual saving in **millions of EUR**?",
+      "answer": 39,
+      "explanation": "Saving $= (1{,}365 - 585) \\times 50{,}000 = 780 \\times 50{,}000 = 39{,}000{,}000$ EUR, that is 39 million EUR a year.",
+      "difficulty": 1
+    },
+    {
+      "id": "t19-43",
+      "type": "NUMERIC",
+      "prompt": "Using Graicunas' formula $R = n\\left(2^{\\,n-1} + n - 1\\right)$, how many potential relationships does a manager with **5** subordinates have?",
+      "answer": 100,
+      "explanation": "$R = 5 \\times (2^{4} + 5 - 1) = 5 \\times (16 + 4) = 5 \\times 20 = 100$ relationships: 5 direct single, $5 \\times 15 = 75$ direct group and $5 \\times 4 = 20$ cross relationships.",
+      "difficulty": 2
+    },
+    {
+      "id": "t19-44",
+      "type": "NUMERIC",
+      "prompt": "Using Graicunas' formula $R = n\\left(2^{\\,n-1} + n - 1\\right)$, how many potential relationships does a manager with **6** subordinates have?",
+      "answer": 222,
+      "explanation": "$R = 6 \\times (2^{5} + 6 - 1) = 6 \\times (32 + 5) = 6 \\times 37 = 222$. Adding one subordinate to five more than doubles the relationships (from 100 to 222).",
+      "difficulty": 2
+    },
+    {
+      "id": "t19-45",
+      "type": "NUMERIC",
+      "prompt": "A call centre has 500 agents and every manager has a span of control of 7 (round up at each level, since a part-group still needs a manager). How many managers are needed in total, up to a single director?",
+      "answer": 86,
+      "explanation": "Team leaders $\\lceil 500/7 \\rceil = 72$; next level $\\lceil 72/7 \\rceil = 11$; next $\\lceil 11/7 \\rceil = 2$; top $1$. Total $= 72 + 11 + 2 + 1 = 86$ managers in 4 levels.",
+      "difficulty": 3
+    }
+  ]
+}

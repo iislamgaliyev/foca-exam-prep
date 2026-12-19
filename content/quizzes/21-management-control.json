@@ -1,0 +1,593 @@
+{
+  "topic": 21,
+  "questions": [
+    {
+      "id": "t21-01",
+      "type": "SINGLE",
+      "prompt": "According to Anthony and Govindarajan, what is **management control**?",
+      "options": [
+        "The process of deciding on the goals of the organisation and the strategies to attain them",
+        "The process by which managers influence other members of the organization to implement the organization's strategies",
+        "The process of ensuring that specified tasks are carried out effectively and efficiently",
+        "The process of checking afterwards whether employees followed the rules"
+      ],
+      "answer": 1,
+      "explanation": "The textbook definition stresses managers influencing other members to implement strategies. Option 1 describes strategy formulation, option 3 task control, and option 4 is only an auditing (checking) view.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-02",
+      "type": "SINGLE",
+      "prompt": "In a control system, which element **compares** the measurement of what is happening with a standard of what should be happening?",
+      "options": [
+        "Detector",
+        "Effector",
+        "Assessor",
+        "Communication network"
+      ],
+      "answer": 2,
+      "explanation": "The detector measures, the assessor compares the measurement with the standard, the effector alters behaviour, and the communication network carries information between them.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-03",
+      "type": "SINGLE",
+      "prompt": "In the thermostat example, which element is the **effector**?",
+      "options": [
+        "The switch that turns the furnace or air conditioner on or off",
+        "The thermometer measuring room temperature",
+        "The preset temperature of 21 °C",
+        "The wires carrying signals"
+      ],
+      "answer": 0,
+      "explanation": "The effector alters behaviour when the assessor signals a deviation: the switch that turns heating or cooling on or off. The thermometer is the detector, the preset temperature is the standard, the wires are the communication network.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-04",
+      "type": "SINGLE",
+      "prompt": "Which illustration of control is the **closest analogy** to management control, according to the textbook's examples?",
+      "options": [
+        "A thermostat",
+        "Body temperature regulation",
+        "A vending machine",
+        "A car driver"
+      ],
+      "answer": 3,
+      "explanation": "The driver chooses the goal and uses judgement; the response is not predetermined. The thermostat and body temperature regulation are largely automatic, unlike management control.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-05",
+      "type": "SINGLE",
+      "prompt": "Which of the following activities belongs to **strategy formulation** rather than management control or task control?",
+      "options": [
+        "Preparing the annual budget of a division",
+        "Deciding to acquire a competitor in a new country",
+        "Reordering raw material when stock falls below the reorder point",
+        "Evaluating a business unit manager's performance against budget"
+      ],
+      "answer": 1,
+      "explanation": "Strategy formulation decides on new strategies, such as an acquisition or entering a new market. Budgeting and performance evaluation are management control; automatic reordering is task control.",
+      "difficulty": 2
+    },
+    {
+      "id": "t21-06",
+      "type": "SINGLE",
+      "prompt": "How do Anthony and Govindarajan define **task control**?",
+      "options": [
+        "The process of ensuring that specified tasks are carried out effectively and efficiently",
+        "The process of deciding how to implement strategies",
+        "The process of deciding on new strategies",
+        "The coordination of planning, control and information supply"
+      ],
+      "answer": 0,
+      "explanation": "Task control ensures that specified tasks are carried out effectively and efficiently. It is transaction-oriented and often automated. Option 4 is Horváth's definition of controlling.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-07",
+      "type": "SINGLE",
+      "prompt": "Which statement best describes the **timing** of management control compared with strategy formulation?",
+      "options": [
+        "Both are unsystematic and happen whenever an opportunity arises",
+        "Management control is continuous and real-time, transaction by transaction",
+        "Management control is systematic and rhythmic (e.g. an annual budget timetable), while strategy formulation is unsystematic",
+        "Strategy formulation follows a fixed monthly timetable, management control does not"
+      ],
+      "answer": 2,
+      "explanation": "Management control follows a prescribed timetable (budgets, monthly reports), whereas strategy formulation is irregular, triggered by threats and opportunities. Continuous, transaction-level control describes task control.",
+      "difficulty": 2
+    },
+    {
+      "id": "t21-08",
+      "type": "SINGLE",
+      "prompt": "In a **goal congruent** process:",
+      "options": [
+        "All employees share exactly the same personal goals as top management",
+        "The actions people are led to take in accordance with their perceived self-interest are also in the best interest of the organisation",
+        "Every manager's budget is the same percentage of total company budget",
+        "The control system relies only on rules and prohibitions"
+      ],
+      "answer": 1,
+      "explanation": "Goal congruence means self-interested actions also serve the organisation. People keep their personal goals; the system aligns their actions with the organisation's goals.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-09",
+      "type": "SINGLE",
+      "prompt": "Which of the following is an **external** informal factor influencing goal congruence in Anthony and Govindarajan's classification?",
+      "options": [
+        "Management style",
+        "Organisational culture",
+        "The informal organisation",
+        "The work ethic of society (loyalty, diligence, spirit, pride)"
+      ],
+      "answer": 3,
+      "explanation": "External factors are norms of desirable behaviour in society, i.e. the work ethic. Culture, management style, the informal organisation, and perception and communication are internal factors.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-10",
+      "type": "SINGLE",
+      "prompt": "Which term describes the relationships among people that do **not** appear on the organisation chart?",
+      "options": [
+        "The informal organisation",
+        "The matrix organisation",
+        "Management style",
+        "System safeguards"
+      ],
+      "answer": 0,
+      "explanation": "The informal organisation consists of relationships and communication paths outside the formal chart. It is one of the internal informal factors influencing goal congruence.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-11",
+      "type": "SINGLE",
+      "prompt": "According to Anthony and Govindarajan, the **formal control system** consists of which two types?",
+      "options": [
+        "Culture and management style",
+        "Physical controls and manuals",
+        "Rules and the systematic planning and control process",
+        "Strategy formulation and task control"
+      ],
+      "answer": 2,
+      "explanation": "The formal control system has two parts: rules (including physical controls, manuals, system safeguards and task control systems) and the systematic planning and control process. Culture and management style are informal factors.",
+      "difficulty": 2
+    },
+    {
+      "id": "t21-12",
+      "type": "SINGLE",
+      "prompt": "Requiring two signatures for every withdrawal of narcotics from a hospital pharmacy and comparing weekly counts with system balances is an example of:",
+      "options": [
+        "A physical control",
+        "A system safeguard",
+        "Strategy formulation",
+        "Management style"
+      ],
+      "answer": 1,
+      "explanation": "System safeguards are checks built into the information processing system: cross-checks, signatures, separation of duties, counts and audits. Locks, guards and passwords would be physical controls.",
+      "difficulty": 2
+    },
+    {
+      "id": "t21-13",
+      "type": "SINGLE",
+      "prompt": "A rule stating that a department manager may approve purchases only up to 10,000 EUR is an example of:",
+      "options": [
+        "A limit on authority",
+        "A guideline",
+        "A minimum constraint",
+        "A positive requirement"
+      ],
+      "answer": 0,
+      "explanation": "A spending ceiling for a position is a limit on authority. Guidelines can be departed from, minimum constraints set a floor on performance, positive requirements state what must be done.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-14",
+      "type": "SINGLE",
+      "prompt": "What is the main **control disadvantage** of a functional organisation?",
+      "options": [
+        "It duplicates staff functions in every unit",
+        "It always causes transfer-pricing disputes between divisions",
+        "Employees report to two bosses",
+        "There is no unambiguous way to measure the effectiveness of functional managers, and disputes between functions must be resolved at the top"
+      ],
+      "answer": 3,
+      "explanation": "In a functional structure no manager below the CEO is responsible for profit, so the effectiveness of functional managers is hard to measure, and interfunctional disputes go to the top. Duplication and transfer pricing are business unit problems; two bosses is the matrix problem.",
+      "difficulty": 2
+    },
+    {
+      "id": "t21-15",
+      "type": "SINGLE",
+      "prompt": "In which organisation type do functional units have **dual responsibilities**, e.g. an engineer reporting both to the engineering function and to a project manager?",
+      "options": [
+        "Functional organisation",
+        "Business unit organisation",
+        "Matrix organisation",
+        "Informal organisation"
+      ],
+      "answer": 2,
+      "explanation": "The matrix organisation combines function and project/product lines, so many people have two bosses, which makes control systems more complicated.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-16",
+      "type": "SINGLE",
+      "prompt": "Which statement about the controller's relationship with line management is correct?",
+      "options": [
+        "The controller is responsible for the profit of each business unit",
+        "The controller performs a staff function: designs systems, analyses and advises, while line managers make the decisions",
+        "The controller sets the strategy of the company",
+        "The controller decides prices and production volumes"
+      ],
+      "answer": 1,
+      "explanation": "The controller's function is a staff function. Line managers decide and are responsible for results; the controller designs and operates the control system and makes only decisions that implement policies set by line management.",
+      "difficulty": 2
+    },
+    {
+      "id": "t21-17",
+      "type": "SINGLE",
+      "prompt": "In agency theory, **information asymmetry** means that:",
+      "options": [
+        "The principal knows more about the agent's effort than the agent does",
+        "Principal and agent have identical information",
+        "The agent has more information than the principal about its own effort and the local situation",
+        "Accounting information is always asymmetric between assets and liabilities"
+      ],
+      "answer": 2,
+      "explanation": "The agent knows its own effort, abilities and local conditions better than the principal, who cannot observe effort directly. Together with divergent goals this creates the agency problem.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-18",
+      "type": "SINGLE",
+      "prompt": "Which list gives the components of **agency costs**?",
+      "options": [
+        "Costs of incentive contracts, monitoring costs and residual loss",
+        "Interest, taxes and depreciation",
+        "Fixed costs, variable costs and opportunity costs",
+        "Audit fees only"
+      ],
+      "answer": 0,
+      "explanation": "Agency costs comprise the cost of incentive contracts, the cost of monitoring, and the residual loss that remains because the agent's interests still diverge from the principal's.",
+      "difficulty": 2
+    },
+    {
+      "id": "t21-19",
+      "type": "SINGLE",
+      "prompt": "According to motivation research summarised for control design, budget targets motivate best when they are:",
+      "options": [
+        "As easy as possible, so everyone earns a bonus",
+        "As high as possible, to force maximum effort",
+        "Set by head office without discussion",
+        "Challenging but attainable, and accepted by the manager"
+      ],
+      "answer": 3,
+      "explanation": "Motivation is weakest when the goal seems unattainable or trivially easy, and strongest when it is challenging but attainable. Participation increases acceptance of the target.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-20",
+      "type": "SINGLE",
+      "prompt": "Kerr's article \"On the folly of rewarding A, while hoping for B\" argues that:",
+      "options": [
+        "People do what is rewarded, so organisations that reward one behaviour while hoping for another get the rewarded behaviour",
+        "Rewards never influence behaviour",
+        "Organisations should reward A and B equally",
+        "Only non-financial rewards influence behaviour"
+      ],
+      "answer": 0,
+      "explanation": "Kerr shows that organisations often hope for one behaviour (B, e.g. teamwork) but reward another (A, e.g. individual results); people rationally respond to what is rewarded. The fault lies in the reward system's design.",
+      "difficulty": 2
+    },
+    {
+      "id": "t21-21",
+      "type": "SINGLE",
+      "prompt": "A manager deliberately overstates expected costs in the budget so that the target is easy to meet. This is called:",
+      "options": [
+        "Short-termism",
+        "Budgetary slack",
+        "Sub-optimisation",
+        "Smoothing"
+      ],
+      "answer": 1,
+      "explanation": "Budgetary slack (padding) is the deliberate understatement of revenue or overstatement of costs in a budget. Short-termism sacrifices the long run; smoothing shifts income between periods.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-22",
+      "type": "SINGLE",
+      "prompt": "Péter Horváth defines **controlling** as:",
+      "options": [
+        "The checking of actual figures after the event",
+        "The internal audit of financial statements",
+        "The management subsystem that coordinates planning, control and information supply",
+        "The legal supervision of a company by its supervisory board"
+      ],
+      "answer": 2,
+      "explanation": "In Horváth's coordination concept controlling is the management subsystem that coordinates planning and control as well as information supply. It is forward-looking steering, not merely after-the-fact checking.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-23",
+      "type": "SINGLE",
+      "prompt": "Which pair correctly matches the goal variables of operative and strategic controlling?",
+      "options": [
+        "Operative: success potentials; strategic: liquidity",
+        "Operative: market position; strategic: cost per unit",
+        "Operative: employee satisfaction; strategic: cash budget",
+        "Operative: profit, liquidity and efficiency; strategic: success potentials"
+      ],
+      "answer": 3,
+      "explanation": "Operative controlling is short term and focuses on profit, liquidity and efficiency (doing things right). Strategic controlling is long term and safeguards success potentials such as competitive advantages (doing the right things).",
+      "difficulty": 2
+    },
+    {
+      "id": "t21-24",
+      "type": "SINGLE",
+      "prompt": "Which of the following is **not** one of the four perspectives of the Balanced Scorecard?",
+      "options": [
+        "Supplier",
+        "Customer",
+        "Internal business process",
+        "Learning and growth"
+      ],
+      "answer": 0,
+      "explanation": "Kaplan and Norton's four perspectives are financial, customer, internal business process, and learning and growth. Suppliers are not a separate perspective.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-25",
+      "type": "MULTI",
+      "prompt": "Which of the following are among the **four elements** of every control system according to Anthony and Govindarajan? (Select all that apply.)",
+      "options": [
+        "Detector (sensor)",
+        "Assessor",
+        "Effector",
+        "Communication network",
+        "Strategy map"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Every control system has a detector, an assessor, an effector and a communication network. A strategy map belongs to the Balanced Scorecard, not to the basic control model.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-26",
+      "type": "MULTI",
+      "prompt": "In what ways does management control differ from a thermostat? (Select all that apply.)",
+      "options": [
+        "The link between an observed need and the behaviour needed is often unclear",
+        "It has no communication network",
+        "The standard is not predetermined but connected with planning",
+        "It requires managerial judgement rather than being automatic",
+        "It requires coordination among individuals"
+      ],
+      "answer": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Management control has no predetermined standard, needs judgement and coordination, and the cause–effect link between deviation and action is often unclear. It does have a communication network (reports, meetings).",
+      "difficulty": 2
+    },
+    {
+      "id": "t21-27",
+      "type": "MULTI",
+      "prompt": "Which of these are **internal** informal factors influencing goal congruence? (Select all that apply.)",
+      "options": [
+        "Management style",
+        "The informal organisation",
+        "Perception and communication",
+        "The work ethic of society",
+        "Culture"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "The internal factors are culture, management style, the informal organisation, and perception and communication. The work ethic (loyalty, diligence, spirit, pride) is an external factor coming from society.",
+      "difficulty": 2
+    },
+    {
+      "id": "t21-28",
+      "type": "MULTI",
+      "prompt": "Which of the following are **functions of the controller** according to Anthony and Govindarajan? (Select all that apply.)",
+      "options": [
+        "Deciding the selling prices of the business units' products",
+        "Designing and operating information and control systems",
+        "Preparing financial statements and tax returns",
+        "Analysing budget proposals and consolidating them into the annual budget",
+        "Supervising internal audit and accounting control procedures"
+      ],
+      "answer": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "explanation": "The controller designs and operates the systems, prepares external financial reports and tax returns, prepares and analyses performance reports and budgets, supervises internal audit and trains personnel. Pricing decisions are made by line managers.",
+      "difficulty": 2
+    },
+    {
+      "id": "t21-29",
+      "type": "MULTI",
+      "prompt": "Which of the following are examples of **task control**? (Select all that apply.)",
+      "options": [
+        "Collecting accounts receivable",
+        "Approving the annual budget of a business unit",
+        "Deciding to diversify into a new industry",
+        "Automatic reordering when inventory falls below a reorder point",
+        "Scheduling production runs"
+      ],
+      "answer": [
+        0,
+        3,
+        4
+      ],
+      "explanation": "Task control covers specified, transaction-level tasks such as inventory reordering, scheduling and receivables collection. Budget approval is management control; diversification is strategy formulation.",
+      "difficulty": 2
+    },
+    {
+      "id": "t21-30",
+      "type": "MULTI",
+      "prompt": "Which of the following are forms of **dysfunctional behaviour** that management control systems can induce? (Select all that apply.)",
+      "options": [
+        "Spending the remaining budget in December so next year's budget is not cut",
+        "Accepting a project whose return exceeds the cost of capital",
+        "Building budgetary slack",
+        "Cutting maintenance or R&D to meet this year's profit target",
+        "Shipping goods early at year-end to meet a revenue target"
+      ],
+      "answer": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Slack, short-termism, gaming (channel stuffing) and \"use it or lose it\" spending all improve the measured result against the organisation's interest. Accepting a project earning more than the cost of capital is goal-congruent behaviour.",
+      "difficulty": 2
+    },
+    {
+      "id": "t21-31",
+      "type": "MULTI",
+      "prompt": "Which are the four perspectives of Kaplan and Norton's **Balanced Scorecard**? (Select all that apply.)",
+      "options": [
+        "Customer",
+        "Internal business process",
+        "Learning and growth",
+        "Competitor",
+        "Financial"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "The Balanced Scorecard uses financial, customer, internal business process, and learning and growth perspectives, linked by cause-and-effect relationships. Competitors are not a perspective.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-32",
+      "type": "TRUE_FALSE",
+      "prompt": "Strategic planning, in Anthony and Govindarajan's sense, takes the strategies as given and works out the multi-year programmes to implement them, so it is part of the management control process.",
+      "answer": true,
+      "explanation": "The book distinguishes strategy formulation (deciding new strategies) from strategic planning (programming the implementation of given strategies). Strategic planning is the first step of the systematic planning and control process.",
+      "difficulty": 2
+    },
+    {
+      "id": "t21-33",
+      "type": "TRUE_FALSE",
+      "prompt": "Management control requires that actual results always correspond exactly to the previously agreed budget.",
+      "answer": false,
+      "explanation": "Plans are guides. If a manager finds a better way than the budget foresaw, a good management control system welcomes the deviation, as long as it serves the strategy.",
+      "difficulty": 2
+    },
+    {
+      "id": "t21-34",
+      "type": "TRUE_FALSE",
+      "prompt": "In Anthony and Govindarajan's classification, organisational culture is an external factor influencing goal congruence.",
+      "answer": false,
+      "explanation": "Organisational culture is an internal factor. The external factor is the work ethic of society, i.e. loyalty, diligence, spirit and pride.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-35",
+      "type": "TRUE_FALSE",
+      "prompt": "Perfect goal congruence is rarely achievable, but at a minimum a control system should not encourage people to act against the best interests of the organisation.",
+      "answer": true,
+      "explanation": "Anthony and Govindarajan acknowledge that perfect congruence is rare; the minimum requirement is that the system does not reward actions harmful to the organisation.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-36",
+      "type": "TRUE_FALSE",
+      "prompt": "A business unit controller often has dual reporting: for example a solid line to the business unit manager and a dotted line to the corporate controller.",
+      "answer": true,
+      "explanation": "The business unit controller reports to both the unit manager and the corporate controller; one relationship is solid (direct) and the other dotted. This creates a trade-off between loyalty to the unit and the integrity of information.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-37",
+      "type": "TRUE_FALSE",
+      "prompt": "A favourable cost variance always proves that the manager controlled costs well.",
+      "answer": false,
+      "explanation": "A favourable variance may come from budgetary slack, from lower volume, or from harmful cuts such as skipped maintenance. It must be analysed (e.g. against a flexible budget) before judging performance.",
+      "difficulty": 2
+    },
+    {
+      "id": "t21-38",
+      "type": "TRUE_FALSE",
+      "prompt": "In the German and Hungarian sense, controlling means the same as after-the-fact checking (ellenőrzés) of whether rules were followed.",
+      "answer": false,
+      "explanation": "Controlling (Horváth) is the forward-looking coordination of planning, control and information supply. After-the-fact checking of rule compliance is only a small part, mainly done by internal audit.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-39",
+      "type": "TRUE_FALSE",
+      "prompt": "Research summarised by Anthony and Govindarajan indicates that individuals tend to be more strongly motivated by the potential of earning rewards than by the fear of punishment.",
+      "answer": true,
+      "explanation": "Rewards motivate more than punishments, and rewards work best when they follow the action promptly and are tied to challenging but attainable goals.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-40",
+      "type": "NUMERIC",
+      "prompt": "Division X earns a profit of 2,000,000 EUR on an investment of 10,000,000 EUR. It accepts a project requiring 1,000,000 EUR of investment that earns 150,000 EUR per year. What is the division's ROI after the project, in percent? (Round to two decimals.)",
+      "answer": 19.55,
+      "tolerance": 0.05,
+      "explanation": "$\\text{ROI} = \\dfrac{2{,}000{,}000 + 150{,}000}{10{,}000{,}000 + 1{,}000{,}000} = \\dfrac{2{,}150{,}000}{11{,}000{,}000} \\approx 19.55\\%$. ROI falls from 20%, so a manager evaluated on ROI may reject the project even though it earns more than a 12% cost of capital.",
+      "difficulty": 2
+    },
+    {
+      "id": "t21-41",
+      "type": "NUMERIC",
+      "prompt": "A project requires an investment of 1,000,000 EUR and earns a profit of 150,000 EUR per year. The company's cost of capital is 12%. What is the project's residual income in EUR?",
+      "answer": 30000,
+      "explanation": "$\\text{RI} = \\text{Profit} - r \\times \\text{Investment} = 150{,}000 - 0.12 \\times 1{,}000{,}000 = 30{,}000$ EUR. A positive residual income means the project creates value, so evaluating on RI makes the manager accept it.",
+      "difficulty": 2
+    },
+    {
+      "id": "t21-42",
+      "type": "NUMERIC",
+      "prompt": "A bakery budgeted 10,000 cakes at a variable cost of 12 EUR each. It actually produced 11,000 cakes with variable costs of 137,500 EUR. What is the spending (flexible-budget) variance in EUR (enter the amount as a positive number; it is unfavourable)?",
+      "answer": 5500,
+      "explanation": "Flexible budget $= 11{,}000 \\times 12 = 132{,}000$ EUR. Spending variance $= 137{,}500 - 132{,}000 = 5{,}500$ EUR unfavourable. The remaining 12,000 EUR of the 17,500 EUR total variance is a volume variance caused by producing 1,000 more cakes.",
+      "difficulty": 3
+    },
+    {
+      "id": "t21-43",
+      "type": "NUMERIC",
+      "prompt": "Budgeted revenue of a sales region is 500,000 EUR and actual revenue is 470,000 EUR. What is the revenue variance as a percentage of budget? (Enter a negative number for an unfavourable variance.)",
+      "answer": -6,
+      "explanation": "$\\text{Variance \\%} = \\dfrac{470{,}000 - 500{,}000}{500{,}000} \\times 100 = -6\\%$. Actual revenue below budget is an unfavourable revenue variance of 30,000 EUR.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-44",
+      "type": "NUMERIC",
+      "prompt": "A maintenance manager's honest estimate of next year's costs is 900,000 EUR, but he submits a budget of 1,000,000 EUR. What percentage of the submitted budget is budgetary slack?",
+      "answer": 10,
+      "explanation": "Slack $= 1{,}000{,}000 - 900{,}000 = 100{,}000$ EUR, and $100{,}000 / 1{,}000{,}000 = 10\\%$ of the submitted budget. If he then spends 900,000 EUR, he reports a favourable variance that reflects slack, not good cost control.",
+      "difficulty": 1
+    },
+    {
+      "id": "t21-45",
+      "type": "NUMERIC",
+      "prompt": "A division manager receives a bonus of 5% of annual division profit. By cutting maintenance by 400,000 EUR she raises profit from 3,000,000 EUR to 3,400,000 EUR. By how many EUR does her bonus increase?",
+      "answer": 20000,
+      "explanation": "Bonus before $= 0.05 \\times 3{,}000{,}000 = 150{,}000$ EUR, after $= 0.05 \\times 3{,}400{,}000 = 170{,}000$ EUR, an increase of 20,000 EUR. If the skipped maintenance later causes a 1,200,000 EUR breakdown, this is short-termism: the manager gains while the company loses.",
+      "difficulty": 2
+    }
+  ]
+}

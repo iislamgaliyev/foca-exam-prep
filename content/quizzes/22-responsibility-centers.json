@@ -1,0 +1,501 @@
+{
+  "topic": 22,
+  "questions": [
+    {
+      "id": "t22-01",
+      "type": "SINGLE",
+      "prompt": "According to Anthony and Govindarajan, what is a **responsibility center**?",
+      "options": [
+        "Any department whose costs are allocated to products",
+        "An organization unit headed by a manager who is responsible for its activities",
+        "A unit that sells its output to outside customers",
+        "The accounting department that prepares budgets"
+      ],
+      "answer": 1,
+      "explanation": "A&G define a responsibility center as an organization unit headed by a manager who is responsible for its activities. It need not sell outside or be a cost pool; sections, departments, plants, divisions and the whole company are all responsibility centers.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-02",
+      "type": "SINGLE",
+      "prompt": "Which statement describes **effectiveness** of a responsibility center?",
+      "options": [
+        "The ratio of outputs to inputs",
+        "The amount of output per labour hour",
+        "How well the center's output achieves its objectives",
+        "The difference between actual and budgeted expenses"
+      ],
+      "answer": 2,
+      "explanation": "Effectiveness relates a center's output to its **objectives**. Output per unit of input (or output/input) is **efficiency**. A budget variance compares inputs only.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-03",
+      "type": "SINGLE",
+      "prompt": "A sales region is managed as a **revenue center**. What does its manager typically **not** control?",
+      "options": [
+        "The cost of the products sold",
+        "The sales volume of the region",
+        "The region's travel and salary expenses",
+        "Which customers the salespeople visit"
+      ],
+      "answer": 0,
+      "explanation": "A revenue center's outputs are measured in money, but the manager does not control the cost of the goods sold (and often not prices). Sales volume, visits and the region's own selling expenses are under the manager's influence.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-04",
+      "type": "SINGLE",
+      "prompt": "Which cost is a typical **engineered** cost?",
+      "options": [
+        "Advertising campaign",
+        "Legal department salaries",
+        "Research on a new technology",
+        "Direct material used per unit of product"
+      ],
+      "answer": 3,
+      "explanation": "Engineered costs are those whose right amount for a given output can be estimated reliably, such as direct material and direct labour per unit. Advertising, legal work and research are discretionary: their amount depends on management judgment.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-05",
+      "type": "SINGLE",
+      "prompt": "In a **discretionary** expense center, what does the difference between budgeted and actual expenses measure?",
+      "options": [
+        "The efficiency of the center",
+        "The difference between actual and budgeted inputs, not efficiency",
+        "The effectiveness of the center",
+        "The value of the center's output"
+      ],
+      "answer": 1,
+      "explanation": "A&G stress that in a discretionary center the budget variance is simply the difference between actual and budgeted input; because there is no reliable input–output relationship, it is not a measure of efficiency or of the value of the output.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-06",
+      "type": "SINGLE",
+      "prompt": "According to A&G, how is a **zero-base review** of a discretionary expense center usually used in practice?",
+      "options": [
+        "It is done periodically, for example every four or five years, with incremental budgeting in between",
+        "It replaces incremental budgeting every single year in every center",
+        "It sets the budget of the center to zero",
+        "It is used only for engineered expense centers"
+      ],
+      "answer": 0,
+      "explanation": "A full zero-base review justifies every activity from scratch and is very time-consuming, so companies typically review each center every four or five years and use incremental budgeting in the years between. It does not set the budget to zero.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-07",
+      "type": "SINGLE",
+      "prompt": "Which of A&G's five profit measures is generally the best measure of the **unit manager's** performance?",
+      "options": [
+        "Contribution margin",
+        "Net income",
+        "Controllable profit",
+        "Income before taxes"
+      ],
+      "answer": 2,
+      "explanation": "Controllable profit (direct profit minus controllable corporate charges) includes everything the manager can influence and excludes arbitrary allocations. Contribution margin ignores controllable fixed costs; income before taxes and net income include items outside the manager's control.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-08",
+      "type": "SINGLE",
+      "prompt": "How is **direct profit** calculated?",
+      "options": [
+        "Revenue minus variable expenses",
+        "Revenue minus all costs including corporate allocations",
+        "Controllable profit minus income taxes",
+        "Contribution margin minus fixed expenses incurred in the unit"
+      ],
+      "answer": 3,
+      "explanation": "Direct profit = contribution margin $-$ fixed expenses incurred in the unit. It shows the unit's contribution to general corporate overhead and profit. Revenue minus variable expenses is the contribution margin.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-09",
+      "type": "SINGLE",
+      "prompt": "What is the **fundamental principle** of transfer pricing according to A&G?",
+      "options": [
+        "The transfer price should always equal the seller's variable cost",
+        "The transfer price should be similar to the price that would be charged if the product were sold to or bought from outside parties",
+        "The transfer price should maximise the selling unit's profit",
+        "The transfer price should be set by the tax department only"
+      ],
+      "answer": 1,
+      "explanation": "A&G's fundamental principle is that the transfer price should be similar to the price charged to outside customers or paid to outside vendors, which is why a market price is the preferred basis when it exists.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-10",
+      "type": "SINGLE",
+      "prompt": "In **two-step** transfer pricing, what is charged **per unit** transferred?",
+      "options": [
+        "The standard variable cost",
+        "The market price",
+        "The full cost plus a markup",
+        "Nothing; only a periodic fee is charged"
+      ],
+      "answer": 0,
+      "explanation": "Two-step pricing charges the standard variable cost per unit plus a periodic fixed charge covering the fixed costs of the capacity reserved and a profit. The buyer therefore sees the true marginal cost when deciding volumes.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-11",
+      "type": "SINGLE",
+      "prompt": "Profit stays constant every year. If assets are measured at **net book value**, what happens to ROI as the assets age?",
+      "options": [
+        "It falls",
+        "It stays constant",
+        "It rises",
+        "It becomes negative"
+      ],
+      "answer": 2,
+      "explanation": "Net book value falls each year by the depreciation, so the same profit is divided by a smaller asset base and ROI rises (in the lesson's example from 10% to 50% over five years). This can discourage replacing old equipment.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-12",
+      "type": "SINGLE",
+      "prompt": "Which is one of A&G's **conditions** for delegating profit responsibility to a manager?",
+      "options": [
+        "The unit must sell all of its output to outside customers",
+        "The unit must have its own board of directors",
+        "The manager must be paid a bonus based on net income",
+        "There must be some way to measure the effectiveness of the trade-offs the manager makes"
+      ],
+      "answer": 3,
+      "explanation": "A&G's two conditions are that the manager has access to the relevant information for decisions and that there is some way to measure the effectiveness of the trade-offs between costs and revenues. Selling outside is not required: internal units can be profit centers through transfer prices.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-13",
+      "type": "SINGLE",
+      "prompt": "A marketing unit is turned into a **profit center**. At what cost are the products it sells usually charged to it?",
+      "options": [
+        "Actual production cost including all inefficiencies",
+        "Standard cost",
+        "Zero, because marketing is a revenue center",
+        "The final selling price"
+      ],
+      "answer": 1,
+      "explanation": "Marketing is charged with the standard cost of the products sold, so that manufacturing inefficiencies (variances) stay with manufacturing and are not passed on to marketing.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-14",
+      "type": "MULTI",
+      "prompt": "Which of the following are **advantages** of profit centers listed by A&G? Select all that apply.",
+      "options": [
+        "Quality and speed of decisions may improve",
+        "Headquarters management is relieved of day-to-day decisions",
+        "Profit centers are a training ground for general managers",
+        "Profit centers always reduce administrative costs",
+        "They eliminate disputes about transfer prices"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Faster, better decisions, a relieved headquarters and a training ground for general managers are listed advantages. Profit centers often **increase** costs (extra management, staff, record-keeping) and **create** friction over transfer prices; both are listed difficulties.",
+      "difficulty": 2
+    },
+    {
+      "id": "t22-15",
+      "type": "MULTI",
+      "prompt": "Which of the following are **difficulties** (disadvantages) of profit centers according to A&G? Select all that apply.",
+      "options": [
+        "Friction between units over transfer prices and cost allocations",
+        "Too much emphasis on short-run profit",
+        "Additional management, staff and record-keeping costs",
+        "Managers become less profit conscious"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Friction over transfer prices, short-termism and higher costs are difficulties. Increased profit consciousness is an **advantage** of profit centers, not a difficulty.",
+      "difficulty": 2
+    },
+    {
+      "id": "t22-16",
+      "type": "MULTI",
+      "prompt": "Which of the following are usually treated as **discretionary** expense centers? Select all that apply.",
+      "options": [
+        "Legal department",
+        "Research and development",
+        "Machining department with standard costs per part",
+        "Human resources department",
+        "Advertising (order-getting) activities"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "Administrative and support units (legal, HR), R&D and order-getting marketing activities have no reliable input–output relationship, so they are discretionary. A machining department with standard costs per part is an engineered expense center.",
+      "difficulty": 2
+    },
+    {
+      "id": "t22-17",
+      "type": "MULTI",
+      "prompt": "Which arguments does A&G give for **EVA** over **ROI**? Select all that apply.",
+      "options": [
+        "With EVA all units have the same profit objective for comparable investments",
+        "Decisions that increase ROI may decrease total profit, which EVA avoids",
+        "Different capital charge rates can be used for different types of assets",
+        "EVA is a percentage, so units of any size can be compared directly",
+        "EVA has a stronger correlation with changes in market value"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "A&G list the same objective for comparable investments, avoiding ROI-driven decisions that lower total profit, different rates for different assets, and a stronger link to market value. EVA is an **amount** in EUR, not a percentage, so comparing units of different size is a weakness of EVA.",
+      "difficulty": 2
+    },
+    {
+      "id": "t22-18",
+      "type": "MULTI",
+      "prompt": "A division wants to raise its ROI. Which actions raise ROI if everything else stays the same? Select all that apply.",
+      "options": [
+        "Reduce inventories",
+        "Cut operating costs",
+        "Increase sales using the same assets at the same margin",
+        "Buy new equipment that produces no extra profit"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "$ROI = \\text{margin} \\times \\text{turnover}$. Lower inventories raise turnover, lower costs raise the margin, and more sales on the same assets raise turnover. Extra assets without extra profit lower ROI.",
+      "difficulty": 2
+    },
+    {
+      "id": "t22-19",
+      "type": "TRUE_FALSE",
+      "prompt": "Changing the transfer price between two divisions changes the company's total profit on products sold to outside customers.",
+      "answer": false,
+      "explanation": "False. The transfer price only moves profit from one division to the other: in the lesson's example company profit is 400,000 EUR at transfer prices of 40, 48, 52 or 55 EUR. It can, however, change the decisions divisions make.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-20",
+      "type": "TRUE_FALSE",
+      "prompt": "A discretionary expense center that spends less than its budget has thereby proven that it is efficient.",
+      "answer": false,
+      "explanation": "False. Underspending compares inputs only. It may reflect good management, but it may also mean that planned work (for example a review or training) was not done. The variance is not a measure of efficiency.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-21",
+      "type": "TRUE_FALSE",
+      "prompt": "In an engineered expense center, actual costs should be compared with a budget restated for the actual output (a flexible budget).",
+      "answer": true,
+      "explanation": "True. The flexible budget = fixed costs + standard variable cost per unit $\\times$ actual output. Comparing with the static budget would make higher output look like overspending.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-22",
+      "type": "TRUE_FALSE",
+      "prompt": "Zero-based budgeting means that the department's budget is set to zero and must be cut.",
+      "answer": false,
+      "explanation": "False. It means every activity is justified from zero through ranked decision packages; the resulting budget can be higher or lower than before.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-23",
+      "type": "TRUE_FALSE",
+      "prompt": "With dual (two sets of) transfer prices, the sum of the divisions' profits equals the company's profit without any adjustment.",
+      "answer": false,
+      "explanation": "False. The seller is credited at market price and the buyer charged at cost, so divisional profits add up to **more** than company profit (550,000 vs 400,000 EUR in the lesson); the difference is eliminated at headquarters.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-24",
+      "type": "TRUE_FALSE",
+      "prompt": "A division manager evaluated on ROI, whose current ROI is above the cost of capital, may reject a project whose return is above the cost of capital but below the division's current ROI.",
+      "answer": true,
+      "explanation": "True. Such a project lowers the division's average ROI (18% to 17.5% in the lesson's example) although it earns more than the cost of capital and raises EVA. This is the main argument for EVA.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-25",
+      "type": "TRUE_FALSE",
+      "prompt": "A profit center's contribution margin already deducts the fixed expenses incurred in the unit.",
+      "answer": false,
+      "explanation": "False. Contribution margin = revenue $-$ variable expenses. Deducting the unit's fixed expenses from it gives direct profit.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-26",
+      "type": "NUMERIC",
+      "prompt": "A plant's standard cost is 40 EUR per unit. It produced 8,000 units at a total cost of 336,000 EUR. What is its efficiency measured as standard cost / actual cost per unit? Answer in %, to one decimal.",
+      "answer": 95.2,
+      "tolerance": 0.1,
+      "explanation": "Actual cost per unit $= 336{,}000/8{,}000 = 42$ EUR. Efficiency $= 40/42 = 0.9524 = 95.2\\%$: the plant is less efficient than the standard.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-27",
+      "type": "NUMERIC",
+      "prompt": "Standard material price is 3.00 EUR/kg. The plant bought and used 12,500 kg at 3.20 EUR/kg. What is the size of the material **price** variance in EUR (it is unfavourable)?",
+      "answer": 2500,
+      "explanation": "Price variance $= (AP - SP) \\times AQ = (3.20 - 3.00) \\times 12{,}500 = 2{,}500$ EUR U.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-28",
+      "type": "NUMERIC",
+      "prompt": "Standard material use is 2 kg per unit at 3.00 EUR/kg. The plant made 6,000 units and used 12,500 kg. What is the size of the material **usage (quantity)** variance in EUR (it is unfavourable)?",
+      "answer": 1500,
+      "explanation": "$SQ = 6{,}000 \\times 2 = 12{,}000$ kg. Usage variance $= (AQ - SQ) \\times SP = (12{,}500 - 12{,}000) \\times 3.00 = 1{,}500$ EUR U.",
+      "difficulty": 2
+    },
+    {
+      "id": "t22-29",
+      "type": "NUMERIC",
+      "prompt": "The labour standard is 0.8 hours per unit at 25 EUR/h. The center made 5,000 units using 4,200 hours. What is the size of the labour **efficiency** variance in EUR (it is unfavourable)?",
+      "answer": 5000,
+      "explanation": "$SQ = 5{,}000 \\times 0.8 = 4{,}000$ h. Efficiency variance $= (4{,}200 - 4{,}000) \\times 25 = 5{,}000$ EUR U.",
+      "difficulty": 2
+    },
+    {
+      "id": "t22-30",
+      "type": "NUMERIC",
+      "prompt": "A center worked 4,200 labour hours and paid 105,840 EUR in wages; the standard rate is 25 EUR/h. What is the size of the labour **rate** variance in EUR (it is unfavourable)?",
+      "answer": 840,
+      "explanation": "Actual rate $= 105{,}840/4{,}200 = 25.20$ EUR/h. Rate variance $= (25.20 - 25.00) \\times 4{,}200 = 840$ EUR U (equivalently $105{,}840 - 4{,}200 \\times 25 = 840$).",
+      "difficulty": 2
+    },
+    {
+      "id": "t22-31",
+      "type": "NUMERIC",
+      "prompt": "A department has fixed costs of 80,000 EUR and a standard variable cost of 14 EUR per unit. It planned 10,000 units but produced 9,000. What is the **flexible budget** for the actual output, in EUR?",
+      "answer": 206000,
+      "explanation": "Flexible budget $= 80{,}000 + 14 \\times 9{,}000 = 80{,}000 + 126{,}000 = 206{,}000$ EUR. The planned 10,000 units are irrelevant for the flexible budget.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-32",
+      "type": "NUMERIC",
+      "prompt": "A department's flexible budget for its actual output is 206,000 EUR and its static budget is 220,000 EUR. Actual costs were 214,500 EUR. What is the size of the **spending (flexible-budget) variance** in EUR (it is unfavourable)?",
+      "answer": 8500,
+      "explanation": "Spending variance $=$ actual $-$ flexible budget $= 214{,}500 - 206{,}000 = 8{,}500$ EUR U. The static budget is not used: the comparison with it would mix in the volume effect.",
+      "difficulty": 2
+    },
+    {
+      "id": "t22-33",
+      "type": "NUMERIC",
+      "prompt": "A discretionary expense center had a budget of 450,000 EUR and spent 477,000 EUR. By how many percent of the budget did it overspend? Answer in %, to one decimal.",
+      "answer": 6.0,
+      "tolerance": 0.1,
+      "explanation": "Overspending $= 477{,}000 - 450{,}000 = 27{,}000$ EUR; $27{,}000/450{,}000 = 0.06 = 6.0\\%$ overspent. This is not by itself a measure of inefficiency.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-34",
+      "type": "NUMERIC",
+      "prompt": "A sales region budgeted 2,000 units at 120 EUR; it sold 2,300 units at 115 EUR. What is the size of the **sales price variance** in EUR (it is unfavourable)?",
+      "answer": 11500,
+      "explanation": "Sales price variance $= (115 - 120) \\times 2{,}300 = -11{,}500$ EUR, i.e. 11,500 EUR U: lower prices cost revenue on the units actually sold.",
+      "difficulty": 2
+    },
+    {
+      "id": "t22-35",
+      "type": "NUMERIC",
+      "prompt": "A sales region budgeted 2,000 units at 120 EUR; it sold 2,300 units at 115 EUR. What is the **sales volume variance** (revenue) in EUR (it is favourable)?",
+      "answer": 36000,
+      "explanation": "Sales volume variance $= (2{,}300 - 2{,}000) \\times 120 = 36{,}000$ EUR F. It uses the **budgeted** price.",
+      "difficulty": 2
+    },
+    {
+      "id": "t22-36",
+      "type": "NUMERIC",
+      "prompt": "A business unit (EUR thousand): revenue 8,000; variable expenses 4,800; fixed expenses incurred in the unit 1,200; controllable corporate charges 250; other corporate allocations 350; tax rate 20%. What is its **controllable profit**, in EUR thousand?",
+      "answer": 1750,
+      "explanation": "CM $= 8{,}000 - 4{,}800 = 3{,}200$; direct profit $= 3{,}200 - 1{,}200 = 2{,}000$; controllable profit $= 2{,}000 - 250 = 1{,}750$ thousand EUR.",
+      "difficulty": 2
+    },
+    {
+      "id": "t22-37",
+      "type": "NUMERIC",
+      "prompt": "A business unit (EUR thousand): revenue 8,000; variable expenses 4,800; fixed expenses incurred in the unit 1,200; controllable corporate charges 250; other corporate allocations 350; tax rate 20%. What is its **net income**, in EUR thousand?",
+      "answer": 1120,
+      "explanation": "Controllable profit $= 8{,}000 - 4{,}800 - 1{,}200 - 250 = 1{,}750$; income before taxes $= 1{,}750 - 350 = 1{,}400$; net income $= 1{,}400 \\times (1 - 0.20) = 1{,}120$ thousand EUR.",
+      "difficulty": 3
+    },
+    {
+      "id": "t22-38",
+      "type": "NUMERIC",
+      "prompt": "The selling division has a variable cost of 25 EUR and a full cost of 35 EUR per unit. It transfers 4,000 units at 45 EUR to the buying division, which adds 60 EUR per unit and sells the product at 130 EUR. What is the **buying division's** profit on these units, in EUR?",
+      "answer": 100000,
+      "explanation": "Buyer: $(130 - 45 - 60) \\times 4{,}000 = 25 \\times 4{,}000 = 100{,}000$ EUR.",
+      "difficulty": 2
+    },
+    {
+      "id": "t22-39",
+      "type": "NUMERIC",
+      "prompt": "The selling division has a variable cost of 25 EUR and a full cost of 35 EUR per unit. It transfers 4,000 units at 45 EUR to the buying division, which adds 60 EUR per unit and sells the product at 130 EUR. Measuring each division's profit on full cost, what is the **company's** total profit on these units (both divisions together), in EUR?",
+      "answer": 140000,
+      "explanation": "Seller: $(45 - 35) \\times 4{,}000 = 40{,}000$; buyer: $(130 - 45 - 60) \\times 4{,}000 = 100{,}000$; company: $140{,}000$ EUR $= (130 - 35 - 60) \\times 4{,}000$. The transfer price cancels out.",
+      "difficulty": 3
+    },
+    {
+      "id": "t22-40",
+      "type": "NUMERIC",
+      "prompt": "Under two-step pricing, the buying division pays the standard variable cost of 30 EUR per unit plus a fixed charge of 40,000 EUR per month. It buys 5,000 units this month. What is the total amount charged, in EUR?",
+      "answer": 190000,
+      "explanation": "Total $= 30 \\times 5{,}000 + 40{,}000 = 150{,}000 + 40{,}000 = 190{,}000$ EUR (38 EUR per unit on average; the marginal cost of an extra unit is still 30 EUR).",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-41",
+      "type": "NUMERIC",
+      "prompt": "A division has a profit margin of 8% and an asset turnover of 2.5. What is its ROI, in %?",
+      "answer": 20,
+      "explanation": "DuPont: $ROI = \\text{margin} \\times \\text{turnover} = 0.08 \\times 2.5 = 0.20 = 20\\%$.",
+      "difficulty": 1
+    },
+    {
+      "id": "t22-42",
+      "type": "NUMERIC",
+      "prompt": "A division earns a profit of 900 on assets employed of 6,000 (EUR thousand). The capital charge rate is 11%. What is its EVA (residual income), in EUR thousand?",
+      "answer": 240,
+      "explanation": "Capital charge $= 0.11 \\times 6{,}000 = 660$; EVA $= 900 - 660 = 240$ thousand EUR (ROI $= 15\\%$, above the 11% rate).",
+      "difficulty": 2
+    },
+    {
+      "id": "t22-43",
+      "type": "NUMERIC",
+      "prompt": "A division earns 2,000 on assets of 10,000 (ROI 20%). It could invest 3,000 in a project earning 450 a year. What would the division's ROI be **after** taking the project? Answer in %, to one decimal.",
+      "answer": 18.8,
+      "tolerance": 0.1,
+      "explanation": "New ROI $= (2{,}000 + 450)/(10{,}000 + 3{,}000) = 2{,}450/13{,}000 = 0.1885 = 18.8\\%$. ROI falls from 20%, so an ROI-evaluated manager would reject the project although its 15% return may exceed the cost of capital.",
+      "difficulty": 3
+    },
+    {
+      "id": "t22-44",
+      "type": "NUMERIC",
+      "prompt": "A division earns 2,000 on assets of 10,000. It could invest 3,000 in a project earning 450 a year; the cost of capital is 10%. By how much would the division's residual income (EVA) **change**, in EUR thousand?",
+      "answer": 150,
+      "explanation": "Project EVA $= 450 - 0.10 \\times 3{,}000 = 450 - 300 = 150$. Division EVA rises from $2{,}000 - 1{,}000 = 1{,}000$ to $2{,}450 - 1{,}300 = 1{,}150$, an increase of 150 thousand EUR.",
+      "difficulty": 3
+    },
+    {
+      "id": "t22-45",
+      "type": "NUMERIC",
+      "prompt": "A machine costs 600,000 EUR, has a 4-year life with no salvage value and is depreciated straight-line. It yields a profit (after depreciation) of 60,000 EUR every year. What is the ROI in **year 3**, measured on the **beginning-of-year net book value**? Answer in %.",
+      "answer": 20,
+      "explanation": "Depreciation $= 600{,}000/4 = 150{,}000$ a year. Beginning of year 3: NBV $= 600{,}000 - 2 \\times 150{,}000 = 300{,}000$. ROI $= 60{,}000/300{,}000 = 20\\%$ (versus 10% on gross book value).",
+      "difficulty": 2
+    }
+  ]
+}

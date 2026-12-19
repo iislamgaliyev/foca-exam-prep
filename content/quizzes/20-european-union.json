@@ -1,0 +1,552 @@
+{
+  "topic": 20,
+  "questions": [
+    {
+      "id": "t20-01",
+      "type": "SINGLE",
+      "prompt": "In Balassa's stages of economic integration, what does a **customs union** add to a free trade area?",
+      "options": [
+        "A common external tariff and a common trade policy towards third countries",
+        "Free movement of labour and capital",
+        "A single currency",
+        "Harmonised fiscal and social policies"
+      ],
+      "answer": 0,
+      "explanation": "A free trade area removes internal tariffs, but each member keeps its own external tariff. A customs union adds a common external tariff (and common trade policy). Free movement of factors is the common market stage; a single currency is EMU.",
+      "difficulty": 1
+    },
+    {
+      "id": "t20-02",
+      "type": "SINGLE",
+      "prompt": "Which stage of integration is reached when, on top of a customs union, **labour and capital** can also move freely among the members?",
+      "options": [
+        "Free trade area",
+        "Common market",
+        "Economic and monetary union",
+        "Preferential trade area"
+      ],
+      "answer": 1,
+      "explanation": "A common market is a customs union plus free movement of the factors of production (labour and capital). EMU additionally requires a single currency and monetary policy.",
+      "difficulty": 1
+    },
+    {
+      "id": "t20-03",
+      "type": "SINGLE",
+      "prompt": "Why does a free trade area need **rules of origin**?",
+      "options": [
+        "Because members share a common external tariff",
+        "Because members use a single currency",
+        "Because each member keeps its own external tariff, so imports could otherwise enter through the lowest-tariff member",
+        "Because labour moves freely between members"
+      ],
+      "answer": 2,
+      "explanation": "In an FTA each member sets its own external tariff. Without rules of origin, third-country goods would enter via the member with the lowest tariff and then circulate duty-free (trade deflection). A customs union avoids this with a common external tariff.",
+      "difficulty": 2
+    },
+    {
+      "id": "t20-04",
+      "type": "SINGLE",
+      "prompt": "Which theory of integration explains European integration mainly through **spillover** from one sector to related sectors?",
+      "options": [
+        "Federalism",
+        "Liberal intergovernmentalism",
+        "Realism",
+        "Neofunctionalism"
+      ],
+      "answer": 3,
+      "explanation": "Neofunctionalism (Ernst Haas) argues that integration in one sector creates functional, political and cultivated spillover into neighbouring sectors. Intergovernmentalism stresses the control of national governments; federalism aims at a federation by a political act.",
+      "difficulty": 1
+    },
+    {
+      "id": "t20-05",
+      "type": "SINGLE",
+      "prompt": "Which treaty established the **European Coal and Steel Community**?",
+      "options": [
+        "The Treaty of Rome (1957)",
+        "The Treaty of Paris (1951)",
+        "The Merger Treaty (1965)",
+        "The Maastricht Treaty (1992)"
+      ],
+      "answer": 1,
+      "explanation": "The ECSC was created by the Treaty of Paris, signed on 18 April 1951 and in force from 1952 for 50 years. The Treaties of Rome (1957) created the EEC and Euratom.",
+      "difficulty": 1
+    },
+    {
+      "id": "t20-06",
+      "type": "SINGLE",
+      "prompt": "What did the **Treaties of Rome** (signed 25 March 1957) establish?",
+      "options": [
+        "The European Union and its three pillars",
+        "The European Coal and Steel Community",
+        "The European Economic Community and the European Atomic Energy Community",
+        "The single Council and single Commission"
+      ],
+      "answer": 2,
+      "explanation": "The two Treaties of Rome created the EEC (customs union and common market) and Euratom, in force from 1 January 1958. The ECSC came from Paris (1951), the EU from Maastricht (1992) and the single Council and Commission from the Merger Treaty.",
+      "difficulty": 1
+    },
+    {
+      "id": "t20-07",
+      "type": "SINGLE",
+      "prompt": "What was the main objective of the **Single European Act** (signed 1986, in force 1987)?",
+      "options": [
+        "Completing the internal (single) market by 31 December 1992",
+        "Introducing the euro",
+        "Creating EU citizenship",
+        "Abolishing the pillar structure"
+      ],
+      "answer": 0,
+      "explanation": "The SEA set the goal of an area without internal frontiers with free movement of goods, persons, services and capital by the end of 1992, and extended QMV to achieve it. The euro and EU citizenship came with Maastricht; the pillars were abolished by Lisbon.",
+      "difficulty": 1
+    },
+    {
+      "id": "t20-08",
+      "type": "SINGLE",
+      "prompt": "Under the Maastricht Treaty, which pillar was organised by the supranational **Community method**?",
+      "options": [
+        "The Common Foreign and Security Policy",
+        "Justice and Home Affairs",
+        "The European Communities (first pillar)",
+        "None of them; all three were intergovernmental"
+      ],
+      "answer": 2,
+      "explanation": "The first pillar (EC, ECSC, Euratom) used Commission initiative, QMV and Court of Justice control. The second (CFSP) and third (JHA) pillars were intergovernmental.",
+      "difficulty": 2
+    },
+    {
+      "id": "t20-09",
+      "type": "SINGLE",
+      "prompt": "When did the **Treaty of Lisbon** enter into force?",
+      "options": [
+        "1 November 1993",
+        "1 May 2004",
+        "13 December 2007",
+        "1 December 2009"
+      ],
+      "answer": 3,
+      "explanation": "Lisbon was signed on 13 December 2007 but, after the Irish 'no' in 2008 and 'yes' in 2009, entered into force on 1 December 2009. 1 November 1993 is Maastricht and 1 May 2004 the big enlargement.",
+      "difficulty": 1
+    },
+    {
+      "id": "t20-10",
+      "type": "SINGLE",
+      "prompt": "Which treaty brought the **Schengen acquis** into the EU legal framework?",
+      "options": [
+        "The Single European Act",
+        "The Treaty of Amsterdam",
+        "The Treaty of Nice",
+        "The Treaty of Lisbon"
+      ],
+      "answer": 1,
+      "explanation": "Schengen began as an intergovernmental agreement outside the Community treaties (1985, Convention 1990). The Treaty of Amsterdam (in force 1999) integrated the Schengen acquis into EU law.",
+      "difficulty": 2
+    },
+    {
+      "id": "t20-11",
+      "type": "SINGLE",
+      "prompt": "Which of the following is one of the **Copenhagen criteria** for EU membership?",
+      "options": [
+        "Government debt not above 60% of GDP",
+        "Two years in ERM II",
+        "A functioning market economy and the capacity to cope with competitive pressure within the Union",
+        "Inflation within 1.5 percentage points of the three best performers"
+      ],
+      "answer": 2,
+      "explanation": "The Copenhagen criteria (1993) are political (democracy, rule of law, human rights, minorities), economic (functioning market economy, coping with competition) and the ability to take on the acquis. The other options are Maastricht convergence criteria for the euro.",
+      "difficulty": 2
+    },
+    {
+      "id": "t20-12",
+      "type": "SINGLE",
+      "prompt": "Which countries joined the EU in **1995**?",
+      "options": [
+        "Spain and Portugal",
+        "Denmark, Ireland and the United Kingdom",
+        "Bulgaria and Romania",
+        "Austria, Finland and Sweden"
+      ],
+      "answer": 3,
+      "explanation": "The 1995 enlargement brought Austria, Finland and Sweden (Norway rejected membership in a referendum). Spain and Portugal joined in 1986, Denmark, Ireland and the UK in 1973, Bulgaria and Romania in 2007.",
+      "difficulty": 1
+    },
+    {
+      "id": "t20-13",
+      "type": "SINGLE",
+      "prompt": "What is the **primary objective** of the European Central Bank (Art. 127 TFEU)?",
+      "options": [
+        "Price stability",
+        "Full employment",
+        "Financing member state budgets",
+        "Maximising economic growth"
+      ],
+      "answer": 0,
+      "explanation": "The ECB's primary objective is price stability (in practice 2% inflation over the medium term). It supports general economic policies only without prejudice to price stability, and monetary financing of governments is prohibited.",
+      "difficulty": 1
+    },
+    {
+      "id": "t20-14",
+      "type": "SINGLE",
+      "prompt": "Which body of the ECB **sets the interest rates** for the euro area?",
+      "options": [
+        "The Executive Board",
+        "The General Council",
+        "The Governing Council",
+        "The Eurogroup"
+      ],
+      "answer": 2,
+      "explanation": "The Governing Council (the six Executive Board members plus the governors of the euro-area national central banks) decides monetary policy. The Executive Board implements it; the General Council includes non-euro governors and has no monetary-policy role.",
+      "difficulty": 2
+    },
+    {
+      "id": "t20-15",
+      "type": "SINGLE",
+      "prompt": "Which principle in Art. 5 TEU says that, outside its exclusive competences, the EU acts only if the objectives **cannot be sufficiently achieved by the member states** and can be better achieved at Union level?",
+      "options": [
+        "Conferral",
+        "Subsidiarity",
+        "Proportionality",
+        "Primacy"
+      ],
+      "answer": 1,
+      "explanation": "This is the definition of subsidiarity (Art. 5(3) TEU). Conferral limits the EU to the powers given to it; proportionality limits the content and form of action to what is necessary; primacy is a case-law principle on conflicts with national law.",
+      "difficulty": 1
+    },
+    {
+      "id": "t20-16",
+      "type": "SINGLE",
+      "prompt": "Which Court of Justice judgment established the **primacy** of EU (Community) law over national law?",
+      "options": [
+        "Van Gend en Loos (1963)",
+        "Francovich (1991)",
+        "Cassis de Dijon (1979)",
+        "Costa v ENEL (1964)"
+      ],
+      "answer": 3,
+      "explanation": "Costa v ENEL (Case 6/64) held that Community law prevails over conflicting national law, even later laws. Van Gend en Loos established direct effect, Francovich state liability and Cassis de Dijon mutual recognition.",
+      "difficulty": 2
+    },
+    {
+      "id": "t20-17",
+      "type": "SINGLE",
+      "prompt": "Under Art. 288 TFEU, which act is **binding as to the result to be achieved** but leaves the choice of form and methods to the national authorities?",
+      "options": [
+        "Directive",
+        "Regulation",
+        "Decision",
+        "Recommendation"
+      ],
+      "answer": 0,
+      "explanation": "A directive binds the member states to which it is addressed as to the result, and must be transposed into national law. A regulation is binding in its entirety and directly applicable; a decision binds its addressees; a recommendation is not binding.",
+      "difficulty": 1
+    },
+    {
+      "id": "t20-18",
+      "type": "SINGLE",
+      "prompt": "Where is the **official seat** of the European Parliament, where its monthly plenary sessions are held?",
+      "options": [
+        "Brussels",
+        "Strasbourg",
+        "Luxembourg",
+        "Frankfurt am Main"
+      ],
+      "answer": 1,
+      "explanation": "Protocol No 6 makes Strasbourg the seat, with 12 monthly plenary sessions. Committees and additional plenaries meet in Brussels, and the General Secretariat is in Luxembourg. Frankfurt hosts the ECB.",
+      "difficulty": 1
+    },
+    {
+      "id": "t20-19",
+      "type": "SINGLE",
+      "prompt": "Which institution is composed of the **heads of state or government**, its President and the Commission President, and defines the EU's general political directions without exercising legislative functions?",
+      "options": [
+        "The Council of the European Union",
+        "The Council of Europe",
+        "The European Council",
+        "The European Commission"
+      ],
+      "answer": 2,
+      "explanation": "This is the European Council (Art. 15 TEU). The Council of the EU consists of ministers and legislates with the Parliament; the Council of Europe is a separate organisation in Strasbourg.",
+      "difficulty": 1
+    },
+    {
+      "id": "t20-20",
+      "type": "SINGLE",
+      "prompt": "Who **elects** the President of the European Commission?",
+      "options": [
+        "The European Council, unanimously",
+        "The Council of the EU by QMV",
+        "EU citizens in a direct election",
+        "The European Parliament, by a majority of its component members, on a proposal from the European Council"
+      ],
+      "answer": 3,
+      "explanation": "The European Council proposes a candidate by QMV, taking into account the European elections, and the Parliament elects him or her by a majority of its component members (Art. 17(7) TEU).",
+      "difficulty": 2
+    },
+    {
+      "id": "t20-21",
+      "type": "SINGLE",
+      "prompt": "In the **consultation** procedure, what is the role of the European Parliament?",
+      "options": [
+        "It gives a non-binding opinion that must nevertheless be obtained before the Council adopts the act",
+        "It can veto the act but not amend it",
+        "It adopts the act alone",
+        "It has no role at all"
+      ],
+      "answer": 0,
+      "explanation": "Under consultation the Council adopts the act after consulting the Parliament. The opinion is not binding, but failing to obtain it invalidates the act (Isoglucose case, 1980). A yes-or-no veto without amendments describes the consent procedure.",
+      "difficulty": 2
+    },
+    {
+      "id": "t20-22",
+      "type": "MULTI",
+      "prompt": "Which of the following are **institutions** of the EU under Article 13 TEU? Select all that apply.",
+      "options": [
+        "The European Central Bank",
+        "The Court of Auditors",
+        "The European Economic and Social Committee",
+        "The European Council",
+        "The European Investment Bank"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Art. 13 TEU lists seven institutions: Parliament, European Council, Council, Commission, CJEU, ECB and Court of Auditors. The EESC is an advisory body and the EIB is a separate EU body, not an institution.",
+      "difficulty": 2
+    },
+    {
+      "id": "t20-23",
+      "type": "MULTI",
+      "prompt": "Which of the following changes were introduced by the **Treaty of Lisbon**? Select all that apply.",
+      "options": [
+        "The EU gained legal personality",
+        "The Charter of Fundamental Rights became legally binding",
+        "The euro was introduced as a currency",
+        "A withdrawal clause (Article 50 TEU) was added",
+        "The three-pillar structure was created"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Lisbon gave the EU legal personality, made the Charter binding with treaty value, added Art. 50 and abolished (not created) the pillars. The pillars were created by Maastricht, and the euro was introduced in 1999 under the Maastricht EMU timetable.",
+      "difficulty": 2
+    },
+    {
+      "id": "t20-24",
+      "type": "MULTI",
+      "prompt": "Which areas are **exclusive competences** of the EU (Art. 3 TFEU)? Select all that apply.",
+      "options": [
+        "Customs union",
+        "Common commercial policy",
+        "Environment",
+        "Monetary policy for the euro-area member states",
+        "Education"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Exclusive competences include the customs union, competition rules for the internal market, euro-area monetary policy, conservation of marine biological resources and the common commercial policy. Environment is shared; education is a supporting competence.",
+      "difficulty": 2
+    },
+    {
+      "id": "t20-25",
+      "type": "MULTI",
+      "prompt": "Which of the following are **Maastricht convergence criteria** for adopting the euro? Select all that apply.",
+      "options": [
+        "Government deficit not more than 3% of GDP",
+        "Government debt not more than 60% of GDP (or sufficiently diminishing)",
+        "Stable institutions guaranteeing democracy and the rule of law",
+        "At least two years in ERM II without severe tensions",
+        "Unemployment below 5%"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "The convergence criteria cover inflation, the deficit (3%), debt (60%), exchange-rate stability (two years in ERM II) and long-term interest rates. Democratic institutions are a Copenhagen criterion; there is no unemployment criterion.",
+      "difficulty": 2
+    },
+    {
+      "id": "t20-26",
+      "type": "MULTI",
+      "prompt": "Which acts listed in Art. 288 TFEU are **not binding**? Select all that apply.",
+      "options": [
+        "Regulations",
+        "Recommendations",
+        "Decisions",
+        "Opinions",
+        "Directives"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explanation": "Art. 288 TFEU states that recommendations and opinions have no binding force. Regulations and decisions are binding in their entirety, directives as to the result to be achieved.",
+      "difficulty": 1
+    },
+    {
+      "id": "t20-27",
+      "type": "MULTI",
+      "prompt": "Which of the following countries joined the EU in the **2004** enlargement? Select all that apply.",
+      "options": [
+        "Hungary",
+        "Romania",
+        "Malta",
+        "Croatia",
+        "Poland"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "The 2004 enlargement brought ten states: Cyprus, Czech Republic, Estonia, Hungary, Latvia, Lithuania, Malta, Poland, Slovakia and Slovenia. Romania joined in 2007 and Croatia in 2013.",
+      "difficulty": 1
+    },
+    {
+      "id": "t20-28",
+      "type": "MULTI",
+      "prompt": "In which areas does the Council generally decide by **unanimity**? Select all that apply.",
+      "options": [
+        "Most Common Foreign and Security Policy decisions",
+        "Harmonisation of indirect taxation",
+        "Most internal market legislation under the ordinary legislative procedure",
+        "Accession of new member states",
+        "The multiannual financial framework"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "Unanimity remains for sensitive areas such as CFSP, tax harmonisation, accession and the MFF. Internal market legislation under the ordinary legislative procedure is adopted by qualified majority in the Council.",
+      "difficulty": 2
+    },
+    {
+      "id": "t20-29",
+      "type": "TRUE_FALSE",
+      "prompt": "Under the ordinary legislative procedure, the European Parliament and the Council adopt legislation jointly as co-legislators on an equal footing, on a proposal from the Commission.",
+      "answer": true,
+      "explanation": "Art. 294 TFEU gives the Parliament and the Council equal roles; the Commission proposes. Either co-legislator can block the act, so a compromise is needed, often reached in trilogues at first reading.",
+      "difficulty": 1
+    },
+    {
+      "id": "t20-30",
+      "type": "TRUE_FALSE",
+      "prompt": "The Council of Europe, which oversees the European Convention on Human Rights, is one of the institutions of the European Union.",
+      "answer": false,
+      "explanation": "The Council of Europe (1949, Strasbourg) is a separate international organisation with 46 members. It must not be confused with the European Council or the Council of the EU, which are EU institutions.",
+      "difficulty": 1
+    },
+    {
+      "id": "t20-31",
+      "type": "TRUE_FALSE",
+      "prompt": "Switzerland and Norway are not EU member states, but they are part of the Schengen area.",
+      "answer": true,
+      "explanation": "The Schengen area has 29 countries: 25 EU members plus Iceland, Norway, Switzerland and Liechtenstein. EU, Schengen and euro membership are different circles.",
+      "difficulty": 1
+    },
+    {
+      "id": "t20-32",
+      "type": "TRUE_FALSE",
+      "prompt": "Under qualified majority voting in the Council, an abstention has no effect on whether the proposal is adopted.",
+      "answer": false,
+      "explanation": "Under QMV an abstaining state does not count towards the 55% of states or the 65% of population, so in effect it works like a vote against. Only under unanimity does an abstention not prevent adoption (Art. 238(4) TFEU).",
+      "difficulty": 2
+    },
+    {
+      "id": "t20-33",
+      "type": "TRUE_FALSE",
+      "prompt": "A regulation is directly applicable in all member states and does not need to be transposed into national law.",
+      "answer": true,
+      "explanation": "Art. 288 TFEU: a regulation has general application, is binding in its entirety and directly applicable. Directives, by contrast, must be transposed by the member states.",
+      "difficulty": 1
+    },
+    {
+      "id": "t20-34",
+      "type": "TRUE_FALSE",
+      "prompt": "The Constitutional Treaty signed in 2004 entered into force in 2006 and created the permanent President of the European Council.",
+      "answer": false,
+      "explanation": "The Constitutional Treaty never entered into force: it was rejected in the French and Dutch referendums of 2005. The permanent President of the European Council was created by the Treaty of Lisbon, in force from 1 December 2009.",
+      "difficulty": 2
+    },
+    {
+      "id": "t20-35",
+      "type": "TRUE_FALSE",
+      "prompt": "Subsidiarity applies only in areas that do not fall within the EU's exclusive competence.",
+      "answer": true,
+      "explanation": "Art. 5(3) TEU applies subsidiarity to areas outside the exclusive competences; in exclusive areas only the EU may act, so the question of the better level does not arise.",
+      "difficulty": 2
+    },
+    {
+      "id": "t20-36",
+      "type": "TRUE_FALSE",
+      "prompt": "The European Parliament has a general right to initiate legislation and can submit its own legislative proposals directly to the Council.",
+      "answer": false,
+      "explanation": "The Commission has the near-monopoly of legislative initiative. The Parliament can only request the Commission to submit a proposal (Art. 225 TFEU); the European Citizens' Initiative works similarly as an invitation to the Commission.",
+      "difficulty": 1
+    },
+    {
+      "id": "t20-37",
+      "type": "NUMERIC",
+      "prompt": "With 27 member states, what is the **minimum number of member states** that must vote in favour for a qualified majority in the Council (when it acts on a Commission proposal)?",
+      "answer": 15,
+      "explanation": "QMV requires at least 55% of the member states: $0.55 \\times 27 = 14.85$, rounded up to **15** states, which must also represent at least 65% of the EU population.",
+      "difficulty": 2
+    },
+    {
+      "id": "t20-38",
+      "type": "NUMERIC",
+      "prompt": "Under the **reinforced** qualified majority (when the Council does not act on a Commission or High Representative proposal), how many of the 27 member states must vote in favour at minimum?",
+      "answer": 20,
+      "explanation": "Reinforced QMV requires at least 72% of the member states: $0.72 \\times 27 = 19.44$, rounded up to **20** states, representing at least 65% of the population.",
+      "difficulty": 2
+    },
+    {
+      "id": "t20-39",
+      "type": "NUMERIC",
+      "prompt": "A blocking minority in the Council must include at least how many member states?",
+      "answer": 4,
+      "explanation": "A blocking minority must include at least **four** Council members (and more than 35% of the population); otherwise the qualified majority is deemed attained. This stops three large states from blocking alone.",
+      "difficulty": 2
+    },
+    {
+      "id": "t20-40",
+      "type": "NUMERIC",
+      "prompt": "How many Members of the European Parliament (MEPs) are there in the 2024–2029 parliamentary term?",
+      "answer": 720,
+      "explanation": "The Parliament has **720** MEPs for 2024–2029, below the treaty maximum of 750 plus the President. Seats range from 6 (Cyprus, Luxembourg, Malta) to 96 (Germany); Hungary has 21.",
+      "difficulty": 1
+    },
+    {
+      "id": "t20-41",
+      "type": "NUMERIC",
+      "prompt": "In which year did Hungary join the European Union?",
+      "answer": 2004,
+      "explanation": "Hungary joined on **1 May 2004** in the big enlargement of ten states, after its April 2003 referendum and the accession treaty signed in Athens.",
+      "difficulty": 1
+    },
+    {
+      "id": "t20-42",
+      "type": "NUMERIC",
+      "prompt": "From 1 January 2026, how many EU member states use the euro (the euro area)?",
+      "answer": 21,
+      "explanation": "Eleven states adopted the euro in 1999; later joiners were Greece, Slovenia, Cyprus, Malta, Slovakia, Estonia, Latvia, Lithuania and Croatia (20 in 2023). With **Bulgaria** from 1 January 2026 the euro area has **21** members.",
+      "difficulty": 2
+    },
+    {
+      "id": "t20-43",
+      "type": "NUMERIC",
+      "prompt": "A European Citizens' Initiative needs signatures from nationals of at least how many member states?",
+      "answer": 7,
+      "explanation": "The ECI requires at least one million citizens from at least one quarter of the member states: $27 / 4 = 6.75$, so at least **7** states, each meeting its minimum threshold.",
+      "difficulty": 2
+    }
+  ]
+}

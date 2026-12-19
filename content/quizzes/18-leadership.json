@@ -1,0 +1,575 @@
+{
+  "topic": 18,
+  "questions": [
+    {
+      "id": "t18-01",
+      "type": "SINGLE",
+      "prompt": "According to Robbins and Coulter, **leadership** is:",
+      "options": [
+        "The formal authority attached to a managerial position",
+        "The process of leading a group and influencing that group to achieve its goals",
+        "The set of personal traits that distinguish leaders from nonleaders",
+        "The planning, budgeting and controlling of organisational resources"
+      ],
+      "answer": 1,
+      "explanation": "Robbins and Coulter define leadership as the process of leading a group and influencing that group to achieve its goals. Authority, traits and planning/controlling are related ideas but not the definition.",
+      "difficulty": 1
+    },
+    {
+      "id": "t18-02",
+      "type": "SINGLE",
+      "prompt": "Which statement best reflects **Kotter's** distinction between management and leadership?",
+      "options": [
+        "Management copes with complexity, leadership copes with change",
+        "Managers and leaders are fundamentally different kinds of people",
+        "Leadership is a subset of the controlling function",
+        "Managers do the right thing, leaders do things right"
+      ],
+      "answer": 0,
+      "explanation": "Kotter (1990) says management is about coping with complexity (planning and budgeting, organising and staffing, controlling) and leadership about coping with change (direction, alignment, motivation). The 'different people' view is Zaleznik's, and Bennis's line is the other way round.",
+      "difficulty": 1
+    },
+    {
+      "id": "t18-03",
+      "type": "SINGLE",
+      "prompt": "In Kotter's framework, **aligning people** is the leadership counterpart of which management activity?",
+      "options": [
+        "Planning and budgeting",
+        "Controlling and problem solving",
+        "Organising and staffing",
+        "Motivating and inspiring"
+      ],
+      "answer": 2,
+      "explanation": "Kotter pairs planning and budgeting with setting a direction, organising and staffing with aligning people, and controlling and problem solving with motivating and inspiring.",
+      "difficulty": 2
+    },
+    {
+      "id": "t18-04",
+      "type": "SINGLE",
+      "prompt": "A shift leader tells operators: \"If the safety glasses are missing again, I will issue a written warning.\" Which French and Raven power base is he using?",
+      "options": [
+        "Legitimate",
+        "Reward",
+        "Referent",
+        "Coercive"
+      ],
+      "answer": 3,
+      "explanation": "Coercive power rests on the ability to punish or withhold something valued, based on fear. A threatened written warning is a punishment.",
+      "difficulty": 1
+    },
+    {
+      "id": "t18-05",
+      "type": "MULTI",
+      "prompt": "Which of French and Raven's power bases are classified as **formal** (position-based) power by Robbins and Judge? Select all that apply.",
+      "options": [
+        "Legitimate",
+        "Coercive",
+        "Reward",
+        "Expert",
+        "Referent"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Formal power comes from the position: coercive, reward and legitimate power. Expert and referent power are personal power: they come from the individual's knowledge or attractiveness and would follow the person to another job.",
+      "difficulty": 2
+    },
+    {
+      "id": "t18-06",
+      "type": "TRUE_FALSE",
+      "prompt": "Research summarised by Robbins and Judge shows that **personal** power bases (expert and referent) are more effective than coercive power for follower satisfaction and commitment.",
+      "answer": true,
+      "explanation": "Expert and referent power are positively related to satisfaction, commitment and performance, whereas coercive power can backfire and at best produces compliance.",
+      "difficulty": 1
+    },
+    {
+      "id": "t18-07",
+      "type": "TRUE_FALSE",
+      "prompt": "According to Robbins and Judge, traits are better at predicting who will **emerge** as a leader than at distinguishing effective from ineffective leaders.",
+      "answer": true,
+      "explanation": "This is the key conclusion of trait research: extraversion and other traits predict leader emergence more strongly than leader effectiveness, and traits ignore the situation.",
+      "difficulty": 1
+    },
+    {
+      "id": "t18-08",
+      "type": "SINGLE",
+      "prompt": "Which Big Five trait is described by Robbins and Judge as the most important trait of leaders, though more strongly related to leader emergence than to effectiveness?",
+      "options": [
+        "Agreeableness",
+        "Extraversion",
+        "Emotional stability",
+        "Openness to experience"
+      ],
+      "answer": 1,
+      "explanation": "Extraversion is the most important Big Five trait for leaders, but it relates more to emergence than to effectiveness. Conscientiousness and openness also show consistent relationships; agreeableness and emotional stability are weaker.",
+      "difficulty": 2
+    },
+    {
+      "id": "t18-09",
+      "type": "MULTI",
+      "prompt": "Which are valid criticisms of the **trait approach** to leadership? Select all that apply.",
+      "options": [
+        "No universal list of leadership traits has emerged",
+        "It ignores the situation and the followers",
+        "Traits cannot be measured at all",
+        "Cause and effect between traits and success are unclear",
+        "It assumes leadership behaviour can easily be trained"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Trait lists differ across studies, ignore situational factors and do not settle whether traits cause success or vice versa. Traits can be measured (e.g. the Big Five), and it is behavioural theories, not trait theories, that emphasise trainable behaviour.",
+      "difficulty": 2
+    },
+    {
+      "id": "t18-10",
+      "type": "SINGLE",
+      "prompt": "In the University of Iowa studies (Lewin and associates), which result was the **most consistent**?",
+      "options": [
+        "Autocratic leaders always produced the highest quantity of work",
+        "Democratic leaders always produced the highest performance",
+        "Laissez-faire leaders produced the most creative groups",
+        "Group members were more satisfied under a democratic leader than under an autocratic one"
+      ],
+      "answer": 3,
+      "explanation": "Later studies showed mixed performance results for autocratic vs democratic leadership, but satisfaction was consistently higher under democratic leaders. Laissez-faire was the least effective style on practically every criterion.",
+      "difficulty": 2
+    },
+    {
+      "id": "t18-11",
+      "type": "TRUE_FALSE",
+      "prompt": "Laissez-faire leadership is the same as delegating to capable followers in Hersey and Blanchard's model.",
+      "answer": false,
+      "explanation": "Delegating gives responsibility to able and willing followers while the leader stays accountable. Laissez-faire leadership abdicates responsibility and gives no guidance; it was the least effective Iowa style and the most passive behaviour in the full range model.",
+      "difficulty": 1
+    },
+    {
+      "id": "t18-12",
+      "type": "SINGLE",
+      "prompt": "The Ohio State studies identified which two dimensions of leader behaviour?",
+      "options": [
+        "Employee-oriented and production-oriented",
+        "Task behaviour and readiness",
+        "Initiating structure and consideration",
+        "Concern for production and concern for people"
+      ],
+      "answer": 2,
+      "explanation": "Ohio State narrowed over a thousand dimensions to initiating structure (defining roles and tasks) and consideration (trust and respect). Employee/production orientation is Michigan, concern for production/people is the managerial grid.",
+      "difficulty": 1
+    },
+    {
+      "id": "t18-13",
+      "type": "SINGLE",
+      "prompt": "**Initiating structure** in the Ohio State studies refers to the extent to which a leader:",
+      "options": [
+        "Has relationships characterised by mutual trust and respect",
+        "Defines his or her role and the roles of group members in attaining goals",
+        "Shares decisions with the group",
+        "Inspires followers with a vision"
+      ],
+      "answer": 1,
+      "explanation": "Initiating structure is the degree to which a leader defines and structures roles, tasks, deadlines and standards. Mutual trust and respect is consideration.",
+      "difficulty": 1
+    },
+    {
+      "id": "t18-14",
+      "type": "TRUE_FALSE",
+      "prompt": "The original Michigan studies concluded that **production-oriented** leaders were associated with higher group productivity and job satisfaction.",
+      "answer": false,
+      "explanation": "Michigan found the opposite: employee-oriented leaders were associated with higher group productivity and higher job satisfaction; production-oriented leaders with lower productivity and satisfaction.",
+      "difficulty": 1
+    },
+    {
+      "id": "t18-15",
+      "type": "SINGLE",
+      "prompt": "On Blake and Mouton's managerial grid, the position **1,9** is called:",
+      "options": [
+        "Authority-compliance management",
+        "Impoverished management",
+        "Team management",
+        "Country club management"
+      ],
+      "answer": 3,
+      "explanation": "The first coordinate is concern for production and the second concern for people. 1,9 means low production concern and high people concern: country club management. 9,1 is authority-compliance.",
+      "difficulty": 2
+    },
+    {
+      "id": "t18-16",
+      "type": "SINGLE",
+      "prompt": "Which managerial grid style did Blake and Mouton consider the most effective?",
+      "options": [
+        "9,9 team management",
+        "5,5 middle-of-the-road management",
+        "9,1 authority-compliance",
+        "1,9 country club management"
+      ],
+      "answer": 0,
+      "explanation": "Blake and Mouton prescribed 9,9 team management: work accomplished by committed people with high concern for both production and people. Note that there is little evidence that 9,9 is best in all situations.",
+      "difficulty": 1
+    },
+    {
+      "id": "t18-17",
+      "type": "NUMERIC",
+      "prompt": "Blake and Mouton's grid scores concern for production and concern for people each on a scale from 1 to 9. How many distinct positions does the grid contain?",
+      "answer": 81,
+      "explanation": "Each axis has 9 values, so the grid has $9 \\times 9 = 81$ positions; five of them (1,1; 9,1; 1,9; 5,5; 9,9) are named.",
+      "difficulty": 1
+    },
+    {
+      "id": "t18-18",
+      "type": "SINGLE",
+      "prompt": "In Fiedler's contingency model, a leader who describes the least-preferred co-worker in relatively **favourable** terms (a high LPC score) is:",
+      "options": [
+        "Task-oriented",
+        "Relationship-oriented",
+        "Laissez-faire",
+        "Achievement-oriented"
+      ],
+      "answer": 1,
+      "explanation": "A high LPC score means the leader judges even the least-liked co-worker kindly, which Fiedler interprets as a relationship orientation. A low LPC score indicates a task orientation.",
+      "difficulty": 1
+    },
+    {
+      "id": "t18-19",
+      "type": "NUMERIC",
+      "prompt": "A leader rates the least-preferred co-worker on Fiedler's 18 adjective pairs and gives a score of 6 on every item (8 = most favourable). What is the LPC score?",
+      "answer": 108,
+      "explanation": "The LPC score is the sum of the 18 item scores: $18 \\times 6 = 108$. Under Northouse's cut-offs (73 or above = high) this is a high-LPC, relationship-oriented leader.",
+      "difficulty": 1
+    },
+    {
+      "id": "t18-20",
+      "type": "NUMERIC",
+      "prompt": "A leader's LPC item scores are 2 on ten items and 4 on the remaining eight items. What is the LPC score?",
+      "answer": 52,
+      "explanation": "$\\text{LPC} = 10 \\times 2 + 8 \\times 4 = 20 + 32 = 52$. Under Northouse's cut-offs (54 or below = low) this leader is task-oriented.",
+      "difficulty": 2
+    },
+    {
+      "id": "t18-21",
+      "type": "NUMERIC",
+      "prompt": "Fiedler's three situational dimensions each take two values (good/poor, high/low, strong/weak). How many distinct situations (octants) result?",
+      "answer": 8,
+      "explanation": "Three binary dimensions give $2^3 = 8$ combinations, the octants I–VIII from most favourable to least favourable.",
+      "difficulty": 1
+    },
+    {
+      "id": "t18-22",
+      "type": "SINGLE",
+      "prompt": "Which is **not** one of Fiedler's three situational dimensions?",
+      "options": [
+        "Leader–member relations",
+        "Task structure",
+        "Follower readiness",
+        "Position power"
+      ],
+      "answer": 2,
+      "explanation": "Fiedler's dimensions are leader–member relations, task structure and position power. Follower readiness is the situational variable of Hersey and Blanchard's situational leadership theory.",
+      "difficulty": 1
+    },
+    {
+      "id": "t18-23",
+      "type": "SINGLE",
+      "prompt": "A leader has **poor** relations with the group, a **highly structured** task and **strong** position power (octant V). Which leader does Fiedler predict will perform best?",
+      "options": [
+        "A task-oriented (low-LPC) leader",
+        "A laissez-faire leader",
+        "Neither, because both styles perform equally well in every octant",
+        "A relationship-oriented (high-LPC) leader"
+      ],
+      "answer": 3,
+      "explanation": "Octant V is a moderately favourable situation. Fiedler found relationship-oriented leaders perform better in moderate situations (IV, V, VI), while task-oriented leaders excel in very favourable (I–III) and very unfavourable (VII, VIII) ones.",
+      "difficulty": 3
+    },
+    {
+      "id": "t18-24",
+      "type": "MULTI",
+      "prompt": "In which of Fiedler's octants do **task-oriented** leaders perform better? Select all that apply.",
+      "options": [
+        "Octant I",
+        "Octant III",
+        "Octant V",
+        "Octant VI",
+        "Octant VIII"
+      ],
+      "answer": [
+        0,
+        1,
+        4
+      ],
+      "explanation": "Task-oriented leaders do best in very favourable situations (I, II, III) and very unfavourable ones (VII, VIII). Octants IV, V and VI are moderately favourable, where relationship-oriented leaders do better.",
+      "difficulty": 3
+    },
+    {
+      "id": "t18-25",
+      "type": "TRUE_FALSE",
+      "prompt": "Fiedler assumed that a leader's style is fixed, so effectiveness can be improved only by changing the leader or changing the situation.",
+      "answer": true,
+      "explanation": "Fiedler's model assumes the LPC-based style cannot easily change. Therefore the remedies are to replace the leader to fit the situation or to restructure the situation (task structure, position power, relations) to fit the leader.",
+      "difficulty": 1
+    },
+    {
+      "id": "t18-26",
+      "type": "SINGLE",
+      "prompt": "In Hersey and Blanchard's situational leadership theory, followers who are **able but unwilling** (R3) call for which style?",
+      "options": [
+        "Telling",
+        "Selling",
+        "Participating",
+        "Delegating"
+      ],
+      "answer": 2,
+      "explanation": "R3 followers have the skills but lack motivation or confidence, so the leader uses a participating style: low task, high relationship behaviour, shared decision making. Telling fits R1, selling R2, delegating R4.",
+      "difficulty": 2
+    },
+    {
+      "id": "t18-27",
+      "type": "SINGLE",
+      "prompt": "In situational leadership theory, **readiness** means:",
+      "options": [
+        "The extent to which people have the ability and willingness to accomplish a specific task",
+        "The leader's confidence in his or her own decisions",
+        "The degree to which job assignments are formalised",
+        "The time available before a decision must be made"
+      ],
+      "answer": 0,
+      "explanation": "Hersey and Blanchard define readiness as followers' ability and willingness to accomplish a specific task. Formalised assignments describe Fiedler's task structure.",
+      "difficulty": 1
+    },
+    {
+      "id": "t18-28",
+      "type": "MULTI",
+      "prompt": "Which are leader behaviours in **House's path–goal theory**? Select all that apply.",
+      "options": [
+        "Directive",
+        "Supportive",
+        "Participative",
+        "Achievement-oriented",
+        "Telling"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "House identified four behaviours: directive, supportive, participative and achievement-oriented, and assumed one leader can use any of them. Telling is a Hersey–Blanchard style.",
+      "difficulty": 2
+    },
+    {
+      "id": "t18-29",
+      "type": "SINGLE",
+      "prompt": "According to path–goal theory, subordinates with an **internal locus of control** are more satisfied with which leader behaviour?",
+      "options": [
+        "Directive",
+        "Laissez-faire",
+        "Coercive",
+        "Participative"
+      ],
+      "answer": 3,
+      "explanation": "People with an internal locus of control believe they control their outcomes, so they prefer participative leadership. Those with an external locus of control are more satisfied with directive leadership.",
+      "difficulty": 2
+    },
+    {
+      "id": "t18-30",
+      "type": "SINGLE",
+      "prompt": "Path–goal theory predicts that **directive** leadership leads to greater satisfaction when:",
+      "options": [
+        "Tasks are ambiguous or stressful",
+        "Subordinates have high ability and long experience",
+        "Tasks are highly structured and routine",
+        "Formal authority relationships are very clear"
+      ],
+      "answer": 0,
+      "explanation": "Directive leadership compensates for missing structure, so it helps most with ambiguous or stressful tasks. With structured tasks or experienced, able subordinates it is perceived as redundant.",
+      "difficulty": 2
+    },
+    {
+      "id": "t18-31",
+      "type": "TRUE_FALSE",
+      "prompt": "Path–goal theory suggests that leader behaviour is effective when it duplicates structure that the task and organisation already provide.",
+      "answer": false,
+      "explanation": "The theory says leader behaviour is ineffective when it is redundant with sources of environmental structure; it is effective when it compensates for what the environment or followers lack.",
+      "difficulty": 2
+    },
+    {
+      "id": "t18-32",
+      "type": "SINGLE",
+      "prompt": "What does the Vroom–Yetton **leader-participation model** prescribe?",
+      "options": [
+        "Which of four readiness levels a follower is at",
+        "The form and amount of subordinate participation in a decision, through a decision tree",
+        "Which of five power bases to use",
+        "How to compute the LPC score"
+      ],
+      "answer": 1,
+      "explanation": "Vroom and Yetton's normative model gives a sequential set of rules (decision tree) that determines how much subordinates should participate in decision making, from AI (autocratic) to GII (group decision).",
+      "difficulty": 1
+    },
+    {
+      "id": "t18-33",
+      "type": "SINGLE",
+      "prompt": "In the original Vroom–Yetton model, style **CII** means that the leader:",
+      "options": [
+        "Decides alone using the information available",
+        "Obtains information from subordinates, then decides alone",
+        "Lets the group reach a consensus decision",
+        "Shares the problem with subordinates as a group, gets their ideas, then decides"
+      ],
+      "answer": 3,
+      "explanation": "CII (consultative II) is group consultation with the leader making the final decision. AI is deciding alone, AII collects information first, CI consults individually, and GII is a group consensus decision.",
+      "difficulty": 3
+    },
+    {
+      "id": "t18-34",
+      "type": "SINGLE",
+      "prompt": "On the **Tannenbaum–Schmidt continuum**, moving from boss-centred toward subordinate-centred leadership means:",
+      "options": [
+        "The use of authority by the manager decreases and subordinates' area of freedom increases",
+        "Task structure increases and position power decreases",
+        "The leader's LPC score increases",
+        "The leader moves from transformational to transactional behaviour"
+      ],
+      "answer": 0,
+      "explanation": "Tannenbaum and Schmidt's seven-point continuum trades the manager's use of authority against the subordinates' area of freedom, from 'decides and announces' to 'permits subordinates to function within limits'.",
+      "difficulty": 1
+    },
+    {
+      "id": "t18-35",
+      "type": "MULTI",
+      "prompt": "Which groups of **forces** do Tannenbaum and Schmidt say a manager should consider when choosing a leadership pattern? Select all that apply.",
+      "options": [
+        "Forces in the manager",
+        "Forces in the subordinates",
+        "Forces in the situation",
+        "Forces in the competitors",
+        "Forces in the shareholders"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Tannenbaum and Schmidt name three sets of forces: in the manager (values, confidence in subordinates), in the subordinates (need for independence, readiness for responsibility) and in the situation (type of organisation, group effectiveness, the problem, time pressure).",
+      "difficulty": 2
+    },
+    {
+      "id": "t18-36",
+      "type": "TRUE_FALSE",
+      "prompt": "According to leader–member exchange (LMX) theory, in-group members tend to have higher performance ratings, lower turnover and greater job satisfaction than out-group members.",
+      "answer": true,
+      "explanation": "LMX says leaders form a trusted in-group early on; these followers receive more attention and privileges and show higher performance ratings, less turnover and greater satisfaction.",
+      "difficulty": 1
+    },
+    {
+      "id": "t18-37",
+      "type": "SINGLE",
+      "prompt": "In Kerr and Jermier's theory, a factor that makes it **impossible** for leader behaviour to make any difference is a:",
+      "options": [
+        "Substitute",
+        "Neutraliser",
+        "Contingent reward",
+        "Readiness level"
+      ],
+      "answer": 1,
+      "explanation": "A neutraliser blocks the effect of leader behaviour (e.g. rewards not controlled by the leader, physical distance). A substitute makes leader behaviour unnecessary because the need is already met.",
+      "difficulty": 2
+    },
+    {
+      "id": "t18-38",
+      "type": "MULTI",
+      "prompt": "Which are among **Bass's four Is** of transformational leadership? Select all that apply.",
+      "options": [
+        "Idealised influence",
+        "Intellectual stimulation",
+        "Individualised consideration",
+        "Inspirational motivation",
+        "Initiating structure"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "The four Is are idealised influence, inspirational motivation, intellectual stimulation and individualised consideration. Initiating structure is an Ohio State behavioural dimension.",
+      "difficulty": 2
+    },
+    {
+      "id": "t18-39",
+      "type": "SINGLE",
+      "prompt": "A manager sets quarterly sales targets and pays a commission to every agent who exceeds them. In the full range leadership model this is:",
+      "options": [
+        "Intellectual stimulation",
+        "Laissez-faire",
+        "Contingent reward",
+        "Idealised influence"
+      ],
+      "answer": 2,
+      "explanation": "Exchanging rewards for agreed performance is contingent reward, the most effective transactional behaviour. Intellectual stimulation and idealised influence are transformational.",
+      "difficulty": 1
+    },
+    {
+      "id": "t18-40",
+      "type": "TRUE_FALSE",
+      "prompt": "Transactional and transformational leadership are opposite approaches, so a leader using one cannot use the other.",
+      "answer": false,
+      "explanation": "They are complementary: transformational leadership builds on top of transactional leadership and produces effort beyond it (the augmentation effect). The best leaders are both transactional and transformational.",
+      "difficulty": 2
+    },
+    {
+      "id": "t18-41",
+      "type": "SINGLE",
+      "prompt": "Which is **not** one of the five characteristics of charismatic leaders listed by Robbins and Coulter (based on Conger and Kanungo)?",
+      "options": [
+        "Willingness to take personal risks to achieve the vision",
+        "Ability to articulate the vision",
+        "Behaviour that is out of the ordinary",
+        "Close monitoring of deviations from rules and standards"
+      ],
+      "answer": 3,
+      "explanation": "Charismatic leaders have a vision, articulate it, take personal risks, are sensitive to environmental constraints and follower needs, and behave unconventionally. Monitoring deviations from standards is active management by exception, a transactional behaviour.",
+      "difficulty": 2
+    },
+    {
+      "id": "t18-42",
+      "type": "SINGLE",
+      "prompt": "**Servant leadership**, introduced by Robert Greenleaf, emphasises:",
+      "options": [
+        "Going beyond self-interest and focusing on opportunities to help followers grow and develop",
+        "Exchanging rewards for performance",
+        "Matching a fixed style to situational favourableness",
+        "Dividing followers into in-groups and out-groups"
+      ],
+      "answer": 0,
+      "explanation": "Servant leaders put followers first and focus on their growth, using listening, empathy, persuasion and stewardship. The other options describe transactional leadership, Fiedler's model and LMX.",
+      "difficulty": 1
+    },
+    {
+      "id": "t18-43",
+      "type": "TRUE_FALSE",
+      "prompt": "The GLOBE study found that some elements of charismatic/transformational (value-based) leadership, such as vision, foresight and trustworthiness, are endorsed across cultures.",
+      "answer": true,
+      "explanation": "GLOBE (House and colleagues, 62 societies) found that value-based leadership attributes such as vision, foresight, encouragement, trustworthiness, dynamism and proactiveness are universally endorsed, although how they are expressed differs by culture.",
+      "difficulty": 2
+    },
+    {
+      "id": "t18-44",
+      "type": "SINGLE",
+      "prompt": "According to Robbins and Coulter, which dimension of **trust** is the most critical?",
+      "options": [
+        "Integrity",
+        "Loyalty",
+        "Competence",
+        "Openness"
+      ],
+      "answer": 0,
+      "explanation": "Robbins and Coulter list integrity, competence, consistency, loyalty and openness as dimensions of trust; integrity (honesty and truthfulness) is the most critical when people assess another's trustworthiness.",
+      "difficulty": 2
+    }
+  ]
+}
